@@ -2,15 +2,27 @@
    Online gibt es keinen Server: demo.js nimmt jede Anfrage der Werkzeuge an serve.py (/api/…) und an ihr server.py (/<werkzeug>/api/…, /<werkzeug>/dateien/…)
    im Browser an und antwortet in derselben Form. Gespeichert wird nur in diesem Browser: die Daten in localStorage, Bilder (Unterschrift, Fotos) in IndexedDB.
    Beim ersten Besuch kommen die Beispiel-Abende aus beispiel/*.json hinein. «Beispiel zurücksetzen» in der Werkbank stellt sie wieder her.
-   Nichts geht an einen Server, nichts wird verschickt. PDFs setzt online das Druckfenster des Browsers («Als PDF sichern»). */
+   Nichts geht an einen Server, nichts wird verschickt. PDFs setzt online das Druckfenster des Browsers («Als PDF sichern»).
+   Sicherung seit 02.12.2026 (Termin Anna/Angelina 29.11.: «Tischkarten & Menü startet nicht» in Safari): Speicher über ts-sicher.js
+   (Arbeitsspeicher zuerst, localStorage nur Ablage, voll oder gesperrt = läuft trotzdem), Beispiele fest in beispiel.js (kein Nachladen),
+   IndexedDB mit Frist, neue Beispiele online = alter Stand weg, kaputter Stand = Beispiele, Fehler-Tür = einmal zurücksetzen und neu laden. */
 (function () {
   'use strict';
   var me = document.currentScript, ORT = new URL('.', me.src).pathname;
   var K = 'angelina-demo:', WZ = ['anfragen', 'abendplan', 'tisch', 'nachher'], TEILE = ['kern', 'angebot', 'plan', 'tisch', 'nachher'];
   var STATUS = ['anfrage', 'angebot', 'zugesagt', 'geplant', 'vorbei', 'abgeschlossen', 'abgesagt'];
   var VERLAUF = 15, GROESSE = 4 * 1024 * 1024, FOTO_MAX = 3000000;
-  var holen = window.fetch.bind(window), LS = window.localStorage;
-  var BSP = {}, DATEI = {};   // Beispiel-Dateien (roh) · Dateien als Blob-Adresse
+  var holen = window.fetch.bind(window), SICHER = window.TS_SICHER || null;
+  var LS = SICHER ? SICHER.speicher(K, { platz: platz }) : ersatzSpeicher();
+  var BSP = {}, DATEI = {}, BLOB = {};   // Beispiel-Dateien (roh) · Dateien als Blob-Adresse · Dateien im Arbeitsspeicher (ohne IndexedDB)
+  function ersatzSpeicher() {   // ts-sicher.js fehlt: nur Arbeitsspeicher, das Werkzeug läuft trotzdem
+    var M = {}, api = { getItem: function (k) { return k in M ? M[k] : null; }, setItem: function (k, v) { M[k] = String(v); }, removeItem: function (k) { delete M[k]; },
+      key: function (i) { return Object.keys(M)[i] || null; }, still: function (k, v) { M[k] = String(v); }, leeren: function () { M = {}; }, dauerhaft: function () { return false; } };
+    Object.defineProperty(api, 'length', { get: function () { return Object.keys(M).length; } });
+    return api;
+  }
+  function frist(p, ms) { return SICHER ? SICHER.mitFrist(p, ms, undefined) : p; }
+  function melden(t) { if (SICHER) SICHER.melden(t); }
   window.AS_DEMO = true;
 
   /* ---------- Hilfen ---------- */
@@ -29,18 +41,12 @@
   function name_ok(n) { if (!/^[a-z][a-z0-9-]{1,40}$/.test(n || '')) throw new Meldung(400, 'NAME · Diesen Bereich gibt es nicht.'); return n; }
   function text(x, n) { return String(x == null ? '' : x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').trim().slice(0, n); }
   function liste(k) { try { return JSON.parse(LS.getItem(K + k) || '[]'); } catch (e) { return []; } }
-  function setze(k, v) {   // voller Speicher: erst die ältesten früheren Fassungen weg, dann noch einmal
-    for (var n = 0; n < 40; n++) {
-      try { LS.setItem(k, v); return; } catch (e) {
-        if (!platz()) throw new Meldung(507, 'SPEICHER · Der Speicher dieses Browsers ist voll. «Beispiel zurücksetzen» macht wieder Platz.');
-      }
-    }
-  }
+  function setze(k, v) { LS.setItem(k, v); }   // wirft nie: voller oder gesperrter Speicher räumt erst frühere Fassungen (platz), sonst gilt der Stand bis zum Neuladen
   function platz() {
     var best = null;
     TEILE.concat(sammlungen()).forEach(function (n) { var v = liste('v:' + n); if (v.length > 1 && (!best || v.length > best.v.length)) best = { n: n, v: v }; });
     if (!best) return false;
-    best.v.shift(); LS.setItem(K + 'v:' + best.n, JSON.stringify(best.v)); return true;
+    best.v.shift(); LS.still(K + 'v:' + best.n, JSON.stringify(best.v)); return true;
   }
   function sammlungen() { var a = []; for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && k.indexOf(K + 'd:') === 0) a.push(k.slice(K.length + 2)); } return a; }
 
@@ -93,15 +99,23 @@
   var db = null;
   function idb() {
     if (db) return db;
-    db = new Promise(function (ok, nein) {
-      var r = indexedDB.open('angelina-demo', 1);
-      r.onupgradeneeded = function () { r.result.createObjectStore('dateien'); };
-      r.onsuccess = function () { ok(r.result); }; r.onerror = function () { nein(r.error); };
+    db = new Promise(function (ok, nein) {   // Safari lässt open() manchmal ohne Antwort hängen: nach 2,5 s ohne IndexedDB weiter
+      var uhr = setTimeout(function () { nein(new Error('IndexedDB antwortet nicht')); }, 2500);
+      try {
+        var r = indexedDB.open('angelina-demo', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('dateien'); };
+        r.onsuccess = function () { clearTimeout(uhr); ok(r.result); }; r.onerror = function () { clearTimeout(uhr); nein(r.error); };
+        r.onblocked = function () { clearTimeout(uhr); nein(new Error('IndexedDB blockiert')); };
+      } catch (e) { clearTimeout(uhr); nein(e); }
     });
+    db.catch(function () { /* ohne IndexedDB: Dateien bleiben im Arbeitsspeicher */ });
     return db;
   }
   function tx(art, f) { return idb().then(function (d) { return new Promise(function (ok, nein) { var t = d.transaction('dateien', art), s = t.objectStore('dateien'), r = f(s); t.oncomplete = function () { ok(r && r.result); }; t.onerror = function () { nein(t.error); }; }); }); }
-  function dateiRein(name, blob) { return tx('readwrite', function (s) { return s.put(blob, name); }).then(function () { DATEI[name] = URL.createObjectURL(blob); umschreiben(document); }); }
+  function dateiRein(name, blob) {   // erst im Arbeitsspeicher (wirkt sofort), dann wenn möglich in IndexedDB
+    BLOB[name] = blob; DATEI[name] = URL.createObjectURL(blob); umschreiben(document);
+    return frist(tx('readwrite', function (s) { return s.put(blob, name); }).catch(function () { /* nur bis zum Neuladen */ }), 3000);
+  }
   function dateienLaden() {
     return idb().then(function (d) { return new Promise(function (ok) {
       var t = d.transaction('dateien', 'readonly'), r = t.objectStore('dateien').openCursor();
@@ -109,7 +123,7 @@
       r.onerror = function () { ok(); };
     }); }).catch(function () { /* ohne IndexedDB (privates Fenster): Bilder gehen nur bis zum Neuladen */ });
   }
-  function dateiAus(name) { return tx('readwrite', function (s) { return s.delete(name); }).then(function () { delete DATEI[name]; }); }
+  function dateiAus(name) { delete BLOB[name]; delete DATEI[name]; return frist(tx('readwrite', function (s) { return s.delete(name); }).catch(function () { /* */ }), 3000); }
   var DATEI_WEG = new RegExp('(?:https?://[^/"\'\\s)]+)?' + ORT.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '(?:' + WZ.join('|') + ')/dateien/([^"\'\\s)?#]+)', 'g');
   window.AS_DATEIEN = function (s) { return String(s).replace(DATEI_WEG, function (g, n) { n = decodeURIComponent(n); return DATEI[n] || g; }); };
   function umschreiben(wurzel) {
@@ -432,17 +446,38 @@
   }
 
   /* ---------- Beispiel laden, beim ersten Besuch einsetzen ---------- */
+  function nachladen(versuch) {   // nur falls beispiel.js fehlt
+    return holen(ORT + 'beispiel/index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('Beispiele ' + r.status); return r.json(); }).then(function (namen) {
+      return Promise.all(namen.map(function (n) { return holen(ORT + 'beispiel/' + n + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(n + ' ' + r.status); return r.text(); }).then(function (t) { BSP[n] = t; }); }));
+    }).catch(function (e) { if (versuch >= 3) throw e; return new Promise(function (ok) { setTimeout(ok, 600 * versuch); }).then(function () { return nachladen(versuch + 1); }); });
+  }
+  function quelle() {
+    if (Object.keys(BSP).length) return Promise.resolve();
+    var fest = window.AS_BSP;
+    if (fest && typeof fest === 'object' && Object.keys(fest).length) { Object.keys(fest).forEach(function (n) { BSP[n] = fest[n]; }); return Promise.resolve(); }
+    return nachladen(1);
+  }
+  function lesbar(n) { var r = LS.getItem(K + 'd:' + n); if (r == null) return true; try { var o = JSON.parse(r); return !!o && typeof o === 'object' && !Array.isArray(o); } catch (e) { return false; } }
   function beispiel(frisch) {
-    return holen(ORT + 'beispiel/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (namen) {
-      return Promise.all(namen.map(function (n) { return holen(ORT + 'beispiel/' + n + '.json', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) { BSP[n] = t; }); }));
-    }).then(function () {
+    return quelle().then(function () {
+      var marke = hash(Object.keys(BSP).sort().map(function (n) { return n + '\n' + BSP[n]; }).join('\n')), grund = '';
+      if (!frisch && LS.getItem(K + 'stand')) {
+        if (LS.getItem(K + 'bsp') !== marke) grund = 'neue Beispiele';   // nach einem Hochladen nie ein alter Stand aus einem früheren Besuch
+        else if (!Object.keys(BSP).every(lesbar)) grund = 'Stand unlesbar';
+        if (grund) frisch = true;
+      }
+      if (grund === 'Stand unlesbar') melden('Gespeicherter Stand war unlesbar, Beispiele neu eingesetzt.');
+      if (frisch) LS.leeren();
       if (frisch || !LS.getItem(K + 'stand')) {
-        Object.keys(BSP).forEach(function (n) { if (frisch || LS.getItem(K + 'd:' + n) == null) setze(K + 'd:' + n, BSP[n]); });
+        Object.keys(BSP).forEach(function (n) { if (LS.getItem(K + 'd:' + n) == null) setze(K + 'd:' + n, BSP[n]); });
+        setze(K + 'bsp', marke);
         setze(K + 'stand', isoSek());
       }
     });
   }
-  var bereit = Promise.all([beispiel(false).catch(function (e) { if (!LS.getItem(K + 'stand')) throw e; }), dateienLaden()])   // schon befüllt: weiter, auch wenn die Beispiele gerade nicht kommen.then(function () { umschreiben(document); });
+  // Nie ein Werkzeug, das wartet: Beispiele fest dabei, bereit wird immer erfüllt. Bilder aus IndexedDB kommen daneben (höchstens 2,5 s), ohne den Start aufzuhalten
+  var bereit = beispiel(false).catch(function (e) { melden('Beispiele nicht geladen: ' + (e && e.message || e)); });
+  frist(dateienLaden(), 2600).then(function () { umschreiben(document); });
   window.AS_BEREIT = bereit;
 
   /* ---------- fetch: Wege der Werkzeuge hier beantworten ---------- */
@@ -454,7 +489,9 @@
     }
     if (WZ.indexOf(w[0]) >= 0 && w[1] === 'dateien') {
       var n = w[2] || '';
-      return tx('readonly', function (s) { return s.get(n); }).then(function (blob) { return blob ? new Response(blob, { status: 200, headers: { 'Content-Type': blob.type } }) : json(404, { fehler: 'DATEI · Diese Datei gibt es nicht.' }); });
+      var da = function (blob) { return blob ? new Response(blob, { status: 200, headers: { 'Content-Type': blob.type } }) : json(404, { fehler: 'DATEI · Diese Datei gibt es nicht.' }); };
+      if (BLOB[n]) return da(BLOB[n]);
+      return frist(tx('readonly', function (s) { return s.get(n); }).catch(function () { return null; }), 3000).then(da);
     }
     if (WZ.indexOf(w[0]) >= 0) return EIGEN[w[0]](m, w.slice(2).join('/'), u.searchParams, b);
     return gemeinsam(m, w.slice(1), u.searchParams, b);
@@ -493,9 +530,10 @@
   }
 
   function zuruecksetzen() {
-    var weg = []; for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && k.indexOf(K) === 0) weg.push(k); }
-    weg.forEach(function (k) { LS.removeItem(k); });
-    return tx('readwrite', function (s) { return s.clear(); }).catch(function () { /* */ }).then(function () { return beispiel(true); });
+    LS.leeren(); BLOB = {};
+    return frist(tx('readwrite', function (s) { return s.clear(); }).catch(function () { /* */ }), 3000).then(function () { return beispiel(true); });
   }
   window.AS_ZURUECK = zuruecksetzen;   // «Beispiel zurücksetzen» steht in der Werkbank (gleiche Adresse, derselbe Speicher)
+  // Zeigt ein Werkzeug trotzdem seine Tür «… startet nicht.»: melden, Beispiele zurück, einmal neu laden
+  if (SICHER) SICHER.wache({ zuruecksetzen: zuruecksetzen });
 })();

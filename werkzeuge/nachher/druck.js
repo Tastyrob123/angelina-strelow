@@ -35,7 +35,7 @@
 
   /* Menü und Weine aus dem Abendplan (abendplan/DATEN.md): plan.gaenge[{id,name,gericht,beschreibung,koch}], plan.weine[{zu,art,name,weingut,jahrgang,herkunft}].
      Fehlt der Plan, steht nur, was der Gastgeber in der Anfrage selbst geschrieben hat (nichts erfunden).
-     Gesetzt als Folge wie auf ihrer Menükarte (06.11.2026): je Gang die Bezeichnung klein, das Gericht gross in Della Respira, darunter der Wein; zwischen den Gängen ihre Raute. */
+     Gesetzt als Folge wie auf ihrer Menükarte (06.11.2026): je Gang die Bezeichnung klein, das Gericht gross in Tenor Sans, darunter der Wein; zwischen den Gängen ihre Raute. */
   function menue(a) {
     const p = a.plan || {}, g = (p.gaenge || []).filter(x => x && x.gericht), w = (p.weine || []).filter(x => x && x.name);
     const alleG = (p.gaenge || []).filter(Boolean), koecheAlle = [...new Set(alleG.map(x => (x.koch || '').trim()).filter(Boolean))];
@@ -76,10 +76,10 @@
 
   /* Gestaltung 06.11.2026 (Robert: «Das muss viel schöner aussehen»): Massstab ihre Mappen und Drucksachen (beigaben/mappen, beigaben/drucksachen).
      Dunkle Seiten Night mit ihrer Tapete, helle Salt; Fotos gross und ungeschnitten (nie breiter als ihre Auflösung trägt), innen ihre feine Rahmenlinie;
-     Siegel und ganzes Logo im Original; Della Respira gross, Montserrat in den festen Schnitten; viel Luft. Inhalt und Daten wie vorher.
+     Siegel und ganzes Logo im Original; Tenor Sans gross, Raleway in den festen Schnitten; viel Luft. Inhalt und Daten wie vorher.
      Prüfung 6 und Robert 06.11.2026 (Fehlerbuch 10a): kein Abschnitt bricht über eine Seite. Menü, Gäste und Brief stehen ganz; jede Seite wird um ihre
      Abschnitte gesetzt, bei Überlänge eigene Seiten mit eigenem Kopf. Jedes Dokument an den Gastgeber endet mit einem gestalteten Schluss:
-     Gruss, Unterschrift (ihre echte als Bild, sonst Pinyon Script aus ihrer Marke), Porträt mit ihrer Linie, Siegel. */
+     Gruss, Unterschrift (ihre echte als Bild, sonst Luxurious Script aus ihrer Marke), Porträt mit ihrer Linie, Siegel. */
   const Z = '/angelina-strelow/werkzeuge/assets/zeichen/';
   const SIEGEL = f => `<img class="dr-siegel" src="${Z}siegel-${f}.svg" alt="">`;
   const LOGO_SAND = `<img class="dr-logo" src="${Z}ganz-sand.svg" alt="Angelina Strelow · Exklusive Gastgeberin">`;
@@ -150,8 +150,8 @@
         <figure class="dr-foto dr-portraet"><img src="${PORTRAET}" alt="Angelina Strelow" decoding="sync"></figure></div>
     </div></div>${FUSS}</section>`;
   }
-  /* Della Respira hat kein ’ ‚ ” „ … (06.11.2026 mit fontTools gelesen): in ihren Zeilen werden daraus ihre Zeichen (« » ‹ › ' ...), statt dass der Browser
-     für ein Zeichen eine fremde Schrift nimmt (Georgia im PDF). Was dann noch fehlt, setzt Montserrat (Schriftfolge in druck.css). */
+  /* Tenor Sans hat kein ’ ‚ ” „ … (06.11.2026 mit fontTools gelesen): in ihren Zeilen werden daraus ihre Zeichen (« » ‹ › ' ...), statt dass der Browser
+     für ein Zeichen eine fremde Schrift nimmt (Georgia im PDF). Was dann noch fehlt, setzt Raleway (Schriftfolge in druck.css). */
   function glyphen(wurzel) {
     const zu = t => t.replace(/(\p{L})[’'](\p{L})/gu, "$1'$2").replace(/(^|[\s(\[–—-])[„“”"]/gu, '$1«').replace(/[„“”"]/g, '»')
       .replace(/(^|[\s(\[–—-])[‚‘’]/gu, '$1‹').replace(/[‚‘’]/g, '›').replace(/…/g, '...');

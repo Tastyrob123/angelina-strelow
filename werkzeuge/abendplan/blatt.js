@@ -28,7 +28,7 @@
 
   /* ---------------------------------------------------------------- Blöcke */
   /* Block: {k: Stelle im Plan (für Klick und Blitz), html, kopf: Zwischentitel (bleibt beim nächsten Block), fuss: kommt ans Ende} */
-  /* Della Respira hat kein «…» und zeichnet «» wie “ ” (Fund Mappen 06.11.2026): diese Zeichen im Della-Satz in Montserrat setzen */
+  /* Tenor Sans hat kein «…» und zeichnet «» wie “ ” (Fund Mappen 06.11.2026): diese Zeichen im Della-Satz in Raleway setzen */
   function hd(s) { return h(s).replace(/[«»…‹›’‘“”„‚]/g, function (c) { return '<span class="el">' + c + '</span>'; }); }
   /* Block: {k, html, abschnitt: beginnt einen Abschnitt, neu(teil): derselbe Kopf für einen Teil (geteilter Abschnitt), marke/markeBis: Name der Stelle für «… bis …»,
      bleibt: 'erst'|'letzt' (steht beim ersten bzw. letzten Teil), karte: liegt in der Menükarte, fuss: Schluss am Ende} */
@@ -96,7 +96,7 @@
     }
     var st = p.abstimmung || {};
     /* Schluss wie ein Brief von ihr (wie der Schlussblock des Angebots, «Anfragen & Angebote»): Porträt mit ihrer Linie, Siegel, ihr Satz zum Abend,
-       «Angelina» als Unterschrift in Pinyon Script (Markenbuch: «Unterschrift»), Zeile und Kontakt. gestalten() lässt ihn in den freien Raum der letzten Seite wachsen. */
+       «Angelina» als Unterschrift in Luxurious Script (Markenbuch: «Unterschrift»), Zeile und Kontakt. gestalten() lässt ihn in den freien Raum der letzten Seite wachsen. */
     B.push({ k: 'abstimmung', fuss: true, abschnitt: true, html: '<footer class="bl-fuss" data-k="abstimmung"><div class="bl-fuss__k"><figure class="bl-fuss__foto"><img src="/angelina-strelow/werkzeuge/assets/bild/p158-1000.webp" alt="Angelina Strelow" decoding="sync"></figure>'
       + '<div class="bl-fuss__text"><img class="bl-fuss__siegel" src="/angelina-strelow/werkzeuge/assets/zeichen/siegel-berry.svg" alt=""><p class="bl-schluss">' + (p.belegt ? 'Dein Abend. Mein Service.' : st.bestaetigt_am ? 'Bestätigt am ' + h(datumKurz(st.bestaetigt_am)) + (st.bestaetigt_von ? ' von ' + h(st.bestaetigt_von).replace(/ /g, '&nbsp;') : '') + '. Ich freue mich auf ' + du('deinen', 'euren') + ' Abend.' : du('Wenn alles so passt, sag mir kurz Bescheid. Dann steht dein Abend.', 'Wenn alles so passt, sagt mir kurz Bescheid. Dann steht euer Abend.')) + '</p>'
       + '<p class="bl-gruss-h">Herzlich</p><p class="bl-hand">Angelina</p><i class="bl-strich"></i><p class="bl-absender">Angelina Strelow · Exklusive Gastgeberin · Köln und Umgebung</p>'
@@ -343,7 +343,7 @@
     });
   }
   function schriften() {
-    return Promise.all(['400 12px "Angelina Hand"', '400 12px "Della Respira"', '300 12px "Montserrat Blatt"', '400 12px "Montserrat Blatt"', '500 12px "Montserrat Blatt"'].map(function (f) { return document.fonts.load(f).catch(function () { return null; }); })).then(function () { return document.fonts.ready; });
+    return Promise.all(['400 12px "Angelina Hand"', '400 12px "Tenor Sans"', '300 12px "Raleway Blatt"', '400 12px "Raleway Blatt"', '500 12px "Raleway Blatt"'].map(function (f) { return document.fonts.load(f).catch(function () { return null; }); })).then(function () { return document.fonts.ready; });
   }
   function bilder() { return Promise.all([].map.call(document.images, function (i) { return i.complete ? 0 : new Promise(function (r) { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }); })); }
 

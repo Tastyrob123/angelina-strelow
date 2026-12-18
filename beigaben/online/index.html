@@ -6,31 +6,31 @@
 <title>Online · Angelina Strelow</title>
 <script>document.documentElement.className='warten'</script>
 <style>
-@font-face{font-family:D;src:url(schrift/DellaRespira.woff2)}
-@font-face{font-family:M;font-weight:300;src:url(schrift/Montserrat-300.woff2)}
-@font-face{font-family:M;font-weight:400;src:url(schrift/Montserrat-400.woff2)}
-@font-face{font-family:M;font-weight:500;src:url(schrift/Montserrat-500.woff2)}
-:root{--night:#0C0A0B;--salt:#F5F5F5;--sand:#E1CFC5;--berry:#49202D;--olive:#8C8F71;--linie:rgba(12,10,11,.14)}
+@font-face{font-family:D;src:url(schrift/TenorSans.woff2);size-adjust:93%}
+@font-face{font-family:M;font-weight:300;src:url(schrift/Raleway-var.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(schrift/Raleway-var.woff2)}
+@font-face{font-family:M;font-weight:500;src:url(schrift/Raleway-var.woff2)}
+:root{--night:#0C0A0B;--salt:#F9F9F9;--sand:#E1CFC5;--berry:#48202D;--olive:#8D8F71;--linie:rgba(12,10,11,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
 html.warten body{visibility:hidden}
 body{background:var(--salt) url(zeichen/tapete-hell-a.svg) center/196px;color:var(--night);font:400 16px/1.6 M,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 40px}
 .kopf{padding-top:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.zeile{font:500 12px/1 M;letter-spacing:.32em;text-transform:uppercase;color:var(--berry)}
+.zeile{font:500 13px/1 M;letter-spacing:.32em;text-transform:uppercase;color:var(--berry)}
 h1{font:400 clamp(54px,7.4vw,108px)/.98 D;margin-top:18px;letter-spacing:-.01em}
-.zur{font:500 12px/1 M;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--berry);padding-bottom:6px;color:var(--berry)}
+.zur{font:500 13px/1 M;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--berry);padding-bottom:6px;color:var(--berry)}
 .nav{display:flex;gap:28px;margin-top:40px;padding-bottom:18px;border-bottom:1px solid var(--linie);flex-wrap:wrap}
-.nav a{font:500 12px/1 M;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.nav a{font:500 13px/1 M;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
 section{padding:72px 0 8px}
 h2{font:400 clamp(38px,4.4vw,60px)/1.02 D;margin-bottom:14px}
 .vor{max-width:660px;font-size:17px}
 /* Highlights */
 .hlbuehne{margin-top:40px;background:var(--berry) url(zeichen/tapete-dunkel-b.svg) center/196px;color:var(--salt);padding:56px 48px;display:grid;grid-template-columns:repeat(8,1fr);gap:22px}
 .hlbuehne figure{text-align:center}
-.hlbuehne img{width:100%;max-width:120px;aspect-ratio:1;border-radius:50%;display:block;margin:0 auto 12px;box-shadow:0 0 0 3px var(--berry),0 0 0 4px rgba(225,207,197,.5)}
+.hlbuehne img{width:100%;max-width:120px;aspect-ratio:1;border-radius:50%;display:block;margin:0 auto 12px;border:3px solid var(--berry);outline:1px solid rgba(225,207,197,.5)}
 .hlbuehne figcaption{font:400 13px/1.3 M}
-.hlbuehne a{display:block;margin-top:6px;font:500 10px/1 M;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);opacity:.8}
+.hlbuehne a{display:block;margin-top:6px;font:500 13px/1 M;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);opacity:.8}
 .schritte{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .schritte div{background:#fff;border:1px solid var(--linie);padding:20px 22px;font-size:14.5px;line-height:1.55}
 .schritte b{display:block;font:400 26px/1 D;color:var(--berry);margin-bottom:8px}
@@ -38,8 +38,8 @@ h2{font:400 clamp(38px,4.4vw,60px)/1.02 D;margin-bottom:14px}
 .g{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
 .feld{background:#fff;border:1px solid var(--linie);padding:20px 22px;margin-bottom:16px}
 .feld .k{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.feld .k span{font:500 11px/1.4 M;letter-spacing:.16em;text-transform:uppercase;color:var(--berry)}
-.feld button{all:unset;cursor:pointer;font:500 10px/1 M;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linie);border-radius:20px;padding:7px 11px;flex:none}
+.feld .k span{font:500 13px/1.4 M;letter-spacing:.16em;text-transform:uppercase;color:var(--berry)}
+.feld button{all:unset;cursor:pointer;font:500 13px/1 M;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linie);border-radius:20px;padding:7px 11px;flex:none}
 .feld button.ok{background:var(--berry);color:var(--salt);border-color:var(--berry)}
 .feld .wert{font-size:15px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
 #gfelder{min-width:0}
@@ -63,7 +63,7 @@ h2{font:400 clamp(38px,4.4vw,60px)/1.02 D;margin-bottom:14px}
 .fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
 .fotos figure{min-width:0}
 .fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.fotos figcaption{font-size:11.5px;line-height:1.35;color:#6b6264;margin-top:4px}
+.fotos figcaption{font-size:13px;line-height:1.35;color:#6b6264;margin-top:4px}
 .fuss{padding:64px 0 80px;font-size:13px;color:#6b6264}
 @media (max-width:1100px){
  .hlbuehne{grid-template-columns:repeat(4,1fr);row-gap:32px}
@@ -75,7 +75,7 @@ h2{font:400 clamp(38px,4.4vw,60px)/1.02 D;margin-bottom:14px}
  .kopf{padding-top:32px}
  section{padding-top:52px}
  .hlbuehne{padding:32px 16px;gap:18px 10px}
- .hlbuehne figcaption{font-size:11.5px}
+ .hlbuehne figcaption{font-size:13px}
  .schritte{grid-template-columns:1fr}
  .fotos{grid-template-columns:repeat(3,1fr)}
  .feld{padding:16px}
@@ -132,7 +132,7 @@ var G=[
  ['Hauptkategorie','Veranstaltungsplaner','Im englischen Google heisst sie «Event planner». Falls das Auswahlfeld den Namen leicht anders schreibt: die Kategorie für Veranstaltungsplanung wählen.'],
  ['Weitere Kategorie','Partyplaner','Englisch «Party planner». Keine Kategorie für Catering: Sie kocht nicht, sie führt den Abend.'],
  ['Art des Eintrags','Unternehmen mit Einzugsgebiet, ohne Ladenadresse','Sie kommt zu den Gastgebern nach Hause. Die Adresse wird nicht angezeigt.'],
- ['Einzugsgebiet','Köln\nBergisch Gladbach\nFrechen\nDüsseldorf','Die Orte, an denen sie belegt schon gearbeitet hat.'],
+ ['Einzugsgebiet','Köln, Bergisch Gladbach, Frechen, Düsseldorf','Die Orte, an denen sie belegt schon gearbeitet hat.'],
  ['Beschreibung',BESCHR,'<span id="zz"></span> von 750 Zeichen.'],
  ['Termin-Link','https://calendly.com/angelinastrelow/kennenlernen-bei-einem-virtuellen-kaffee','Kennenlernen bei einem virtuellen Kaffee.'],
  ['Website','wonderl.ink/@exklusivegastgeberin_byangelina','Bis ihre neue Website online ist, danach deren Adresse.'],
@@ -160,7 +160,7 @@ var Q=[
  ['Was kostet ein Abend?','offen: Angelina trägt die Antwort selbst ein.']
 ];
 var FOTOS=[['google-01-raum','Angelina im Raum, vor dem Abend'],['google-02-sekt','Sektempfang'],['google-03-flasche','mit der Flasche'],['google-04-korken','Flasche wird geöffnet'],['google-05-einschenken','Nachschenken am Tisch'],['google-06-glas','Glas im Kerzenlicht'],['google-07-brot','Brot und Kerzen'],['google-08-tafel','die gedeckte Tafel'],['google-09-studio','im Studio'],['google-10-fenster','am Fenster'],['google-11-dunkel','Porträt, Foto @manuela.asmus'],['google-12-sw-glas','Nachschenken, Schwarzweiss']];
-function feld(k,w,n,kopie){return '<div class="feld"><div class="k"><span>'+esc(k)+'</span>'+(kopie===false?'':'<button type="button" data-k="'+esc(w)+'">Kopieren</button>')+'</div><div class="wert">'+(w==='offen'?'<span class="offen">offen</span>':esc(w))+(n?'<br><small>'+n+'</small>':'')+'</div></div>'}
+function feld(k,w,n,kopie){return '<div class="feld"><div class="k"><span>'+esc(k)+'</span>'+(kopie===false?'':'<button type="button" data-k="'+esc(w)+'">Kopieren</button>')+'</div><div class="wert">'+(w==='offen'?'<span class="offen">offen</span>':'<span>'+esc(w)+'</span>')+(n?'<br><small>'+n+'</small>':'')+'</div></div>'}
 var h=G.map(function(g){return feld(g[0],g[1],g[2],g[1]!=='offen')}).join('');
 h+='<div class="feld"><div class="k"><span>Dienstleistungen</span></div><ul>'+L.map(function(l){return '<li><b>'+esc(l[0])+'</b><br>'+esc(l[1])+'</li>'}).join('')+'</ul></div>';
 h+='<div class="feld"><div class="k"><span>Fragen und Antworten</span></div><dl class="fragen">'+Q.map(function(q){return '<dt>'+esc(q[0])+'</dt><dd>'+(q[1].indexOf('offen')===0?'<span class="offen">offen</span>'+esc(q[1].slice(5)):esc(q[1]))+'</dd>'}).join('')+'</dl></div>';
@@ -174,5 +174,6 @@ warte.forEach(function(im){if(im.complete)fertig();else{im.addEventListener('loa
 setTimeout(function(){document.documentElement.className=''},4000);
 })();
 </script>
-<script id="auftritte-seite-js">(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var d=document.documentElement;function los(){var H=innerHeight,n=0,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("as-da");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"});[].forEach.call(document.querySelectorAll('div.w>section,div.w>p.fuss,section .g>*,#gfelder>*'),function(e){var r=e.getBoundingClientRect();if(r.top+scrollY>H*1.02&&r.height>8&&!e.hasAttribute("data-a")&&!e.closest(".as-k")){e.classList.add("as-k");e.style.setProperty("--as-v",(n++%3)*90+"ms");io.observe(e)}});d.classList.add("as-an")}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",los);else los()})();</script></body>
+<script id="auftritte-seite-js">(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var d=document.documentElement;function los(){var H=innerHeight,n=0,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("as-da");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"});[].forEach.call(document.querySelectorAll('div.w>section,div.w>p.fuss,section .g>*,#gfelder>*'),function(e){var r=e.getBoundingClientRect();if(r.top+scrollY>H*1.02&&r.height>8&&!e.hasAttribute("data-a")&&!e.closest(".as-k")){e.classList.add("as-k");e.style.setProperty("--as-v",(n++%3)*90+"ms");io.observe(e)}});d.classList.add("as-an")}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",los);else los()})();</script><script src="besuch.js?v=1797569747" defer></script>
+</body>
 </html>

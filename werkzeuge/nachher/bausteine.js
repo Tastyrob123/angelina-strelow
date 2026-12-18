@@ -21,7 +21,7 @@ window.BAUSTEINE = {
     { id: 'd14', teil: 'schluss', titel: 'Dein Abend. Mein Service.', du: 'Danke noch einmal. Dein Abend, mein Service: so darf es gern wieder sein.\n\nAlles Liebe\nAngelina', ihr: 'Danke noch einmal. Euer Abend, mein Service: so darf es gern wieder sein.\n\nAlles Liebe\nAngelina' },
     { id: 'd15', teil: 'schluss', titel: 'Weitersagen', du: 'Und wenn jemand aus deinem Kreis einmal selbst einlädt und bei seinen Gästen sitzen möchte: Ich freue mich über jede Empfehlung.\n\nHerzlich\nAngelina', ihr: 'Und wenn jemand aus eurem Kreis einmal selbst einlädt und bei seinen Gästen sitzen möchte: Ich freue mich über jede Empfehlung.\n\nHerzlich\nAngelina' }
   ],
-  /* Dankeskarte zum Drucken: ein kurzer Satz vorn (gross, in Della Respira), ein paar Zeilen hinten */
+  /* Dankeskarte zum Drucken: ein kurzer Satz vorn (gross, in Tenor Sans), ein paar Zeilen hinten */
   karte: [
     { id: 'k01', vorn: 'Danke für deinen Abend.', vornIhr: 'Danke für euren Abend.' },
     { id: 'k02', vorn: 'Du lädst ein. Ich begleite den Abend.', vornIhr: 'Ihr ladet ein. Ich begleite den Abend.' },

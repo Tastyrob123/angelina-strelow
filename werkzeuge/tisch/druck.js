@@ -158,9 +158,9 @@
             for (const d of T.MOTIVE[op.motiv].d) page.drawSvgPath(d, { x: X(op.x), y: Y(op.y), scale: op.k * MM, borderColor: rgb(...hex(op.farbe)), borderWidth: op.breite / op.k, borderLineCap: LineCapStyle.Round });
           } else if (op.art === 'text') {
             /* Eine Zeile = ein Textobjekt (BT … ET). Jedes Zeichen steht an der Stelle, an der der Browser es gesetzt hat: die Unterschneidung zum
-               nächsten Zeichen (Della Respira zieht etwa «Ta» um 0,22 em zusammen) geht als Zeichenabstand Tc in die Breite des Zeichens selbst.
+               nächsten Zeichen (Tenor Sans zieht etwa «Ta» um 0,22 em zusammen) geht als Zeichenabstand Tc in die Breite des Zeichens selbst.
                So hat jedes Zeichen seine Lage und Fläche, nichts überlappt, und alle Leseprogramme lesen ganze Wörter in der Folge von oben nach
-               unten (pdftotext, -layout, -raw; Prüfung 2, Punkt 13). Zeichen, die Della Respira nicht kennt (’ „ …), kommen in derselben Zeile aus
+               unten (pdftotext, -layout, -raw; Prüfung 2, Punkt 13). Zeichen, die Tenor Sans nicht kennt (’ „ …), kommen in derselben Zeile aus
                der Lesetype (Schriftwechsel mit Tf), damit «d’Alsace» ein Wort bleibt. Jedes Wort setzt an seiner Stelle neu an. */
             const fo = await font(op.rolle), size = op.gr * MM, zeilen = [];
             let zeile = null;
@@ -175,7 +175,7 @@
             }
             const [r0, g0, b0] = hex(op.farbe), rund = n => Math.round(n * 1000) / 1000;
             for (const Z of zeilen) {
-              /* Wortlücken für Leseprogramme: Poppler setzt erst ab etwa 0,22 em Lücke ein Leerzeichen; Della Respira lässt nach der Unterschneidung
+              /* Wortlücken für Leseprogramme: Poppler setzt erst ab etwa 0,22 em Lücke ein Leerzeichen; Tenor Sans lässt nach der Unterschneidung
                  oft nur 0,18–0,2 em. Solche Lücken werden im PDF auf 0,23 em geweitet (höchstens um 0,08 em), die Zeile um die Hälfte (mittig) oder
                  ganz (rechtsbündig) zurückgesetzt, damit sie an ihrer Stelle bleibt. Abweichung höchstens Bruchteile eines Millimeters. */
               const dir = Z.dreh ? -1 : 1, MIN = .23 * size, weit = [];

@@ -37,12 +37,12 @@
     '.rdg-karte{position:fixed;left:0;top:0;z-index:2147483001;width:360px;max-width:calc(100vw - 32px);box-sizing:border-box;' +
       'padding:22px 24px 20px;border-radius:18px;color:#281a21;background:linear-gradient(180deg,#f9f7f6,#ece8e6);' +
       'box-shadow:0 1px 0 #ffffff inset,0 0 0 1px rgba(71,30,42,.22),0 30px 60px -24px rgba(17,12,15,.6),0 10px 22px -12px rgba(17,12,15,.4);' +
-      'font:15px/1.55 Montserrat,system-ui,sans-serif;animation:rdg-auf .42s cubic-bezier(.2,.8,.2,1) both}' +
+      'font:15px/1.55 Raleway,system-ui,sans-serif;animation:rdg-auf .42s cubic-bezier(.2,.8,.2,1) both}' +
     '@keyframes rdg-auf{from{transform:translate3d(var(--rx,0),calc(var(--ry,0px) + 14px),0)}to{transform:translate3d(var(--rx,0),var(--ry,0),0)}}' +
     '.rdg-karte{transform:translate3d(var(--rx,0),var(--ry,0),0)}' +
     '.rdg-zier{display:flex;align-items:center;gap:10px;font:500 10px/1 Open Sans,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#54404a}' +
     '.rdg-zier i{flex:1;height:1px;background:linear-gradient(90deg,#e2d0c6,rgba(226,208,198,0))}' +
-    '.rdg-karte h3{margin:12px 0 6px;font:500 27px/1.12 "Della Respira",Georgia,serif;color:#281a21;letter-spacing:0}' +
+    '.rdg-karte h3{margin:12px 0 6px;font:500 27px/1.12 "Tenor Sans",Georgia,serif;color:#281a21;letter-spacing:0}' +
     '.rdg-karte p{margin:0;color:rgba(24,16,20,.78)}' +
     '.rdg-fuss{display:flex;align-items:center;gap:14px;margin-top:20px}' +
     '.rdg-karte .rdg-weg{display:flex;gap:5px;flex:1 1 auto;min-width:64px}.rdg-karte .rdg-weg b{display:block;height:3px;flex:1 1 0;min-width:6px;max-width:26px;border-radius:2px;background:rgba(40,26,33,.14)}.rdg-karte .rdg-weg b.da{background:#60293a}' +
@@ -58,8 +58,8 @@
     '.rdg-los:focus-visible,.rdg-zu:focus-visible{outline:2px solid #60293a;outline-offset:3px}' +
     /* Werkzeug-Stile (La Carte vergrössert Knöpfe und Schrift) dürfen die Karte nicht verändern */
     '.rdg-karte,.rdg-karte *{box-sizing:border-box!important}' +
-    '.rdg-karte p{font:15px/1.55 Montserrat,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}' +
-    '.rdg-karte h3{font:500 27px/1.12 "Della Respira",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important}' +
+    '.rdg-karte p{font:15px/1.55 Raleway,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}' +
+    '.rdg-karte h3{font:500 27px/1.12 "Tenor Sans",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important}' +
     '.rdg-karte .rdg-fuss{flex-wrap:nowrap!important}' +
     '.rdg-karte .rdg-zu,.rdg-karte .rdg-los{font:500 10px/1 "DM Mono",ui-monospace,monospace!important;letter-spacing:.14em!important;text-transform:uppercase!important;min-width:0!important;width:auto!important;outline:0;border:0!important;margin:0!important}' +
     '.rdg-karte .rdg-zu{height:auto!important;padding:6px 2px!important;background:none!important;box-shadow:none!important;color:#54404a!important}' +
@@ -204,7 +204,7 @@
     '.rdg-schild.weg{animation:none;transform:translate3d(0,calc(100% + 60px),0)}' +
     '.rdg-schild__t{display:flex;flex-direction:column;gap:4px;line-height:1}' +
     '.rdg-schild__t small{font:500 9px/1 Open Sans,Georgia,serif!important;letter-spacing:.2em!important;text-transform:uppercase;color:#54404a}' +
-    '.rdg-schild__t b{font:500 19px/1 "Della Respira",Georgia,serif!important;letter-spacing:0!important;color:#281a21}' +
+    '.rdg-schild__t b{font:500 19px/1 "Tenor Sans",Georgia,serif!important;letter-spacing:0!important;color:#281a21}' +
     '.rdg-schild .rdg-los{flex:none;margin:0!important;display:inline-flex;align-items:center;gap:10px;height:38px!important;padding:0 5px 0 15px!important;border:0!important;border-radius:999px!important;cursor:pointer;' +
       'font:500 9.5px/1 "DM Mono",ui-monospace,monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#e5e0dd!important;' +
       'background:linear-gradient(180deg,#403138,#281a21 55%,#181014)!important;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 16px -10px rgba(17,12,15,.8)!important}' +

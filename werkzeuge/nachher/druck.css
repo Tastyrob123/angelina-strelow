@@ -1,11 +1,11 @@
 /* Nach dem Abend · Papier der Unterlagen (Mappe A4, Karte A6 quer, Brief A4). Gestaltung 06.11.2026 nach ihren Mappen und Drucksachen
    (beigaben/mappen/_bau/mappe.css, beigaben/drucksachen): Night mit ihrer Tapete für Deckblatt, Schluss und Kartenvorderseite, Salt für Inhalt;
-   Fotos gross und ungeschnitten mit ihrer feinen Rahmenlinie innen, Siegel und Logo im Original, Della Respira gross (eine Stärke), Lauf Montserrat 300/400/500.
+   Fotos gross und ungeschnitten mit ihrer feinen Rahmenlinie innen, Siegel und Logo im Original, Tenor Sans gross (eine Stärke), Lauf Raleway 300/400/500.
    Nie fett, nie kursiv. Sperrung höchstens .08em (pdftotext liest sonst Buchstabe für Buchstabe, Fehlerbuch 10a). --k (1 bis .72) setzt eine Seite enger, wenn sie sonst übersteht (DRUCK.einpassen).
    Gilt für druck.html (Druck, PDF) und die Vorschau im Werkzeug. Schriften: im Werkzeug aus dem Kleid, auf der Druckseite aus druck-seite.css (nie zweimal anmelden, Prüfung 2, N4). */
 html{font-synthesis:none}em,i,cite,dfn,address,var{font-style:normal}
-.dr-seite{--dr-night:#0C0A0B;--dr-salt:#F5F5F5;--dr-sand:#E1CFC5;--dr-berry:#49202D;--dr-olive:#8C8F71;--dr-grau:#6E6467;--dr-linie:#A1948D;--dr-tinte:#1A1215;--k:1;
-  position:relative;overflow:hidden;background:var(--dr-salt);color:var(--dr-night);font-family:'Montserrat',system-ui,sans-serif;font-weight:400;font-style:normal;
+.dr-seite{--dr-night:#0C0A0B;--dr-salt:#F9F9F9;--dr-sand:#E1CFC5;--dr-berry:#48202D;--dr-olive:#8D8F71;--dr-grau:#6E6467;--dr-linie:#A1948D;--dr-tinte:#1A1215;--k:1;
+  position:relative;overflow:hidden;background:var(--dr-salt);color:var(--dr-night);font-family:'Raleway',system-ui,sans-serif;font-weight:400;font-style:normal;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box;font-kerning:normal;
   font-size:16px;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;text-align:left;text-rendering:auto;-webkit-font-smoothing:auto}   /* nichts vom Werkzeug erben: Vorschau = PDF (Prüfung 6, N10) */
 .dr-seite *{box-sizing:border-box}
@@ -15,7 +15,7 @@ html{font-synthesis:none}em,i,cite,dfn,address,var{font-style:normal}
 .dr-hell{background:var(--dr-salt) url('/angelina-strelow/werkzeuge/assets/zeichen/tapete-hell-a.svg') 0 0/30mm auto}
 .dr-dunkel{background:var(--dr-night) url('/angelina-strelow/werkzeuge/assets/zeichen/tapete-dunkel-a.svg') 0 0/30mm auto;color:var(--dr-salt)}
 /* Ihre Rahmenlinie: fein, innen um die Fläche */
-.dr-rahmen{position:absolute;inset:8mm;border:.25mm solid rgba(73,32,45,.5);pointer-events:none;z-index:3}
+.dr-rahmen{position:absolute;inset:8mm;border:.25mm solid rgba(72,32,45,.5);pointer-events:none;z-index:3}
 .dr-dunkel .dr-rahmen{border-color:rgba(225,207,197,.42)}
 .dr-a6 .dr-rahmen{inset:4.5mm}
 .dr-koerper{position:absolute;left:22mm;right:22mm;top:22mm;bottom:24mm;display:flex;flex-direction:column}
@@ -24,7 +24,7 @@ html{font-synthesis:none}em,i,cite,dfn,address,var{font-style:normal}
 .dr-nr{white-space:nowrap}
 .dr-siegel{display:block;width:11mm;height:auto;margin:0 auto;flex:none}
 .dr-logo{display:block;width:44mm;height:auto;margin:0 auto;flex:none}
-h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__satz,.dr-satz,.dr-mono,.dr-koch{font-family:'Della Respira','Montserrat',serif;font-weight:400;font-style:normal;letter-spacing:0}
+h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__satz,.dr-satz,.dr-mono,.dr-koch{font-family:'Tenor Sans','Raleway',serif;font-weight:400;font-style:normal;letter-spacing:0}
 .dr-seite h1,.dr-seite h2{margin:0;line-height:1.06;letter-spacing:-.005em;text-wrap:balance}
 .dr-etikett{margin:0;font-weight:500;font-size:6.6pt;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--dr-berry)}
 .dr-dunkel .dr-etikett{color:var(--dr-sand)}
@@ -32,7 +32,7 @@ h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__sat
 /* Fotos: ganz, nie beschnitten, nie breiter als ihre Auflösung trägt; innen die feine Linie wie auf ihren Kacheln */
 .dr-foto{position:relative;display:inline-block;margin:0;line-height:0;flex:none;max-width:100%}
 .dr-foto img{display:block;width:auto;height:auto;max-width:100%}
-.dr-foto::after{content:'';position:absolute;inset:2.8mm;border:.25mm solid rgba(245,245,245,.8);pointer-events:none}
+.dr-foto::after{content:'';position:absolute;inset:2.8mm;border:.25mm solid rgba(249,249,249,.8);pointer-events:none}
 
 /* 1 Deckblatt */
 .dr-deck{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%}
@@ -40,7 +40,7 @@ h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__sat
 .dr-deck__text{display:flex;flex-direction:column;align-items:center;margin:calc(9mm * var(--k)) 0 0;max-width:150mm}
 .dr-mono{margin:0 0 3mm;font-size:13pt;letter-spacing:.04em;color:var(--dr-sand)}
 .dr-deck h1{margin-top:3.4mm;font-size:calc(34pt * var(--k));color:var(--dr-salt)}
-.dr-wann{margin:3.6mm 0 0;font-weight:300;font-size:10pt;line-height:1.5;color:rgba(245,245,245,.82)}
+.dr-wann{margin:3.6mm 0 0;font-weight:300;font-size:10pt;line-height:1.5;color:rgba(249,249,249,.82)}
 .dr-kurz{margin:2mm 0 0;font-weight:300;font-size:9pt;line-height:1.5;color:rgba(225,207,197,.86)}
 .dr-satz{margin:calc(6mm * var(--k)) 0 0;max-width:118mm;font-size:13.5pt;line-height:1.42;color:var(--dr-sand);text-wrap:balance}
 .dr-deck .dr-logo{margin-top:auto;width:40mm}
@@ -63,8 +63,8 @@ h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__sat
 .dr-gang__b{margin:calc(1.6mm * var(--k)) auto 0;max-width:112mm;font-weight:300;font-size:calc(9.4pt * var(--k));line-height:1.5;color:var(--dr-grau);text-wrap:balance}
 .dr-wein{margin:calc(2.2mm * var(--k)) 0 0;font-size:calc(8.8pt * var(--k));line-height:1.45;color:var(--dr-berry)}
 .dr-wein span{color:var(--dr-grau);font-weight:300}
-.dr-gang--empfang .dr-wein,.dr-gang--aus .dr-wein{font-family:'Della Respira','Montserrat',serif;font-size:calc(14pt * var(--k));color:var(--dr-night)}
-.dr-gang--empfang .dr-wein span,.dr-gang--aus .dr-wein span{font-family:'Montserrat',system-ui,sans-serif;font-size:calc(8.6pt * var(--k))}
+.dr-gang--empfang .dr-wein,.dr-gang--aus .dr-wein{font-family:'Tenor Sans','Raleway',serif;font-size:calc(14pt * var(--k));color:var(--dr-night)}
+.dr-gang--empfang .dr-wein span,.dr-gang--aus .dr-wein span{font-family:'Raleway',system-ui,sans-serif;font-size:calc(8.6pt * var(--k))}
 .dr-gaeste{width:100%;margin-top:calc(10mm * var(--k));padding-top:calc(6mm * var(--k));border-top:.25mm solid var(--dr-linie);break-inside:avoid}
 .dr-gaeste__namen{margin:0 auto;max-width:132mm;font-weight:300;font-size:calc(9pt * var(--k));line-height:1.75;color:var(--dr-night);text-wrap:balance}
 .dr-koch{margin:0;padding-top:calc(7mm * var(--k));font-size:calc(14pt * var(--k));color:var(--dr-berry)}
@@ -100,7 +100,7 @@ h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__sat
 .dr-karte-vorn{display:flex;align-items:center;justify-content:center}
 .dr-karte-bild{position:absolute;inset:0;margin:0;overflow:hidden}
 .dr-karte-bild img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.dr-karte-vorn .dr-rahmen{inset:4.5mm;border-color:rgba(245,245,245,.85);z-index:1}
+.dr-karte-vorn .dr-rahmen{inset:4.5mm;border-color:rgba(249,249,249,.85);z-index:1}
 .dr-karte-schild{position:relative;z-index:2;break-inside:avoid;width:66mm;padding:6.5mm 6mm 6mm;display:flex;flex-direction:column;align-items:center;text-align:center;
   background:var(--dr-night) url('/angelina-strelow/werkzeuge/assets/zeichen/tapete-dunkel-a.svg') 0 0/30mm auto;box-shadow:0 0 0 .25mm rgba(225,207,197,.55) inset,0 0 0 1.6mm var(--dr-night) inset,0 0 0 1.85mm rgba(225,207,197,.35) inset}
 .dr-karte-schild .dr-siegel{width:7mm;margin-bottom:3.6mm}
@@ -111,7 +111,7 @@ h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__sat
 .dr-karte-vorn--ohne .dr-karte-satz{font-size:21pt}
 .dr-karte-vorn--ohne .dr-rahmen{border-color:rgba(225,207,197,.42)}
 .dr-karte-hinten{background:var(--dr-salt)}
-.dr-karte-hinten .dr-rahmen{border-color:rgba(73,32,45,.45)}
+.dr-karte-hinten .dr-rahmen{border-color:rgba(72,32,45,.45)}
 .dr-karte-hinten .dr-koerper{left:10mm;right:10mm;top:10mm;bottom:10mm;flex-direction:row;align-items:stretch;gap:7mm}
 .dr-karte-portraet{flex:none;height:100%;line-height:0}
 .dr-karte-portraet img{height:100%;width:auto;max-width:none;aspect-ratio:4/5;object-fit:cover}
@@ -119,7 +119,7 @@ h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__sat
 .dr-karte-rechts{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:2mm 0 1mm}
 .dr-karte-rechts .dr-wortmarke{width:28mm}
 .dr-karte-zeilen{width:100%}
-.dr-karte-zeilen p{margin:0;font-family:'Della Respira','Montserrat',serif;font-size:calc(11.5pt * var(--k));line-height:1.38;color:var(--dr-night);text-align:center;text-wrap:balance}
+.dr-karte-zeilen p{margin:0;font-family:'Tenor Sans','Raleway',serif;font-size:calc(11.5pt * var(--k));line-height:1.38;color:var(--dr-night);text-align:center;text-wrap:balance}
 .dr-karte-hinten .dr-sig{align-self:center;font-size:calc(22pt * var(--k))}
 .dr-karte-hinten img.dr-sig{height:calc(10mm * var(--k));object-position:center}
 .dr-karte-rechts .dr-siegel{width:5.5mm}
@@ -130,13 +130,13 @@ h1,h2,.dr-gang__g,.dr-karte-satz,.dr-unterschrift,.dr-bildzeile,.dr-schluss__sat
 .dr-brief .dr-logo{width:46mm;margin:0 auto 12mm}
 .dr-an{display:grid;grid-template-columns:1fr 1fr;gap:2mm 10mm;margin:0 0 11mm;padding:5mm 0;border-top:.25mm solid var(--dr-linie);border-bottom:.25mm solid var(--dr-linie)}
 .dr-an dt{font-weight:500;font-size:6.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--dr-berry)}
-.dr-an dd{margin:1.4mm 0 0;font-family:'Della Respira','Montserrat',serif;font-size:13pt;line-height:1.3}
-.dr-an dd small{display:block;margin-top:.8mm;font-family:'Montserrat',system-ui,sans-serif;font-weight:300;font-size:8.4pt;color:var(--dr-grau)}
+.dr-an dd{margin:1.4mm 0 0;font-family:'Tenor Sans','Raleway',serif;font-size:13pt;line-height:1.3}
+.dr-an dd small{display:block;margin-top:.8mm;font-family:'Raleway',system-ui,sans-serif;font-weight:300;font-size:8.4pt;color:var(--dr-grau)}
 .dr-brief__text p{margin:0 0 4.6mm;font-weight:300;font-size:10.8pt;line-height:1.7;color:var(--dr-night)}
 .dr-folge .dr-koerper{top:22mm}
 
-/* Unterschrift: ihre echte als Bild (hinterlegt im Werkzeug), sonst Pinyon Script aus ihrer Marke (marke/marke.json) */
-.dr-sig{margin:0;font-family:'Pinyon Script','Della Respira',serif;font-weight:400;font-size:30pt;line-height:1.05;letter-spacing:0;color:var(--dr-berry)}
+/* Unterschrift: ihre echte als Bild (hinterlegt im Werkzeug), sonst Luxurious Script aus ihrer Marke (marke/marke.json) */
+.dr-sig{margin:0;font-family:'Luxurious Script','Tenor Sans',serif;font-weight:400;font-size:30pt;line-height:1.05;letter-spacing:0;color:var(--dr-berry)}
 .dr-sig--bild{display:block;width:auto;height:16mm;max-width:70mm;object-fit:contain;object-position:left center;mix-blend-mode:multiply}   /* weisses Papier des Scans verschwindet */
 .dr-sig--hell{margin-top:6mm;font-size:40pt;color:var(--dr-sand)}
 img.dr-sig--hell{height:20mm;margin-left:auto;margin-right:auto;object-position:center;filter:invert(1) sepia(.35) brightness(.92);mix-blend-mode:screen}
@@ -156,7 +156,7 @@ img.dr-sig--hell{height:20mm;margin-left:auto;margin-right:auto;object-position:
 .dr-tisch h2::after{content:'';display:block;width:14mm;height:.35mm;margin:calc(6mm * var(--k)) auto 0;background:var(--dr-berry)}
 .dr-tisch .dr-gaeste{margin:auto 0;padding:0;border:0}
 .dr-tisch .dr-gaeste>.dr-gang__n{display:none}
-.dr-tisch .dr-gaeste__namen{max-width:150mm;font-family:'Della Respira','Montserrat',serif;font-weight:400;font-size:calc(17pt * var(--k));line-height:1.7}
+.dr-tisch .dr-gaeste__namen{max-width:150mm;font-family:'Tenor Sans','Raleway',serif;font-weight:400;font-size:calc(17pt * var(--k));line-height:1.7}
 
 /* Brief: Kopf, Text, gestalteter Schluss (Gruss, Unterschrift, Name, Siegel, Porträt mit ihrer Linie); --ph = Höhe des Porträts */
 .dr-brief{display:flex;flex-direction:column;height:100%}

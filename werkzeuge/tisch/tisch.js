@@ -563,7 +563,7 @@
   function ansichtGestaltungen() {
     kopf('Gestaltungen', T.STIL_REIHE.length + ' Stile in deinen Farben');
     const a = beispielAbend();
-    $('#ansicht').innerHTML = WO.startbild({ werkzeug: 'tisch', art: 'buehne', foto: foto('festtafel', 1000), h1: 'Gestaltungen <em>für jeden Anlass</em>', satz: 'Jeder Stil ist aus einem Guss: deine Rahmenlinie als Ornament, Della Respira für Titel, Montserrat zum Lesen. Gezeigt an der Menükarte von ' + esc(a.gastgeber.name) + '.' })
+    $('#ansicht').innerHTML = WO.startbild({ werkzeug: 'tisch', art: 'buehne', foto: foto('festtafel', 1000), h1: 'Gestaltungen <em>für jeden Anlass</em>', satz: 'Jeder Stil ist aus einem Guss: deine Rahmenlinie als Ornament, Tenor Sans für Titel, Raleway zum Lesen. Gezeigt an der Menükarte von ' + esc(a.gastgeber.name) + '.' })
       + `<div class="ti-raster" id="ti-raster"></div>`;
     const r = $('#ti-raster');
     T.STIL_REIHE.forEach(s => {

@@ -29,7 +29,7 @@
      solange noch kein Text die Schrift verlangt hat (Firefox zeigte so Text vor der Schrift). */
   var schrift = false, wartBilder = 0;
   if (document.fonts && document.fonts.load) {
-    var faces = ["400 16px 'Della Respira'", "300 16px Montserrat", "400 16px Montserrat", "500 16px Montserrat", "400 16px 'Angelina Mono'"];
+    var faces = ["400 16px 'Tenor Sans'", "300 16px Raleway", "400 16px Raleway", "500 16px Raleway", "400 16px 'Angelina Mono'"];
     Promise.all(faces.map(function (x) { return document.fonts.load(x).catch(function () {}); })).then(function () { return document.fonts.ready; }).then(function () { schrift = true; }, function () { schrift = true; });
   } else schrift = true;
   /* Hintergrundbilder im ersten Bild (Seiten ohne <img> oben): <html data-auftakt-bilder="url url"> */

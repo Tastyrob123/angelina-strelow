@@ -1,7 +1,7 @@
 /* Das Angebot als A4-Blatt in Angelinas Marke. Ein Satz für Vorschau im Werkzeug und PDF (blatt-pdf.html, blatt_pdf.js), damit beide gleich sind
    (Master 2.5: Daten statt Dokument). Neu gesetzt am 06.11.2026 nach Roberts «Das muss viel schöner aussehen»: Massstab Leistungsmappe und Briefbogen
-   (beigaben/mappen, beigaben/drucksachen). Kopf wie der Briefbogen (Siegel mit Namen), Titel gross und zweifarbig in Della Respira, ein Foto von ihr mit ihrer
-   Linie innen, die Leistungen gesetzt mit Bild, Preise in Della Respira, die Summe auf dunkler Tafel, Fuss mit ihrem Satz und Kontakt (Gestaltung in blatt.css).
+   (beigaben/mappen, beigaben/drucksachen). Kopf wie der Briefbogen (Siegel mit Namen), Titel gross und zweifarbig in Tenor Sans, ein Foto von ihr mit ihrer
+   Linie innen, die Leistungen gesetzt mit Bild, Preise in Tenor Sans, die Summe auf dunkler Tafel, Fuss mit ihrem Satz und Kontakt (Gestaltung in blatt.css).
    Nie fett, nie kursiv, Sperrung höchstens .08em (Fehlerbuch 10a, pdftotext). Keine Bearbeitungsspuren, kein «Beispiel» auf dem Blatt.
    Umbruch: Die Schrift wird nie kleiner; passt es nicht auf eine Seite, gehen die Bausteine sauber auf Folgeseiten mit kleinem Kopf und «Seite x von y» im Fuss.
    Summe und Unterschrift nie abgeschnitten (Prüfung 05.11.2026, Punkt 1). Emojis lässt das Blatt weg (Punkt 15: sonst Type 3 im PDF).
@@ -51,7 +51,7 @@
   window.ANGEBOT_HOECHSTENS = hoechstens;
   var UST = { offen: '', klein: 'Gemäss § 19 UStG wird keine Umsatzsteuer berechnet.', brutto: 'Alle Beträge enthalten 19 % Umsatzsteuer.' };
   /* Neues Blatt (06.11.2026, Robert: «Das muss viel schöner aussehen»): Kopf wie ihr Briefbogen (Siegel mit Namen), Titel gross und zweifarbig wie in der
-     Leistungsmappe, ein echtes Foto von ihr mit ihrer Rahmenlinie, die Leistungen gesetzt mit Bild wie in der Mappe, Preise in Della Respira, die Summe
+     Leistungsmappe, ein echtes Foto von ihr mit ihrer Rahmenlinie, die Leistungen gesetzt mit Bild wie in der Mappe, Preise in Tenor Sans, die Summe
      auf dunklem Grund abgesetzt, Fuss mit ihrem Satz und Kontakt. Inhalt, Daten und Rechnung unverändert. */
   var MARKE = '<img class="ab-marke" src="/angelina-strelow/werkzeuge/assets/zeichen/ganz-berry.svg" width="3044" height="2193" alt="Angelina Strelow · Exklusive Gastgeberin">';
   var MARKE_KLEIN = '<img class="ab-marke" src="/angelina-strelow/werkzeuge/assets/zeichen/wortmarke-berry.svg" width="3044" height="660" alt="Angelina Strelow">';
@@ -97,7 +97,7 @@
       + (d.anzahlung ? '<div class="ab-anz"><span>Anzahlung bei Zusage (' + esc(zahl(d.anzahlung)) + ' %)</span><span class="ab-z">' + geld(d.anzahlung_betrag) + '</span></div>' : '') + '</div>'
       + '<p class="ab-gilt">' + (d.gueltig_bis ? 'Dieses Angebot gilt bis zum ' + esc(tag(d.gueltig_bis)) + '. ' : '') + (UST[d.ust] || '') + '</p></div></section>');
     /* Schlussblock (06.11.2026, Robert: «unten mit herzlich Angelina noch schön eine Unterschrift, noch ein Bild von ihr dazu, ihr Logo»): wie ein Brief von ihr.
-       Gruss aus den Einstellungen, die letzte Zeile ist die Unterschrift: in Pinyon Script (ihre Schreibschrift laut Markenbuch, «Unterschrift») oder als Bild ihrer
+       Gruss aus den Einstellungen, die letzte Zeile ist die Unterschrift: in Luxurious Script (ihre Schreibschrift laut Markenbuch, «Unterschrift») oder als Bild ihrer
        echten Unterschrift, wenn sie eines in den Einstellungen hinterlegt hat. Daneben ein Porträt mit ihrer Linie, ihr Siegel und ihr Satz. Der Block wächst in den
        freien Raum der letzten Seite (schlussRaum), nie leere Fläche über dem Gruss. */
     var zl = unter.split('\n'), name = zl.pop() || 'Angelina', gruss = zl.join('\n');

@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="de" data-wo-titel="Anleitung · {name} · Angelina Strelow">
 <head>
-<meta charset="utf-8"><script src="/angelina-strelow/werkzeuge/demo.js?v=1795176204"></script>
+<meta charset="utf-8"><script src="/angelina-strelow/werkzeuge/ts-sicher.js?v=1797569747"></script><script src="/angelina-strelow/werkzeuge/beispiel.js?v=1797569747"></script><script src="/angelina-strelow/werkzeuge/demo.js?v=1797569747"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anleitung · Anfragen &amp; Angebote · Angelina Strelow</title>
 <meta name="description" content="Schritt für Schritt durch Anfragen &amp; Angebote: jede Anfrage an einem Ort, Antwort aus deinen Bausteinen, Angebot in deiner Marke.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0C0A0B">
 <link rel="icon" href="/angelina-strelow/werkzeuge/assets/oberflaeche/kleid/angelina-zeichen.svg?v=1">
-<link rel="preload" href="/angelina-strelow/werkzeuge/assets/schrift/DellaRespira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/angelina-strelow/werkzeuge/assets/schrift/TenorSans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Della Respira';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/DellaRespira.woff2') format('woff2')}
-@font-face{font-family:'Montserrat';font-weight:300;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Montserrat-300.woff2') format('woff2')}
-@font-face{font-family:'Montserrat';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Montserrat-400.woff2') format('woff2')}
-@font-face{font-family:'Montserrat';font-weight:500 600;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Montserrat-500.woff2') format('woff2')}
+@font-face{font-family:'Tenor Sans';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/TenorSans.woff2') format('woff2');size-adjust:93%}
+@font-face{font-family:'Raleway';font-weight:300;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Raleway-var.woff2') format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Raleway-var.woff2') format('woff2')}
+@font-face{font-family:'Raleway';font-weight:500 600;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Raleway-var.woff2') format('woff2')}
 @font-face{font-family:'Angelina Mono';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/DMMono-normal-400.woff2') format('woff2')}
-:root{--navy:#1E1418;--nacht:#0C0A0B;--papier:#F4EFEC;--weiss:#FBF8F6;--gold:#E1CFC5;--messing:#6A3444;--taupe:#49202D;--tinte:#1A1215;--serif:'Della Respira',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--mono:'Angelina Mono',ui-monospace,monospace}
+:root{--navy:#1E1418;--nacht:#0C0A0B;--papier:#F4EFEC;--weiss:#FBF8F6;--gold:#E1CFC5;--messing:#6A3444;--taupe:#48202D;--tinte:#1A1215;--serif:'Tenor Sans',Georgia,serif;--sans:'Raleway',system-ui,sans-serif;--mono:'Angelina Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:16px/1.65 var(--sans);color:var(--tinte);background:linear-gradient(rgba(229,224,221,.86),rgba(229,224,221,.86)),url('/angelina-strelow/werkzeuge/assets/zeichen/tapete-hell-a.svg') 0 0/224px 224px,var(--papier)}
 a{color:inherit}
@@ -55,9 +55,9 @@ figcaption{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;c
 h1,h2,h3,h4,figcaption{text-wrap:balance}
 .zs{white-space:nowrap}
 </style>
-<script src="/angelina-strelow/werkzeuge/assets/oberflaeche/kleid/angelina.js?v=1795176204"></script>
-<script src="/angelina-strelow/werkzeuge/assets/oberflaeche/oberflaeche.js?v=1795176204" defer></script>
-<script src="studio/namen.js?v=1795176204" defer></script>
+<script src="/angelina-strelow/werkzeuge/assets/oberflaeche/kleid/angelina.js?v=1797569747"></script>
+<script src="/angelina-strelow/werkzeuge/assets/oberflaeche/oberflaeche.js?v=1797569747" defer></script>
+<script src="studio/namen.js?v=1797569747" defer></script>
 </head>
 <body>
 <header class="kopf"><b>Anleitung · <span data-wo-name="anfragen">Werkzeug</span></b><nav><a class="kn" href="#kapitel">Kapitel</a><a class="kn gold" href="./">Werkzeug öffnen</a></nav></header>
@@ -131,6 +131,6 @@ h1,h2,h3,h4,figcaption{text-wrap:balance}
 <div class="hilfe"><div><b>MELDUNG MIT STICHWORT</b><p>Jede Meldung beginnt mit einem Stichwort. «Was tun?» führt zur Prüfseite, dort steht Sehen, Grund und Tun.</p></div><div><b>ZWEI FENSTER</b><p>Hat ein anderes Fenster zuerst gespeichert, holt das Werkzeug den neuen Stand und speichert nur, was du selbst geändert hast; das andere bleibt. Habt ihr beide dasselbe Feld geändert, nennt die Meldung den Wert dort, bei einem Text genau den Teil, der dort anders lautet. Deine Eingabe bleibt, «Beides behalten» setzt den Teil von dort in deinen Text. Habt ihr an derselben Stelle geschrieben, steht dein Satz zuerst, dann der von dort, jeder ganz; was in beiden gleich lautet, steht einmal. Erst dein zweites Speichern gilt.</p></div><div><b>KURZER RUNDGANG</b><p>Links unten im Rand «Kurzer Rundgang» zeigt in vier Schritten, wo was liegt.</p></div></div></section>
 </main>
 <div class="gross" id="gross" role="dialog" aria-label="Bild gross"><img alt=""></div>
-<script src="studio/anleitung.js?v=1795176204"></script>
+<script src="studio/anleitung.js?v=1797569747"></script>
 </body>
 </html>

@@ -1,16 +1,16 @@
 /* Der Abendplan · Blatt (05.11.2026, neu gesetzt 06.11.2026 nach ihrer Leistungsmappe und ihren Drucksachen, beigaben/mappen und beigaben/drucksachen).
-   Satz für Vorschau, PDF und Handy. «Dein Abend»: Salz mit ihrer Tapete, Foto des Abends mit Rahmenlinie, Siegel, Titel gross in Della Respira,
+   Satz für Vorschau, PDF und Handy. «Dein Abend»: Salz mit ihrer Tapete, Foto des Abends mit Rahmenlinie, Siegel, Titel gross in Tenor Sans,
    Zeiten abgesetzt, Ablauf als Zeitleiste, Menü als gesetzte Karte in doppelter Rahmenlinie, Fuss mit Kontakt. Arbeitsblatt: klar, Kopf auf Creme,
-   Zeiten links gross, Internes erkennbar. Lauf Montserrat in den festen Schnitten 300/400/500, Titel Della Respira 400. Nie fett, nie kursiv,
+   Zeiten links gross, Internes erkennbar. Lauf Raleway in den festen Schnitten 300/400/500, Titel Tenor Sans 400. Nie fett, nie kursiv,
    Sperrung höchstens .08em (Fehlerbuch 10a, Druckschriften: pdftotext liest sonst zerfallene Wörter). Farben wie mappe.css. */
-@font-face{font-family:'Della Respira';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/DellaRespira.woff2') format('woff2')}
-@font-face{font-family:'Montserrat Blatt';font-weight:300;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Montserrat-300.woff2') format('woff2')}
-@font-face{font-family:'Montserrat Blatt';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Montserrat-400.woff2') format('woff2')}
-@font-face{font-family:'Montserrat Blatt';font-weight:500;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Montserrat-500.woff2') format('woff2')}
+@font-face{font-family:'Tenor Sans';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/TenorSans.woff2') format('woff2');size-adjust:93%}
+@font-face{font-family:'Raleway Blatt';font-weight:300;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Raleway-var.woff2') format('woff2')}
+@font-face{font-family:'Raleway Blatt';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Raleway-var.woff2') format('woff2')}
+@font-face{font-family:'Raleway Blatt';font-weight:500;font-display:block;src:url('/angelina-strelow/werkzeuge/assets/schrift/Raleway-var.woff2') format('woff2')}
 :root{
-  --night:#0C0A0B;--salz:#F5F5F5;--sand:#E1CFC5;--beere:#49202D;--creme:#EDE7E3;--grau:#6E6467;--linie:#A1948D;
-  --haar:rgba(12,10,11,.12);--rahmen:rgba(73,32,45,.4);
-  --t:'Della Respira',Georgia,serif;--lauf:'Montserrat Blatt',Montserrat,system-ui,sans-serif;
+  --night:#0C0A0B;--salz:#F9F9F9;--sand:#E1CFC5;--beere:#48202D;--creme:#EDE7E3;--grau:#6E6467;--linie:#A1948D;
+  --haar:rgba(12,10,11,.12);--rahmen:rgba(72,32,45,.4);
+  --t:'Tenor Sans',Georgia,serif;--lauf:'Raleway Blatt',Raleway,system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -44,7 +44,7 @@ img{display:block}
 /* Foto auf einer Seite mit viel freiem Raum (gestalten() in blatt.js): ihr Foto, innere Rahmenlinie wie auf ihren Kacheln */
 .bl-fuellbild{flex:none;position:relative;margin:calc(8mm * var(--s,1)) calc(6mm * var(--s,1)) 0;overflow:hidden;background:var(--night)}
 .bl-fuellbild img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.bl-fuellbild::after{content:'';position:absolute;inset:3.2mm;border:.25mm solid rgba(245,245,245,.78)}
+.bl-fuellbild::after{content:'';position:absolute;inset:3.2mm;border:.25mm solid rgba(249,249,249,.78)}
 .bl-seitenfuss{position:absolute;left:16mm;right:16mm;bottom:11mm;display:flex;justify-content:space-between;gap:6mm;font-weight:500;font-size:6pt;letter-spacing:.08em;text-transform:uppercase;color:var(--grau)}
 
 /* Etiketten, Titel, Linie */
@@ -58,9 +58,9 @@ img{display:block}
 .blatt--erste{--foto:86mm}
 .bl-bild{position:absolute;left:12mm;right:12mm;top:12mm;height:var(--foto);overflow:hidden;background:var(--night)}
 .bl-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.bl-bild::after{content:'';position:absolute;inset:3.2mm;border:.25mm solid rgba(245,245,245,.78)}
+.bl-bild::after{content:'';position:absolute;inset:3.2mm;border:.25mm solid rgba(249,249,249,.78)}
 .bl-siegel{position:absolute;left:50%;top:var(--foto);width:24mm;height:24mm;margin-left:-12mm;border-radius:50%;background:var(--salz);display:grid;place-items:center;box-shadow:0 0 0 .25mm var(--rahmen);z-index:3}
-.bl-siegel::after{content:'';position:absolute;inset:1.3mm;border-radius:50%;border:.15mm solid rgba(73,32,45,.28)}
+.bl-siegel::after{content:'';position:absolute;inset:1.3mm;border-radius:50%;border:.15mm solid rgba(72,32,45,.28)}
 .bl-siegel img{height:15mm;width:auto}
 .blatt--gastgeber.blatt--erste .inhalt{top:calc(var(--foto) + 28mm)}
 .blatt--gastgeber .inhalt{left:22mm;right:22mm}
@@ -99,7 +99,7 @@ img{display:block}
 
 /* Das Menü: gesetzte Karte in doppelter Rahmenlinie, Gang für Gang mittig, Rauten dazwischen */
 .bl-karte{position:relative;margin:calc(9mm * var(--s,1)) calc(6mm * var(--s,1)) 0;padding:calc(10mm * var(--s,1) + var(--luft,0px)) calc(12mm * var(--s,1)) calc(10mm * var(--s,1) + var(--luft,0px));background:#FAF9F8;border:.25mm solid var(--rahmen);text-align:center}
-.bl-karte::before{content:'';position:absolute;inset:1.3mm;border:.15mm solid rgba(73,32,45,.25);pointer-events:none}
+.bl-karte::before{content:'';position:absolute;inset:1.3mm;border:.15mm solid rgba(72,32,45,.25);pointer-events:none}
 .bl-karte__t{font-family:var(--t);font-weight:400;font-size:calc(24pt * var(--s,1));line-height:1.1;color:var(--night)}
 .bl-karte__kopf .bl-strich{margin:calc(4mm * var(--s,1)) auto calc(6mm * var(--s,1))}
 .bl-karte__teil{margin-top:calc(2mm * var(--s,1));font-weight:500;font-size:calc(6.4pt * var(--s,1));letter-spacing:.08em;text-transform:uppercase;color:var(--grau)}
@@ -134,14 +134,14 @@ img{display:block}
 .bl-zwei li::before{content:'';position:absolute;left:.4mm;top:calc(2.4mm * var(--s,1));width:1.2mm;height:1.2mm;background:var(--beere);transform:rotate(45deg)}
 
 /* Schluss: ihr Satz, Name, Kontakt */
-@font-face{font-family:'Angelina Hand';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/abendplan/schrift/PinyonScript.woff2') format('woff2')}
+@font-face{font-family:'Angelina Hand';font-weight:400;font-display:block;src:url('/angelina-strelow/werkzeuge/abendplan/schrift/LuxuriousScript.woff2') format('woff2');size-adjust:120%}
 .bl-fuss{padding-top:calc(6mm * var(--s,1))}
 .bl-fuss__k{position:relative;display:grid;grid-template-columns:var(--fw,50mm) minmax(0,1fr);gap:10mm;align-items:center;padding:4.5mm 10mm 4.5mm 4.5mm;border:.25mm solid var(--rahmen);background:#FAF9F8}
-.bl-fuss__k::after{content:'';position:absolute;inset:1.3mm;border:.15mm solid rgba(73,32,45,.22);pointer-events:none}
+.bl-fuss__k::after{content:'';position:absolute;inset:1.3mm;border:.15mm solid rgba(72,32,45,.22);pointer-events:none}
 .bl-fuss--gross .bl-fuss__k{--fw:66mm}
 .bl-fuss__foto{position:relative;height:var(--fh,62mm);overflow:hidden;background:var(--night)}
 .bl-fuss__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.bl-fuss__foto::after{content:'';position:absolute;inset:2.6mm;border:.25mm solid rgba(245,245,245,.8)}
+.bl-fuss__foto::after{content:'';position:absolute;inset:2.6mm;border:.25mm solid rgba(249,249,249,.8)}
 .bl-fuss__siegel{height:13mm;width:auto;margin-bottom:4mm}
 .bl-schluss{font-family:var(--t);font-size:calc(13.5pt * var(--s,1));line-height:1.32;color:var(--night);text-wrap:balance}
 .bl-gruss-h{margin-top:calc(4mm * var(--s,1));font-family:var(--t);font-size:calc(13.5pt * var(--s,1));color:var(--night)}
@@ -164,7 +164,7 @@ img{display:block}
 .blatt--arbeit{--innen:calc(4mm * var(--s,1))}
 .blatt--arbeit .bl-seitenfuss{left:17mm;right:17mm}
 .bl-kopf--a{display:flex;justify-content:space-between;align-items:stretch;gap:calc(8mm * var(--s,1));text-align:left;padding:calc(6mm * var(--s,1)) calc(7mm * var(--s,1));background:var(--creme);position:relative}
-.bl-kopf--a::before{content:'';position:absolute;inset:1.3mm;border:.2mm solid rgba(73,32,45,.3);pointer-events:none}
+.bl-kopf--a::before{content:'';position:absolute;inset:1.3mm;border:.2mm solid rgba(72,32,45,.3);pointer-events:none}
 .bl-kopf--a .bl-titel{margin-top:calc(1.2mm * var(--s,1));font-size:calc(23pt * var(--s,1));line-height:1.08}
 .bl-kopf--a .bl-datum{margin-top:calc(2mm * var(--s,1));color:var(--night)}
 .bl-ort{font-weight:300;font-size:calc(8.6pt * var(--s,1));color:var(--night);margin-top:calc(.8mm * var(--s,1))}
@@ -213,7 +213,7 @@ body.vorschau [data-k]{cursor:pointer;transition:background-color .25s,box-shado
 body.vorschau [data-k]:hover{background-color:rgba(225,207,197,.28)}
 /* Fehlerbuch 10a (04.11.2026): Markierung als innen liegender Rahmen, nie Umriss nach aussen */
 body.vorschau .blitz{animation:blitz 2s cubic-bezier(.16,1,.3,1)}
-@keyframes blitz{0%,45%{background-color:rgba(225,207,197,.85);box-shadow:inset 0 0 0 .5mm rgba(73,32,45,.55)}100%{background-color:transparent;box-shadow:inset 0 0 0 .5mm rgba(73,32,45,0)}}
+@keyframes blitz{0%,45%{background-color:rgba(225,207,197,.85);box-shadow:inset 0 0 0 .5mm rgba(72,32,45,.55)}100%{background-color:transparent;box-shadow:inset 0 0 0 .5mm rgba(72,32,45,0)}}
 @keyframes kt-auf{from{translate:0 80px;scale:.95}}
 body.vorschau #seiten.kt-auf>.blatt{animation:kt-auf 1.6s cubic-bezier(.3,1.26,.4,1) backwards}
 body.vorschau #seiten.kt-auf>.blatt:nth-child(2){animation-delay:90ms}

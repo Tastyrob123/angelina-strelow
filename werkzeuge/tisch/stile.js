@@ -1,6 +1,6 @@
 /* Tischkarten & Menü · Gestaltungen, Farben, Formate und Arten der Drucksachen (Angelina Strelow, 05.11.2026).
    Farben nur aus ihrer Farbwelt A (kleid/angelina.css, website/stil.css): Night, Salt, Sand, Berry, Olive, Papier, Creme.
-   Jede Gestaltung ist aus einem Guss in ihrer Markenwelt: ihre Rahmenlinie als Ornament, Della Respira für Titel, Montserrat zum Lesen,
+   Jede Gestaltung ist aus einem Guss in ihrer Markenwelt: ihre Rahmenlinie als Ornament, Tenor Sans für Titel, Raleway zum Lesen,
    Fliege und Siegel als Ornament. Fotos nur ihre eigenen (Begrüssung, deine Karte), nie mit fremdem Etikett, keine Bilder auf Bildern. */
 (function () {
   const T = window.TI = window.TI || {};
@@ -9,14 +9,14 @@
   T.FARBEN = {
     night: { name: 'Night', hex: '#0C0A0B', dunkel: true },
     nacht: { name: 'Nacht', hex: '#1E1418', dunkel: true },
-    berry: { name: 'Berry', hex: '#49202D', dunkel: true },
+    berry: { name: 'Berry', hex: '#48202D', dunkel: true },
     kerze: { name: 'Berry hell', hex: '#6A3444', dunkel: true },
-    olive: { name: 'Olive', hex: '#8C8F71', dunkel: false },
+    olive: { name: 'Olive', hex: '#8D8F71', dunkel: false },
     sand: { name: 'Sand', hex: '#E1CFC5', dunkel: false },
     sandhell: { name: 'Sand hell', hex: '#EFE5DF', dunkel: false },
     papier: { name: 'Papier', hex: '#F4EFEC', dunkel: false },
     creme: { name: 'Creme', hex: '#FBF8F6', dunkel: false },
-    salt: { name: 'Salt', hex: '#F5F5F5', dunkel: false },
+    salt: { name: 'Salt', hex: '#F9F9F9', dunkel: false },
     tinte: { name: 'Tinte', hex: '#1A1215', dunkel: true }
   };
   T.hex = k => (T.FARBEN[k] ? T.FARBEN[k].hex : k);

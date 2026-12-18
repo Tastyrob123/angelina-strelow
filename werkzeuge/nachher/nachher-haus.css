@@ -1,6 +1,6 @@
 /* La Réception · Culinarium Hannover: Feinabstimmung nach hell.css (21.10.2026, Kopie aus dem Reservationsbuch des Schlössli, dort aus dem Gastgeber des Ruedihus,
    dort aus dem Grand Beau-Rivage mit den Korrekturen von Carlton-Europe und Waldhotel Doldenhorn). Am 28.10.2026 aus dem Schäfli ins Kleid des Culinarium gerechnet (Farbwelt A «Plakat»:
-   Nacht, Schiefer, Warmweiss, Kerze; _bau/culinarium_kleid.py), Titelschrift Della Respira mit weichen Enden, nie fett, nie kursiv; Tapete aus website/assets/zeichen. Bewegung nur über transform und opacity. */
+   Nacht, Schiefer, Warmweiss, Kerze; _bau/culinarium_kleid.py), Titelschrift Tenor Sans mit weichen Enden, nie fett, nie kursiv; Tapete aus website/assets/zeichen. Bewegung nur über transform und opacity. */
 
 /* ---------- Kopf: Name wie auf den Karten des Hauses, Gelasio fett in Versalien, Unterzeile in Kerzenlicht ---------- */
 .kopf__marke b{font:400 14.5px/1.1 var(--caps);letter-spacing:.2em;text-transform:uppercase;color:#F5F2F0}
@@ -39,7 +39,7 @@
 .re-angaben dd{font-size:15.5px;line-height:1.3}
 
 /* ========== Der Brief: Briefpapier des Culinarium (Warmweiss, Linie in Kerze, das «C» der Wortmarke) ==========
-   Blatt in warmem Weiss, ein feiner Goldrahmen, das Zeichen in Gold, Hausname in Gelasio fett und Versalien, Ort in Kerzenlicht, Etiketten in DM Mono, Text in Montserrat,
+   Blatt in warmem Weiss, ein feiner Goldrahmen, das Zeichen in Gold, Hausname in Gelasio fett und Versalien, Ort in Kerzenlicht, Etiketten in DM Mono, Text in Raleway,
    Fusszeile mit Adresse, Telefon und Mail. Gilt für «Gestalten», «Nur Text», PDF und Vorschau; die Mail trägt dasselbe Kleid in reception.js (briefMail). */
 .brief{--ri:16px;--gold:#6A3443;--tinte-brief:#271C23;
   padding:clamp(52px,5.6vw,84px) clamp(38px,5.6vw,86px) clamp(44px,4.6vw,70px);border-radius:3px;color:var(--tinte-brief);
@@ -73,7 +73,7 @@
 .brief__betreff dd{font:400 21px/1.2 var(--serif);letter-spacing:0;text-transform:none;color:#1E151B}
 .gs--betreff{--fs:21px;font-family:var(--serif);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.2;color:#1E151B}
 .brief--gestalt .brief__betreff{margin:0 0 28px;padding-top:16px;background:linear-gradient(90deg,rgba(106,52,67,.5),rgba(106,52,67,0) 70%) top left/100% 1px no-repeat}
-/* Brieftext in Montserrat (wie die Hausmails) */
+/* Brieftext in Raleway (wie die Hausmails) */
 .brief__text{font:400 16px/1.7 var(--sans);color:var(--tinte-brief);margin-top:6px}
 .brief__text p{margin:0 0 1.05em}
 .gs--p{--fs:16px;font-family:var(--sans);line-height:1.7;margin:0 0 calc(1.05em + var(--mb,0px));color:var(--tinte-brief)}
@@ -156,7 +156,7 @@ html:has(body.re),body.re{overflow-anchor:none}
 
 /* ================= aus dem Schlössli übernommen (19./20.10.2026), Farben mit _bau/culinarium_kleid.py ins Kleid des Culinarium gerechnet ================= 
    Hier, was ein Restaurant ohne Zimmer braucht. */
-/* Titel: Della Respira mit weichen Enden, ruhig (340–400), nie fett; Betonung über die Farbe */
+/* Titel: Tenor Sans mit weichen Enden, ruhig (340–400), nie fett; Betonung über die Farbe */
 #ansicht :is(h1,h2,h3):not(.dr-seite *),.fenster h2,.brief__betreff dd,.gs--betreff{font-weight:400!important;letter-spacing:.01em}
 /* Blau nur auf hellen Flächen; auf dunklen (Bühne, Anfrage-Karte) bleiben Titel und Hervorhebungen weiss (Robert 20.10.2026, Fehlerbuch 10a) */
 #ansicht :is(h1,h2,h3) em:not(.wo-sb *):not(.re-d *):not(.dr-seite *),.fenster h2 em{color:#46313D}
@@ -178,7 +178,7 @@ html:has(body.re),body.re{overflow-anchor:none}
 @media (prefers-reduced-motion:reduce){.ws-handy{animation:none}}
 .ws-handy__kopf{display:flex;align-items:center;gap:12px;padding:22px 20px 16px;background:#271C23;color:#FDFCFB}
 .ws-handy__kopf img{width:26px;height:auto;filter:brightness(0) invert(.86) sepia(.2) hue-rotate(160deg)}
-.ws-handy__kopf b{display:block;font:400 12px/1.2 'Della Respira',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.ws-handy__kopf b{display:block;font:400 12px/1.2 'Tenor Sans',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
 .ws-handy__kopf small{display:block;margin-top:4px;font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#E2D0C6}
 .ws-handy__l{display:flex;flex-direction:column;gap:10px;padding:18px 16px;overflow:auto;overscroll-behavior:contain}
 .probe .ws-handy .ws-bl{max-width:86%;margin:0;padding:11px 14px;border-radius:18px;font:400 14.5px/1.45 var(--sans);white-space:pre-line;overflow-wrap:anywhere}
@@ -318,7 +318,7 @@ html:has(body.re),body.re{overflow-anchor:none}
 @media (max-width:900px){.probe__k{grid-template-rows:auto minmax(0,1fr)}}
 
 /* ================= Culinarium Hannover (28.10.2026): Schrift wie die Website =================
-   Della Respira mit weichen Enden (SOFT 100) für Titel, nie fett, nie kursiv (CHARAKTER.md Abschnitt 4); die Achsen wirken nur in Della Respira. */
+   Tenor Sans mit weichen Enden (SOFT 100) für Titel, nie fett, nie kursiv (CHARAKTER.md Abschnitt 4); die Achsen wirken nur in Tenor Sans. */
 body.re{font-variation-settings:"SOFT" 100,"opsz" 72}
 body.re :is(h1,h2,h3,b,strong,em,i,dt){font-style:normal}
 .re-d h2,.re-post__kopf h2,.re-n__q,.brief__kopf b,.gs--haus{font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}

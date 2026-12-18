@@ -1,49 +1,49 @@
-/* kleid/angelina.css · Angelina Strelow, Exklusive Gastgeberin (Köln) · Farbwelt A (Robert 04.11.2026), 05.11.2026.
+/* kleid/angelina.css · Angelina Strelow, Exklusive Gastgeberin (Köln) · 05.11.2026, Schriften und Farbwerte nach ihrem Brandbooklet (erhalten 17.12.2026) am 18.12.2026.
    Werte aus der gebauten Website (website/stil.css :root), nicht abgetippt: Night #0C0A0B, Nacht #120D10, Nacht 2 #1E1418 als dunkle Flächen;
-   Papier #F4EFEC und Creme #FBF8F6 als Raum; Sand #E1CFC5 (hell #EFE5DF) als Linie und Knauf auf Dunkel; Berry #49202D (hell #6A3444) als Betonung auf Hell;
-   Olive #8C8F71 als ruhige Fläche; Tinte #1A1215. Schrift wie verbaut: Titel Della Respira, Lauf und Etiketten Montserrat, Zahlen DM Mono. Nie fett, nie kursiv.
+   Papier #F4EFEC und Creme #FBF8F6 als Raum; Sand #E1CFC5 (hell #EFE5DF) als Linie und Knauf auf Dunkel; Berry #48202D (hell #6A3444) als Betonung auf Hell;
+   Olive #8D8F71 als ruhige Fläche; Tinte #1A1215. Schrift wie verbaut: Titel Tenor Sans, Lauf und Etiketten Raleway, Zahlen DM Mono. Nie fett, nie kursiv.
    Eigene Form: ihre Rahmenlinie (feine Linien um Bild und Text, wie ihre Kacheln 2025), das Siegel mit Monogramm als Zeichen, das Rautengitter der Fliege als Tapete,
    Knopf = dunkle Platte mit rundem Knauf in Sand. Keine Einkerbungen, keine Punkt-Etiketten, keine Pillen-Reihen. Rahmen: Die Bühne. */
-@font-face{font-family:'Della Respira';font-weight:400;font-display:block;src:url('../../schrift/DellaRespira.woff2') format('woff2')}
-/* Montserrat in drei festen Schnitten (05.11.2026): die Datei der Website «Montserrat-var.woff2» ist kein variabler Font, sondern nur SemiBold 600; damit stand jeder Lauftext halbfett (Fund aller vier Werkzeug-Chats). Light/Regular/Medium aus der installierten Montserrat (OFL). */
-@font-face{font-family:'Montserrat';font-weight:300;font-display:block;src:url('../../schrift/Montserrat-300.woff2') format('woff2')}
-@font-face{font-family:'Montserrat';font-weight:400;font-display:block;src:url('../../schrift/Montserrat-400.woff2') format('woff2')}
-@font-face{font-family:'Montserrat';font-weight:500 600;font-display:block;src:url('../../schrift/Montserrat-500.woff2') format('woff2')}
+@font-face{font-family:'Tenor Sans';font-weight:400;font-display:block;src:url('../../schrift/TenorSans.woff2') format('woff2');size-adjust:93%}
+/* Raleway (Brandbooklet 17.12.2026, Subline und Lauftext): eine variable Datei, drei feste Stärken. Nie fett. */
+@font-face{font-family:'Raleway';font-weight:300;font-display:block;src:url('../../schrift/Raleway-var.woff2') format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:block;src:url('../../schrift/Raleway-var.woff2') format('woff2')}
+@font-face{font-family:'Raleway';font-weight:500 600;font-display:block;src:url('../../schrift/Raleway-var.woff2') format('woff2')}
 @font-face{font-family:'Angelina Mono';font-weight:400;font-display:block;src:url('../../schrift/DMMono-normal-400.woff2') format('woff2')}
 :root{
-  --wo-sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif; --wo-mono:'Angelina Mono',ui-monospace,'SF Mono',Menlo,monospace;
-  --wo-etikett:'Montserrat',system-ui,sans-serif;
+  --wo-sans:'Raleway',system-ui,-apple-system,'Segoe UI',sans-serif; --wo-mono:'Angelina Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --wo-etikett:'Raleway',system-ui,sans-serif;
   --wo-e1:cubic-bezier(.16,1,.3,1); --wo-e2:cubic-bezier(.2,.62,.24,1);
   --wo-nacht:#120D10; --wo-nacht2:#1E1418; --wo-tief:#0C0A0B;
   --wo-g1:#EFE5DF; --wo-g2:#E1CFC5; --wo-g3:#E1CFC5;
-  --wo-gold:#E1CFC5; --wo-akzent:#49202D; --wo-kerze:#6A3444; --wo-olive:#8C8F71; --wo-sand:#E1CFC5; --wo-berry:#49202D;
+  --wo-gold:#E1CFC5; --wo-akzent:#48202D; --wo-kerze:#6A3444; --wo-olive:#8D8F71; --wo-sand:#E1CFC5; --wo-berry:#48202D;
   --wo-papier:#F4EFEC; --wo-papier2:#EAE2DE; --wo-blatt:#FBF8F6; --wo-weiss:#FFFFFF;
   --wo-tinte:#1A1215; --wo-leise:#5E5157; --wo-linie:rgba(26,18,21,.14); --wo-linie-d:rgba(225,207,197,.24);
-  --wo-punkt:#49202D; --wo-gut:#6F7458;
-  --wo-titel:'Della Respira',Georgia,serif; --wo-titel-g:400; --wo-titel-ls:0;
+  --wo-punkt:#48202D; --wo-gut:#6F7458;
+  --wo-titel:'Tenor Sans',Georgia,serif; --wo-titel-g:400; --wo-titel-ls:0;
   --wo-r1:12px; --wo-r2:10px; --wo-r3:10px; --wo-rk:999px;
   --wo-tapete:#0C0A0B url('/angelina-strelow/werkzeuge/assets/zeichen/tapete-dunkel-a.svg') 0 0/224px 224px;
   --wo-tapete-fein:var(--wo-tapete);
 }
 
 /* ================= Angelina · Rahmenlinie ================= */
-/* Titel in Della Respira wie die Website: eine Schnittstärke, normale Schreibung; Betonung über die Farbe (auf Hell Berry), nie fett, nie kursiv */
+/* Titel in Tenor Sans wie die Website: eine Schnittstärke, normale Schreibung; Betonung über die Farbe (auf Hell Berry), nie fett, nie kursiv */
 .wo-sb__h,.wo-zw{font-family:var(--wo-titel);font-weight:400;letter-spacing:0}
 .wo-zw em{font-style:normal;color:var(--wo-akzent)}
 /* Fehlerbuch 10a: auf dunkler Fläche ist jede Titelzeile hell */
 .wo-sb .wo-sb__h em,[data-wo-rahmen] .wo-sb .wo-sb__h em,#ansicht .wo-sb .wo-sb__h em,body .wo-sb .wo-sb__h em{font-style:normal;color:#E1CFC5;font-weight:400}
-/* Ihre Zeile in Versalien (wie «Exklusive Gastgeberin» auf ihren Kacheln): Montserrat leicht, weite Laufweite */
+/* Ihre Zeile in Versalien (wie «Exklusive Gastgeberin» auf ihren Kacheln): Raleway leicht, weite Laufweite */
 .wo-rudi,.an-vers{font-family:var(--wo-sans);font-weight:400;text-transform:uppercase;letter-spacing:.16em}
 .wo-bk__t small,.wo-mk,.wo-sb__zier span{font-family:var(--wo-etikett);font-weight:500;letter-spacing:.16em}
 .wo-zahl{font-family:var(--wo-mono)}
 
 /* Rahmenlinie: helle Flächen tragen innen eine feine Linie, wie die Rahmen um ihre Bilder und Texte */
-.wo-lage,.wo-ag,.wo-det__kopf{outline:1px solid rgba(73,32,45,.22);outline-offset:-7px}
+.wo-lage,.wo-ag,.wo-det__kopf{outline:1px solid rgba(72,32,45,.22);outline-offset:-7px}
 [data-wo-rahmen="buehne"] .wo-kopf{border-bottom:1px solid rgba(225,207,197,.24)}
 /* Die Bühne: unten eine Kante in Nacht mit einer feinen Linie in Sand, innen ihre Rahmenlinie */
 [data-wo-rahmen="buehne"] .wo-sb{border-bottom:6px solid var(--wo-nacht2);box-shadow:inset 0 -1px 0 rgba(225,207,197,.5),0 0 0 1px var(--wo-linie-d),0 40px 60px -40px rgba(12,10,11,.8);outline:1px solid rgba(225,207,197,.28);outline-offset:-10px}
 /* Über den Abschnittstiteln: eine feine doppelte Linie, wie ihre Rahmen (kein Punkt, kein Zeichen) */
-.wo-zw::before{content:'';display:block;width:72px;height:5px;margin-bottom:14px;border-top:1px solid rgba(73,32,45,.55);border-bottom:1px solid rgba(73,32,45,.3)}
+.wo-zw::before{content:'';display:block;width:72px;height:5px;margin-bottom:14px;border-top:1px solid rgba(72,32,45,.55);border-bottom:1px solid rgba(72,32,45,.3)}
 /* Fotos wie im Kerzenlicht ihrer Abende: unten leicht in die Nacht */
 .wo-sb__foto::after{background:linear-gradient(0deg,rgba(12,10,11,.5),transparent 55%)}
 .wo-lg__z,.wo-ag__z{border-radius:10px}
@@ -54,7 +54,7 @@
 
 /* Knöpfe wie die Website: dunkle Platte (Radius 10 px), runder Knauf in Sand (Fehlerbuch 10a «Knopf des Rahmens») */
 .wo-kn:not(.wo-kn--rund){border-radius:10px}
-.wo-kn--gold{color:#0C0A0B;background:linear-gradient(180deg,#F4EBE6 0%,#E1CFC5 52%,#C9B3A7 100%);box-shadow:inset 0 1px 0 rgba(255,250,247,.8),inset 0 -1px 0 rgba(73,32,45,.35),0 14px 26px -14px rgba(12,10,11,.75),0 3px 8px -3px rgba(12,10,11,.35)}
+.wo-kn--gold{color:#0C0A0B;background:linear-gradient(180deg,#F4EBE6 0%,#E1CFC5 52%,#C9B3A7 100%);box-shadow:inset 0 1px 0 rgba(255,250,247,.8),inset 0 -1px 0 rgba(72,32,45,.35),0 14px 26px -14px rgba(12,10,11,.75),0 3px 8px -3px rgba(12,10,11,.35)}
 .wo-kn--dunkel{color:#FBF8F6;background:linear-gradient(180deg,#3A2A30 0%,#2A1D22 46%,#120D10 100%);box-shadow:inset 0 1px 0 rgba(255,244,240,.16),inset 0 -1px 0 rgba(10,9,13,.5),0 16px 30px -16px rgba(12,10,11,.75),0 3px 8px -3px rgba(12,10,11,.35)}
 .wo-kn--hell{color:#1A1215;background:linear-gradient(180deg,#FFFFFF 0%,#F7F2EF 52%,#EAE2DE 100%)}
 [data-wo-rahmen="buehne"] .wo-leiste{border-radius:12px}
@@ -124,13 +124,13 @@
 /* 05.11.2026 (Fund Anfragen, Tisch, Nach dem Abend): der Sand-Knopf «Website ansehen» im Kopf behält seine dunkle Schrift */
 .wo-kopf,.wo-kopf a:not(.wo-kn),.wo-sb,.wo-sb a:not(.wo-kn){color:#FBF8F6}
 
-/* Nie kursiv: die Stamm-Bausteine Brief und Blatt setzen Georgia kursiv; bei Angelina aufrecht in Della Respira, Hervorhebung über die Farbe */
+/* Nie kursiv: die Stamm-Bausteine Brief und Blatt setzen Georgia kursiv; bei Angelina aufrecht in Tenor Sans, Hervorhebung über die Farbe */
 .wo-brief em,.wo-brief i,.wo-bl em,.wo-bl i{font-style:normal}
 .wo-bl__rub span,.wo-bl__g span,.wo-bl__h{font-family:var(--wo-titel);font-style:normal;font-weight:400;}
 .wo-brief mark,.wo-brief em{background:none;color:var(--wo-akzent)}
 .wo-lu{font-style:normal;background:linear-gradient(180deg,transparent 55%,rgba(225,207,197,.6) 55%)}
 
-/* Nie fett: der Stamm setzt im Blatt Namen fett (.wo-bl__g b 700); bei Angelina in Della Respira */
+/* Nie fett: der Stamm setzt im Blatt Namen fett (.wo-bl__g b 700); bei Angelina in Tenor Sans */
 .wo-bl__g b{font-family:var(--wo-titel);font-weight:400;letter-spacing:.02em}
 
 /* Schrift optisch mittig in Knöpfen und Pillen (Robert 29.10.2026: «Die Schriften in deinen Buttons sitzen IMMER falsch»; Messlauf-Regel text-mitte).

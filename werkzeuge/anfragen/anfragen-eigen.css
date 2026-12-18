@@ -1,6 +1,6 @@
 /* Anfragen & Angebote · Angelina Strelow: nur was das Vorbild (Gästebuch des Culinarium) nicht hat (05.11.2026).
    Suche und Filter im Eingang, Alter einer Anfrage, Verlauf, Angebot mit Blatt, Fassungen, Terminblick, Einstellungen, Fotoauswahl.
-   Farben nur aus den Variablen des Kleids und von studio.css; Titel Della Respira, Lauf Montserrat, Zahlen DM Mono; nie fett, nie kursiv; Bewegung nur transform/opacity. */
+   Farben nur aus den Variablen des Kleids und von studio.css; Titel Tenor Sans, Lauf Raleway, Zahlen DM Mono; nie fett, nie kursiv; Bewegung nur transform/opacity. */
 #ansicht b,#ansicht strong,.fenster b{font-weight:400}
 
 /* ---------- Eingang: Suche, Anlass, Monat ---------- */
@@ -9,7 +9,7 @@
 .an-such label{display:flex;flex-direction:column;gap:5px;min-width:0}
 .an-such .an-vers{font-size:9px;color:var(--taupe-tief);padding-left:4px}
 .an-such input[type=search]{width:100%;padding:10px 14px;border:0;border-radius:12px;background:var(--kuhle);box-shadow:var(--kuhle-s);font:400 14px/1.3 var(--sans);color:var(--tinte);outline:0;-webkit-appearance:none;appearance:none}
-.an-such input[type=search]:focus{box-shadow:var(--kuhle-s),0 0 0 1.5px rgba(73,32,45,.75)}
+.an-such input[type=search]:focus{box-shadow:var(--kuhle-s),0 0 0 1.5px rgba(72,32,45,.75)}
 .an-such .ws-wahl{width:100%;min-width:0}
 .re-a__alt{display:block;margin-top:5px;font:400 12px/1.3 var(--sans);font-style:normal;color:var(--leise)}
 .re-a__alt.lange{color:var(--taupe-tief)}
@@ -37,7 +37,7 @@
 .an-fassungen button small{font:400 10px/1.3 var(--mono);letter-spacing:.06em;color:var(--leise)}
 .an-fassungen button[aria-pressed=true]{background:linear-gradient(180deg,#2A1D22,#120D10);box-shadow:inset 0 0 0 1px rgba(225,207,197,.3)}
 .an-fassungen button[aria-pressed=true] b,.an-fassungen button[aria-pressed=true] small{color:#FBF8F6}
-.an-fassungen__neu{box-shadow:inset 0 0 0 1px rgba(73,32,45,.4)!important;background:transparent!important}
+.an-fassungen__neu{box-shadow:inset 0 0 0 1px rgba(72,32,45,.4)!important;background:transparent!important}
 .an-gesendet{display:flex;gap:10px;align-items:flex-start;max-width:1100px;margin:0 auto 14px;padding:12px 16px;border-radius:12px;background:rgba(111,116,88,.12);font-size:13.5px;line-height:1.45;color:var(--tinte)}
 .an-gesendet .wo-ic{flex:none;width:16px;height:16px;margin-top:2px;stroke:var(--wo-gut);fill:none;stroke-width:2}
 .re-post{container:anpost/inline-size}
@@ -84,10 +84,10 @@
 .an-bildwahl label:has(input:checked){box-shadow:0 0 0 2px var(--taupe-tief)}
 .an-bildwahl label:has(input:checked)::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 4px rgba(251,248,246,.85)}
 .an-platz{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
-.an-platz__k{padding:5px 9px;border:0;border-radius:8px;background:#f4efec;box-shadow:inset 0 0 0 1px rgba(73,32,45,.22);font:400 11.5px var(--mono);color:var(--taupe-tief);cursor:pointer}
+.an-platz__k{padding:5px 9px;border:0;border-radius:8px;background:#f4efec;box-shadow:inset 0 0 0 1px rgba(72,32,45,.22);font:400 11.5px var(--mono);color:var(--taupe-tief);cursor:pointer}
 .an-ver{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .an-ver li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(26,18,21,.08)}
-.an-ver__u{border-top:1px solid rgba(73,32,45,.3)}
+.an-ver__u{border-top:1px solid rgba(72,32,45,.3)}
 .an-ver span{font-size:14px}
 
 /* ---------- Preisliste ---------- */
@@ -123,7 +123,7 @@
 .tb-e i{flex:none;width:7px;height:7px;border-radius:50%}
 .tb-e--belegt{background:linear-gradient(180deg,#2A1D22,#120D10);color:#FBF8F6}
 .tb-e--belegt i{background:#E1CFC5}
-.tb-e--angefragt{background:#efe9e5;color:var(--tinte);box-shadow:inset 0 0 0 1px rgba(140,143,113,.6)}
+.tb-e--angefragt{background:#efe9e5;color:var(--tinte);box-shadow:inset 0 0 0 1px rgba(141,143,113,.6)}
 .tb-e--angefragt i{background:var(--wo-olive)}
 .tb-zwei{font:400 9px/1.2 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#5d6047}
 .tb-legende{display:flex;gap:18px;margin:12px 4px 0;font-size:12.5px;color:var(--leise)}
@@ -205,7 +205,7 @@
 @media (max-width:700px){.quit:has(button:nth-of-type(3)){row-gap:12px;justify-content:flex-end}.quit:has(button:nth-of-type(3))>div{flex:1 1 100%}}
 /* Unterschrift als Bild (Einstellungen, 06.11.2026): Vorschau auf hellem Papier wie im Angebot, Auswahl als Knopf */
 .an-ubild__z{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:6px}
-.an-ubild__z img{display:block;max-width:240px;max-height:84px;padding:10px 16px;background:#F5F5F5;border:1px solid rgba(73,32,45,.3)}
+.an-ubild__z img{display:block;max-width:240px;max-height:84px;padding:10px 16px;background:#F9F9F9;border:1px solid rgba(72,32,45,.3)}
 .an-ubild__z .leise{flex:1 1 100%;margin:0}
 .an-ubild__w{position:relative;cursor:pointer}
 .an-ubild__w input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}

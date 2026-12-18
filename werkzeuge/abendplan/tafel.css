@@ -58,7 +58,7 @@ body.ap.wo-app{background:var(--wo-blatt)}
 /* Knöpfe im Arbeitsbereich: dunkle Platte mit rundem Knauf in Kerze (wie auf der Website) */
 .ap .kn{--o:#2A1D22;--m:#1E1418;--u:#0C0A0B;--ko:#EFE5DF;--ku:#E1CFC5;--kt:var(--tinte)}
 .ap .kn--hell{--o:#FBF8F6;--m:#F3ECEA;--u:#E0D6D4;--t:var(--tinte);--ko:#2A1D22;--ku:#0C0A0B;--kt:#fff}
-.ap .kn--gold{--o:#EFE5DF;--m:#E1CFC5;--u:#49202D;--t:var(--tinte);--ko:#1E1418;--ku:#0C0A0B;--kt:#fff}
+.ap .kn--gold{--o:#EFE5DF;--m:#E1CFC5;--u:#48202D;--t:var(--tinte);--ko:#1E1418;--ku:#0C0A0B;--kt:#fff}
 
 /* Leiste unten: Text-Knopf auf der dunklen Platte, Knöpfe brechen am schmalen Rechner nicht aus */
 .ap .wo-leiste .textknopf{color:rgba(251,248,246,.78);text-decoration-color:rgba(106,52,68,.6);margin-right:6px;white-space:nowrap}

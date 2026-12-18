@@ -792,7 +792,7 @@ async function pdf(art, ev) {
   if (!Z) return;
   if (OFFEN && !(await speichern('Gespeichert', 'Das PDF zeigt den gespeicherten Plan.'))) return;
   const tab = window.open('', '_blank');
-  if (tab) { tab.document.write(`<title>PDF entsteht …</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#120D10;color:#E1CFC5;font:15px Montserrat,system-ui,sans-serif">Das Blatt wird gesetzt …</body>`); tab.document.close(); }
+  if (tab) { tab.document.write(`<title>PDF entsteht …</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#120D10;color:#E1CFC5;font:15px Raleway,system-ui,sans-serif">Das Blatt wird gesetzt …</body>`); tab.document.close(); }
   sag('PDF entsteht', art === 'arbeit' ? 'Dein Arbeitsblatt, gleich im neuen Tab.' : '«Dein Abend», gleich im neuen Tab.', [], false, 4000);
   try {
     const r = await api(EIGEN + 'pdf', 'POST', { id: Z, art });

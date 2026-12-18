@@ -178,7 +178,7 @@ html:has(body.re),body.re{overflow-anchor:none}
 @media (prefers-reduced-motion:reduce){.ws-handy{animation:none}}
 .ws-handy__kopf{display:flex;align-items:center;gap:12px;padding:22px 20px 16px;background:#34222b;color:#fdfcfb}
 .ws-handy__kopf img{width:26px;height:auto;filter:brightness(0) invert(.86) sepia(.2) hue-rotate(160deg)}
-.ws-handy__kopf b{display:block;font:400 12px/1.2 'Della Respira',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.ws-handy__kopf b{display:block;font:400 12px/1.2 'Tenor Sans',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
 .ws-handy__kopf small{display:block;margin-top:4px;font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e2d0c6}
 .ws-handy__l{display:flex;flex-direction:column;gap:10px;padding:18px 16px;overflow:auto;overscroll-behavior:contain}
 .probe .ws-handy .ws-bl{max-width:86%;margin:0;padding:11px 14px;border-radius:18px;font:400 14.5px/1.45 var(--sans);white-space:pre-line;overflow-wrap:anywhere}
@@ -409,6 +409,7 @@ html.probe-offen{overflow:visible}
 .re-f .re-f__q:dir(rtl){padding-left:0;padding-right:var(--q-w,.41em)}
 /* Tor 3 (31.10.): die Liste der Bereiche passt zwischen Suchfeld und Leiste, nichts schiebt sie unter das Suchfeld */
 @media (min-width:1001px){#ansicht .sb-idx{align-self:start;max-height:calc(100vh - var(--kopf,90px) - 226px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(176,112,86,.35) transparent}}
+
 
 /* Übersicht: zwei Listen mit ungleich vielen Einträgen untereinander (Leerraum-Regel, Prüfung 20.11.2026) */
 .re-start{grid-template-columns:minmax(0,1fr)!important}

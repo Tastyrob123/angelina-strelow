@@ -93,7 +93,7 @@ body.ap{min-height:100vh;color:var(--tinte);font-family:var(--sans);font-size:15
 .kn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .kn:not(:has(i)){padding-right:22px}
 .kn--hell{--o:#FBF8F6;--m:#F4EFEC;--u:#B9C5C4;--t:var(--tinte);--licht:rgba(255,255,255,.95);--kante:rgba(18,13,16,.32);--tief-s:rgba(0,0,0,.35);--ko:#1E1418;--ku:#0C0A0B;--kt:#fff;--klicht:rgba(255,255,255,.24)}
-.kn--gold{--o:#EFE5DF;--m:#E1CFC5;--u:#49202D;--t:var(--tinte);--licht:rgba(255,255,255,.7);--kante:rgba(18,13,16,.4);--tief-s:rgba(12,10,11,.5);--ko:#1E1418;--ku:#0C0A0B;--kt:#fff;--klicht:rgba(255,255,255,.24)}
+.kn--gold{--o:#EFE5DF;--m:#E1CFC5;--u:#48202D;--t:var(--tinte);--licht:rgba(255,255,255,.7);--kante:rgba(18,13,16,.4);--tief-s:rgba(12,10,11,.5);--ko:#1E1418;--ku:#0C0A0B;--kt:#fff;--klicht:rgba(255,255,255,.24)}
 .kn--klein{height:38px;padding:0 5px 0 16px;font-size:10px;gap:9px}
 .kn--klein:not(:has(i)){padding-right:16px}
 .kn--klein i{width:28px;height:28px}
@@ -292,7 +292,7 @@ body.ap{min-height:100vh;color:var(--tinte);font-family:var(--sans);font-size:15
 .ap{--serif-var:"SOFT" 100,"WONK" 1,"opsz" 144}
 .ap h1,.ap h2,.ap .mw-datum,.ap .fenster__k h2{font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-weight:340}
 .ap .mw-datum{font-family:var(--serif);font-weight:340;font-size:19px}
-.ap .r__gang{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#49202D;margin-bottom:2px}
+.ap .r__gang{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#48202D;margin-bottom:2px}
 .ap .r .r__t b{font-weight:400}
 .ap .kw-gruppe{list-style:none;padding:14px 0 4px}
 .ap .kopf__bsp{flex-basis:100%;order:3;margin:0;font-size:13px;color:#E1CFC5}   /* Gestaltung 28.10.2026: der Hinweis steht unter Knopf und Zahlen, die Zahlen bleiben neben dem Knopf */

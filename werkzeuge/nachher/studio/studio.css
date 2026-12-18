@@ -7,7 +7,7 @@
   --navy:#1E151B;--marine:#1E151B;--blau:#2C1F27;--tinte:#120D10;--papier:#E6E0DC;--creme:#DCD1CB;--weiss:#F6F3F2;--sand:#CEBFB7;
   --gold:#E2D0C6;--goldhell:#E8E1DD;--messing:#6A3443;--taupe:#6A3443;--taupe-tief:#4A212D;--tief:#4A212D;--rot:#4A212D;--gruen:#462D3B;--gelb:#6A3443;
   --leise:rgba(18,13,16,.6);--linie:rgba(106,52,67,.26);
-  --serif:'Della Respira',Georgia,serif;--caps:'Della Respira',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif;--mono:'Angelina Mono',ui-monospace,Menlo,monospace;
+  --serif:'Tenor Sans',Georgia,serif;--caps:'Tenor Sans',Georgia,serif;--sans:'Raleway',system-ui,sans-serif;--mono:'Angelina Mono',ui-monospace,Menlo,monospace;
   --e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.32,.72,0,1);--e3:cubic-bezier(.34,1.3,.5,1);
   --platte:linear-gradient(180deg,#F6F3F2,#E6E0DC 55%,#E5DDD9);
   --platte-s:inset 0 1px 0 #FFFFFF,inset 0 0 0 1px rgba(106,52,67,.18),0 1.5px 0 rgba(74,33,45,.35),0 40px 60px -34px rgba(0,0,0,.75),0 14px 26px -16px rgba(0,0,0,.45);

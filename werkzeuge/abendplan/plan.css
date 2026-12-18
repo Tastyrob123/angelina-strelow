@@ -44,17 +44,17 @@
 .stufen li:last-child::before{display:none}
 .stufen li::after{content:'';position:absolute;left:4px;top:7px;width:13px;height:13px;border-radius:50%;box-sizing:border-box;border:1px solid var(--wo-akzent);background:var(--wo-blatt);display:grid;place-items:center}
 .stufen li.fertig::after{background:var(--wo-akzent);box-shadow:inset 0 0 0 3px var(--wo-blatt)}
-.stufen li.jetzt::after{box-shadow:0 0 0 4px rgba(73,32,45,.14)}
+.stufen li.jetzt::after{box-shadow:0 0 0 4px rgba(72,32,45,.14)}
 .stufen b{font-family:var(--wo-titel);font-weight:400;font-size:17px}
 .stufen span{font-size:13.5px;color:var(--wo-leise)}
-.nachher{margin:6px 0 12px;padding:12px 16px;border-radius:12px;background:rgba(234,226,222,.55);outline:1px solid rgba(73,32,45,.22);outline-offset:-5px}
+.nachher{margin:6px 0 12px;padding:12px 16px;border-radius:12px;background:rgba(234,226,222,.55);outline:1px solid rgba(72,32,45,.22);outline-offset:-5px}
 .nachher ul{list-style:none;margin:6px 0 0;padding:0}
 .nachher li{padding:3px 0;font-size:14px}
 
 /* Vorlagen je Anlass */
 .vorlagen{display:grid;gap:14px;margin:6px 0 4px}
 .vorlage{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;align-items:start;padding:14px;border-radius:16px;background:var(--platte);box-shadow:var(--platte-s)}
-.vorlage.an{outline:1px solid rgba(73,32,45,.4);outline-offset:-6px}
+.vorlage.an{outline:1px solid rgba(72,32,45,.4);outline-offset:-6px}
 .vorlage__b{width:104px;height:78px;border-radius:10px;background:var(--wo-nacht2) center/cover no-repeat}
 .vorlage b{font-family:var(--wo-titel);font-weight:400;font-size:19px}
 .vorlage p{margin:3px 0 6px;font-size:14px;color:var(--wo-leise)}
@@ -65,7 +65,7 @@
 @media (max-width:640px){.vorlage{grid-template-columns:72px minmax(0,1fr)}.vorlage__b{width:72px;height:54px}.vorlage>.wo-kn{grid-column:1/-1;justify-self:start}.vorlage ol{columns:1}}
 
 /* Nachricht an den Gastgeber: gesetzter Brief, nie Rohtext (Fehlerbuch 10a 20.10.2026) */
-.brief{margin:10px 0 4px;padding:22px 26px;border-radius:14px;background:var(--wo-blatt);box-shadow:var(--platte-s);outline:1px solid rgba(73,32,45,.22);outline-offset:-8px}
+.brief{margin:10px 0 4px;padding:22px 26px;border-radius:14px;background:var(--wo-blatt);box-shadow:var(--platte-s);outline:1px solid rgba(72,32,45,.22);outline-offset:-8px}
 .brief__k{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--wo-linie);font-size:14px}
 .brief__k .mono{min-width:64px}
 .brief__mail{color:var(--wo-leise);overflow-wrap:anywhere}

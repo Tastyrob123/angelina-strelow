@@ -11,9 +11,9 @@
   T.SICHER = 4;     // so weit vom Rand bleibt Text sicher vor dem Schneiden
   T.MAX_PLAETZE = 24;   // eine Tafel; bei mehr Gästen sitzen die übrigen an weiteren Tischen frei (Hinweis im Reiter «Plätze» und in der Druckprüfung)
   T.SCHRIFT = {
-    titel: { fam: 'TI-titel', datei: 'schrift/DellaRespira.ttf', name: 'Della Respira' },
-    text: { fam: 'TI-text', datei: 'schrift/Montserrat-300.ttf', name: 'Montserrat Light' },
-    kap: { fam: 'TI-kap', datei: 'schrift/Montserrat-500.ttf', name: 'Montserrat Medium' },
+    titel: { fam: 'TI-titel', datei: 'schrift/TenorSans.ttf', name: 'Tenor Sans' },
+    text: { fam: 'TI-text', datei: 'schrift/Raleway-300.ttf', name: 'Raleway Light' },
+    kap: { fam: 'TI-kap', datei: 'schrift/Raleway-500.ttf', name: 'Raleway Medium' },
     mono: { fam: 'TI-mono', datei: 'schrift/DMMono-400.ttf', name: 'DM Mono' }
   };
   T.basis = (function () { const s = document.currentScript; return s ? new URL('.', s.src).href : '/angelina-strelow/werkzeuge/tisch/'; })();
@@ -151,7 +151,7 @@
       st += `width:${el.w * S}px;height:${el.h * S}px;background-color:${el.farbe};border-radius:${(el.r || 0) * S}px;`;
       if (el.tapete) st += `background-image:url('${T.TAPETE[el.tapete]}');background-size:${T.TAPETE.rapport * S}px auto;background-position:${-(el.x - (el.tx || 0)) * S}px ${-(el.y - (el.ty || 0)) * S}px;`;
     } else if (el.typ === 'bild') {   // Foto, randlos zugeschnitten wie im PDF (cover, Lage fx/fy)
-      st += `width:${el.w * S}px;height:${el.h * S}px;background:#8C8F71 url('${T.bildUrl(el.bild)}') ${(el.fx == null ? .5 : el.fx) * 100}% ${(el.fy == null ? .5 : el.fy) * 100}% / cover no-repeat;`;
+      st += `width:${el.w * S}px;height:${el.h * S}px;background:#8D8F71 url('${T.bildUrl(el.bild)}') ${(el.fx == null ? .5 : el.fx) * 100}% ${(el.fy == null ? .5 : el.fy) * 100}% / cover no-repeat;`;
     } else if (el.typ === 'zeichen') {
       const z = window.TI_ZEICHEN[el.z];
       st += `width:${el.w * S}px;height:${el.w * z.verh * S}px;`;
@@ -243,7 +243,7 @@
     };
   };
 
-  /* Text-Element bauen (null, wenn der Text leer gesetzt ist). Versalzeilen setzt die Montserrat Medium (Rolle kap), wie auf ihren Drucksachen. */
+  /* Text-Element bauen (null, wenn der Text leer gesetzt ist). Versalzeilen setzt die Raleway Medium (Rolle kap), wie auf ihren Drucksachen. */
   function tx(K, key, std, rolle, gruppe, gr, o = {}) {
     const t = o.fest ? std : K.text(key, std);
     if (t == null || s(t) === '') return null;
@@ -346,7 +346,7 @@
     return { els, passt: r.passt, faktor: K.f, wachs };
   }
 
-  /* ---------- Kopf eines Blatts: Fliege oder Monogramm, Versalzeile, Titel gross in Della Respira, Datum leise ---------- */
+  /* ---------- Kopf eines Blatts: Fliege oder Monogramm, Versalzeile, Titel gross in Tenor Sans, Datum leise ---------- */
   function kopfTeile(K, cx, w, o) {
     const out = [], G = o.gr;
     if (K.kopf === 'monogramm' && !K.aus('kopf.mono')) out.push({ el: tx(K, 'kopf.mono', K.mono, 'titel', 'titel', G.mono, { farbe: K.akzent === K.etikett ? K.akzent : K.tinte, zeile: 1 }) });

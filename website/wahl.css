@@ -1,0 +1,127 @@
+/* Angelina Strelow · Hero-Fassungen (18.12.2026): je Hero 15 Anordnungen, in der Seite mit ?wahl und ← → durchzuschalten.
+   Stoffe nur aus dem Brandbooklet. Raster 12 × 6, jedes Stück liegt mit --a auf seiner Fläche. Bewegt wird nur transform und opacity. */
+.hw{--sp:repeat(12,minmax(0,1fr));--zl:repeat(6,1fr);--fu:0px;--pd:0px;position:relative;display:grid;grid-template-columns:var(--sp);grid-template-rows:var(--zl);gap:var(--fu);padding:var(--pd);min-height:calc(100svh - var(--lt));overflow:clip;isolation:isolate}
+.hw>*{grid-area:var(--a);min-width:0;min-height:0;margin:0}
+main>.hw.hw--pd{padding-bottom:calc(var(--pd) + var(--ecke))}
+.hw.g-night,.g-night{background-color:var(--night);color:var(--weiss)}
+.hw.g-berry,.g-berry{background-color:var(--berry);color:var(--weiss)}
+.hw.g-olive,.g-olive{background-color:var(--olive);color:var(--weiss)}
+.hw.g-blush,.g-blush{background-color:var(--blush);color:var(--night)}
+.hw.g-weiss,.g-weiss{background-color:var(--weiss);color:var(--night)}
+:is(.g-blush,.g-weiss) .kn{--kf:var(--night);--kt:var(--weiss)}
+:is(.g-blush,.g-weiss) .kn--voll{background:var(--night);color:var(--weiss);--kf:var(--berry);--kt:var(--weiss)}
+
+/* Schrift */
+.ht{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;container-type:inline-size;padding:clamp(40px,5.2vw,88px) clamp(22px,4vw,68px)}
+.ht>*{max-width:100%}
+.ht--l{padding-left:max(var(--rand),calc((100vw - var(--max)) / 2 + var(--rand)))}
+.ht--r{padding-right:max(var(--rand),calc((100vw - var(--max)) / 2 + var(--rand)))}
+.ht--o{justify-content:flex-start}
+.ht--u{justify-content:flex-end}
+.ht--m{align-items:center;text-align:center}
+.ht--eng{padding:clamp(22px,2.6vw,40px)}
+.ht .t1{font-size:clamp(2.3rem,calc(min(var(--tq),11.4svh) * var(--tk,1)),6.9rem);hyphens:manual}
+.ht--k{--tk:.8}
+.ht--xl .t1{font-size:clamp(2.3rem,min(calc(var(--tq) * 1.3),15svh),9rem)}
+.ht--fl{padding-top:clamp(26px,3vw,48px);padding-bottom:clamp(26px,3vw,48px)}
+.ht .lt2{max-width:44ch;font-size:clamp(1.06rem,1.39vw,1.3rem);line-height:1.75}
+.ht :is(.t1,.dl)+.lt2{margin-top:clamp(20px,2.1vw,32px)}
+.ht>.knr:first-child{margin-top:0}
+.ht--m .knr{justify-content:center}
+.ht .dl{width:min(560px,100%);margin:clamp(20px,2.2vw,34px) 0}
+.ht--m .dl{margin-inline:auto}
+.ht>.kap+.dl{margin-top:0}
+.ht--reihe{flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,64px)}
+.ht--reihe .knr{margin-top:0;flex:none}
+.he{width:clamp(58px,6.2vw,92px);height:auto;margin-bottom:clamp(18px,2vw,30px)}
+.he--m{display:none}
+@media (min-width:901px){
+  main .ht--boden{padding-bottom:calc(clamp(40px,5.2vw,88px) + var(--ecke))}
+  main .ht--boden:is(.ht--eng,.ht--fl){padding-bottom:calc(clamp(26px,3vw,48px) + var(--ecke))}
+  main .hp--boden{padding-bottom:calc(clamp(10px,1.3vw,20px) + var(--ecke))}
+  main .hra-u{bottom:calc(var(--ri) + var(--ecke))}
+}
+
+/* Bild, Bild im Farbrand, Farbfläche, Schleier */
+.hb{position:relative;overflow:hidden;background:var(--night-h)}
+.hb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hb--berry{background:var(--berry-t)}
+.hb--berry img{opacity:.42;filter:grayscale(1)}
+.hp{display:grid;padding:clamp(10px,1.3vw,20px)}
+.hp>.hb{min-height:0}
+.hp--olive{background:var(--olive)}.hp--berry{background:var(--berry)}.hp--blush{background:var(--blush)}
+.hfl{position:relative;overflow:hidden}
+.hm{position:absolute;inset:0;margin:auto;width:min(34%,130px);height:auto;max-height:76%}
+.hm--g{width:min(52%,250px)}
+.hv{z-index:1;pointer-events:none;background:linear-gradient(rgba(12,10,11,.5),rgba(12,10,11,.58) 60%,rgba(12,10,11,.74))}
+.hv--lu{background:linear-gradient(28deg,rgba(12,10,11,.92),rgba(12,10,11,.62) 36%,rgba(12,10,11,.06) 74%)}
+.hv--ru{background:linear-gradient(-28deg,rgba(12,10,11,.92),rgba(12,10,11,.62) 36%,rgba(12,10,11,.06) 74%)}
+.hv--u{background:linear-gradient(rgba(12,10,11,.06) 22%,rgba(12,10,11,.86))}
+.hv--o{background:linear-gradient(var(--night),rgba(12,10,11,.5) 36%,rgba(12,10,11,0) 72%)}
+.hv--wl{background:linear-gradient(90deg,var(--weiss),rgba(249,249,249,.86) 22%,rgba(249,249,249,0) 58%)}
+.hv--r{background:linear-gradient(90deg,rgba(12,10,11,0) 30%,rgba(12,10,11,.78) 72%,var(--night) 97%)}
+
+/* Rahmen, Wasserzeichen, Zeichen, Logo */
+.hw>.ra{--ri:clamp(16px,2.6vw,40px);--rw:36%;z-index:3}
+.hzz{position:relative;overflow:hidden;pointer-events:none}
+.hzz svg{position:absolute;left:50%;top:50%;height:112%;width:auto;max-width:none;translate:-50% -50%;opacity:.06}
+.hs{position:relative;z-index:2;pointer-events:none}
+.hs svg{position:absolute;inset:0;margin:auto;width:min(40%,250px);height:auto;max-height:78%}
+.hs--k svg{width:min(34%,140px)}
+.hl{position:relative;z-index:2;display:grid;place-items:center;place-content:center;gap:clamp(18px,2.4vw,36px);container-type:size;padding:clamp(20px,3vw,48px)}
+.hl svg{width:min(84cqi,calc(72cqb * var(--q)),820px);height:auto}
+.hl .dl{width:min(72cqi,560px)}
+.hl:has(.dl) svg{width:min(76cqi,calc(56cqb * var(--q)),780px)}
+.hl--lu{place-items:end start;place-content:end start;padding-left:max(var(--rand),calc((100vw - var(--max)) / 2 + var(--rand)))}
+.hl--lu svg{width:min(88cqi,calc(84cqb * var(--q)),560px)}
+
+/* Auftritt: beim ersten Blick und bei jedem Wechsel */
+html.js:not(.wartet) .hw .hb img{animation:zoom 3.4s var(--e1) both;animation-delay:calc(var(--i,0) * .12s)}
+html.js:not(.wartet) .hw .ht>:not(.zeilen){animation:auf-k 1.5s var(--e1) both}
+html.js:not(.wartet) .hw .ht>:not(.zeilen):nth-child(2){animation-delay:.16s}
+html.js:not(.wartet) .hw .ht>:not(.zeilen):nth-child(3){animation-delay:.36s}
+html.js:not(.wartet) .hw .ht>:not(.zeilen):nth-child(4){animation-delay:.52s}
+html.js:not(.wartet) .hw .ht>:not(.zeilen):nth-child(n+5){animation-delay:.66s}
+html.js:not(.wartet) .hw .hl svg{animation:auf 2s .3s var(--e1) both}
+html.js:not(.wartet) .hw :is(.hm,.hs svg){animation:auf 2s .45s var(--e1) both}
+html.js:not(.wartet) .hw>.ra i:first-child{animation:vl 2.2s .5s var(--e1) both}
+html.js:not(.wartet) .hw>.ra i:last-child{animation:vr 2.2s .5s var(--e1) both}
+
+@media (max-width:900px){
+  .hw{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;min-height:0}
+  .hw>*{grid-area:auto;grid-column:1/-1}
+  .hw>:is(.hb,.hp){aspect-ratio:4/5}
+  .hw--m2>:is(.hb,.hp){grid-column:span 3;aspect-ratio:3/4}
+  .hw--m3>:is(.hb,.hp){grid-column:span 2;aspect-ratio:2/3}
+  .hw:not(.hw--ue)>:is(.hv,.ra,.hzz,.hs){display:none}
+  .hw>.hfl{min-height:170px}
+  .hw--m2>.hfl{grid-column:span 3;min-height:0}
+  .hw--m3>.hfl{grid-column:span 2;min-height:0}
+  .hw:not(.hw--ue)>.hfl:empty{display:none}
+  .hw>.nm{display:none}
+  .he.he--m{display:block}
+  .hw.hw--ue:has(>.ra)>.ht{padding-left:48px;padding-right:48px}
+  .hw>.hl{height:52svh;min-height:300px}
+  .hw>.ht{padding:52px var(--rand) 44px}
+  .hw>.ht.ht--eng{padding:30px var(--rand)}
+  main>.hw>.ht:last-child{padding-bottom:calc(44px + var(--ecke))}
+  .ht .t1{font-size:clamp(2.2rem,min(var(--tq),11.5vw),3.6rem)}
+  .ht--reihe{flex-direction:column;align-items:flex-start}
+  .ht--reihe .knr{margin-top:clamp(28px,3vw,44px)}
+  .hw--ue{grid-template-columns:var(--sp);grid-template-rows:var(--zl);min-height:calc(100svh - var(--lt))}
+  .hw.hw--ue>*{grid-area:var(--am,var(--a));aspect-ratio:auto}
+  .hw.hw--ue>.ht{grid-column:1/-1}
+  .hw.hw--ue>.hl{grid-column:1/-1;height:auto;min-height:0}
+  .hw.hw--ue>.ra{--rw:30%}
+}
+@media (prefers-reduced-motion:reduce){
+  html.js:not(.wartet) .hw :is(.hb img,.ht>*,.hl svg,.hm,.hs svg,.ra i){animation:none}
+}
+
+/* Zählertafel: nur mit ?wahl, nur solange der Hero im Bild ist */
+.wt{position:fixed;z-index:70;left:50%;bottom:clamp(14px,2.2vw,26px);translate:-50% 0;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);padding:6px 8px;background:var(--weiss);color:var(--night);border:1px solid var(--night);font:500 .82rem/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:opacity .3s,visibility .3s}
+.wt--weg{opacity:0;visibility:hidden}
+.wt__n{padding:0 12px;text-align:center}
+.wt__n b{font-weight:500;opacity:.62;white-space:nowrap}
+.wt button{flex:none;width:40px;height:40px;padding:0;border:1px solid var(--night);background:none;color:inherit;font:400 1.1rem/1 var(--sans);cursor:pointer;transition:background-color .25s,color .25s}
+.wt button:hover,.wt button:focus-visible{background:var(--night);color:var(--weiss)}

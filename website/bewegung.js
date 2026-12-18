@@ -63,22 +63,23 @@
   var REIN = 'B,STRONG,EM,A,I,SPAN,BR';
   function nurText(el) { return [].every.call(el.children, function (c) { return REIN.indexOf(c.tagName) > -1 && !c.children.length; }); }
   var gefasst = [];
+  function fass1(el) {
+    if (!el.offsetParent || el.closest('form,figure,a,button,.rt,.sc,.afe')) return false;
+    var titel = el.matches('.t1,.t2');
+    if (!titel && (el.matches('.kap,.kw') || el.textContent.trim().length < 40)) return false;
+    if (!nurText(el) || el.querySelector('br')) return false;
+    if (!zeilen(el)) return false;
+    el.classList.add('zeilen'); gefasst.push(el); return true;
+  }
   function fassen() {
     if (!main || ruhig) return;
-    var kand = [].slice.call(main.querySelectorAll('.t1,.t2,p,blockquote'));
-    kand.forEach(function (el) {
-      if (!el.offsetParent || el.closest('form,figure,a,button,.rt,.sc,.afe')) return;
-      var titel = el.matches('.t1,.t2');
-      if (!titel && (el.matches('.kap,.kw') || el.textContent.trim().length < 40)) return;
-      if (!nurText(el) || el.querySelector('br')) return;
-      if (zeilen(el)) { el.classList.add('zeilen'); gefasst.push(el); }
-    });
+    [].slice.call(main.querySelectorAll('.t1,.t2,p,blockquote')).forEach(fass1);
   }
   var breiteVor = window.innerWidth, wt;
   window.addEventListener('resize', function () {
     if (window.innerWidth === breiteVor) return;
     breiteVor = window.innerWidth; clearTimeout(wt);
-    wt = setTimeout(function () { gefasst.forEach(function (el) { zeilen(el); }); }, 220);
+    wt = setTimeout(function () { gefasst = gefasst.filter(function (el) { return el.isConnected; }); gefasst.forEach(function (el) { zeilen(el); }); }, 220);
   });
 
   // nach dem Hereinrollen steht wieder der gewöhnliche Text da: markierbar, bricht bei jeder Breite von selbst um
@@ -110,34 +111,35 @@
   }
 
   // ---- Auftritte
+  var nah, io, spaet;
+  function art(s) {   // Stücke ohne eigene Art: mit Foto wachsen sie beim Steigen, reiner Text steigt den kürzeren Weg
+    if (s.getAttribute('data-r') !== '') return;
+    if (s.matches('.ra')) return;
+    s.setAttribute('data-r', s.querySelector('.bi') || s.matches('figure,article,li') ? 'b' : 't');
+  }
   function beobachten() {
     var stuecke = [].slice.call(doc.querySelectorAll('[data-r]'));
     var rahmen = main ? [].slice.call(main.querySelectorAll('.bi')) : [];
-    var spaete = gefasst.concat(main ? [].slice.call(main.querySelectorAll('.dl')) : []);
+    var spaete = gefasst.concat([].slice.call(doc.querySelectorAll('main .dl,.hw .dl')));
     if (ruhig || !('IntersectionObserver' in window)) {
       stuecke.forEach(function (s) { s.classList.add('da'); });
       rahmen.forEach(function (f) { f.classList.add('zm'); });
       spaete.forEach(function (s) { s.classList.add('an'); });
       return;
     }
-    // Stücke ohne eigene Art: mit Foto wachsen sie beim Steigen, reiner Text steigt den kürzeren Weg
-    stuecke.forEach(function (s) {
-      if (s.getAttribute('data-r') !== '') return;
-      if (s.matches('.ra')) return;
-      s.setAttribute('data-r', s.querySelector('.bi') || s.matches('figure,article,li') ? 'b' : 't');
-    });
-    var nah = new IntersectionObserver(function (es) {
+    stuecke.forEach(art);
+    nah = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { holen(e.target); nah.unobserve(e.target); } });
     }, { rootMargin: '150% 0px 150% 0px' });
     if (main) [].forEach.call(main.querySelectorAll('img'), function (b) { nah.observe(b); });
-    var io = new IntersectionObserver(function (es) {
+    io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting && e.boundingClientRect.bottom >= 0) return;
         io.unobserve(e.target); mitFoto(e.target, function () { e.target.classList.add('da'); });
       });
     }, { rootMargin: '0px 0px 12% 0px', threshold: 0 });
     // Zeilen, Fotos und Linien starten erst, wenn sie selbst im Bild sind: man sieht das Hereinrollen und das Heranzoomen
-    var spaet = new IntersectionObserver(function (es) {
+    spaet = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting && e.boundingClientRect.bottom >= 0) return;
         spaet.unobserve(e.target);
@@ -149,6 +151,22 @@
     rahmen.forEach(function (f) { spaet.observe(f); });
     spaete.forEach(function (s) { spaet.observe(s); });
   }
+
+  // ---- ein Abschnitt wurde ausgetauscht (Fassungen mit ← →): seine Stücke treten auf wie beim ersten Blick
+  window.__bewegungNeu = function (w) {
+    try {
+      var neu = [];
+      if (!ruhig) [].forEach.call(w.querySelectorAll('.t1,.t2,p,blockquote'), function (el) { if (fass1(el)) neu.push(el); });
+      var st = [].slice.call(w.querySelectorAll('[data-r]')), ra = [].slice.call(w.querySelectorAll('.bi')), sp = neu.concat([].slice.call(w.querySelectorAll('.dl')));
+      if (!spaet) {
+        st.forEach(function (s) { s.classList.add('da'); }); ra.forEach(function (f) { f.classList.add('zm'); }); sp.forEach(function (s) { s.classList.add('an'); });
+        return;
+      }
+      st.forEach(function (s) { art(s); io.observe(s); });
+      ra.forEach(function (f) { spaet.observe(f); });
+      sp.forEach(function (s) { spaet.observe(s); });
+    } catch (e) { html.classList.remove('js'); }
+  };
 
   // ---- erster Blick
   var gezeigt = false;

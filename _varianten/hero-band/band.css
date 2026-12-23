@@ -1,0 +1,79 @@
+/* Angelina Strelow · Leistungen · Hero mit Bilderband (05.11.2026). Titel gross, das Band läuft über die ganze Breite langsam nach rechts. */
+.hv{position:relative;height:max(100svh,760px);padding:clamp(96px,11vh,118px) 0 clamp(28px,4vh,44px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(24px,3.4vh,44px);overflow:hidden}
+.hv.dunkel.tapete{background:var(--night) url(../../../marke/zeichen/tapete-dunkel-a.svg) 50% 0/224px auto}
+.hv--berry{background:linear-gradient(180deg,#56283A,var(--berry) 70%)}
+.hv--oben{grid-template-rows:minmax(0,1fr) auto}
+.hv--mitte{grid-template-rows:auto minmax(0,1fr) auto}
+.hv--drei{grid-template-rows:auto minmax(0,1fr) auto}
+.hv__t{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:0 var(--rand)}
+.hv .ak__t{font-size:clamp(2.4rem,min(7vw,13.6cqi),7.2rem);line-height:.98}
+.hv .ak__t .z>span{white-space:nowrap}
+.hv .ak__t em{display:block}
+.hv .ak__s{max-width:44ch;font-size:clamp(1.05rem,1.35vw,1.28rem)}
+.hv__m{align-items:center;text-align:center}.hv__m .knr{justify-content:center}.hv__m .ak__s{max-width:66ch}
+.dunkel.hv .ak__t{color:var(--weiss)}.dunkel.hv .ak__t em,.dunkel.hv .ak__sg{color:var(--sand)}.dunkel.hv .ak__s{color:color-mix(in srgb,var(--weiss) 82%,transparent)}
+body.hvd .lt:not(.voll){color:var(--salt)}body.hvd .lt:not(.voll) .lt__w{color:var(--salt)}body.hvd .lt:not(.voll) .lt__m{color:var(--sand)}body.hvd .lt:not(.voll) a[aria-current]{color:var(--sand)}
+/* Titel auf einer Zeile */
+@media (min-width:901px){
+  .hv__eins .ak__t{display:flex;gap:.24em;font-size:clamp(2.4rem,6.6vw,7rem)}
+  .hv__eins.hv__m .ak__t{justify-content:center}
+  .hv__links{display:grid;grid-template-columns:1fr auto;column-gap:clamp(30px,4vw,70px);align-items:center}
+  .hv__links .kap,.hv__links .ak__t{grid-column:1/3}
+  .hv__links .ak__s{grid-column:1;grid-row:3;max-width:none;margin-top:14px}
+  .hv__links .knr{grid-column:2;grid-row:3;margin-top:14px}
+  /* Titel links, Satz rechts */
+  .hv__zwei{display:grid;grid-template-columns:1.25fr .75fr;column-gap:clamp(30px,4vw,70px);align-items:end}
+  .hv__zwei .kap,.hv__zwei .ak__t{grid-column:1}.hv__zwei .ak__t{grid-row:2/4}
+  .hv__zwei .ak__s{grid-column:2;grid-row:2;margin:0;align-self:end}.hv__zwei .knr{grid-column:2;grid-row:3;margin-top:18px}
+  .hv11__f .ak__s{margin-top:0}.hv11__f .knr{margin-top:18px}
+}
+/* ---------- das Band ---------- */
+.hvb{position:relative;min-height:0;overflow:hidden}
+.hvb__z{display:flex;width:max-content;height:100%;animation:hvb-lauf 90s linear infinite}
+.hvb.still .hvb__z{animation-play-state:paused}
+.hvb__h{display:flex;height:100%;gap:clamp(12px,1.2vw,18px);padding-right:clamp(12px,1.2vw,18px)}
+.hvb__s{height:100%;display:flex;flex-direction:column;flex:none}
+.hb{position:relative;margin:0;flex:none;height:100%;width:auto;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);box-shadow:0 26px 40px -28px rgba(18,10,14,.6),0 8px 16px -10px rgba(18,10,14,.25);background:var(--nacht2)}
+.hb img{width:100%;height:100%;object-fit:cover}
+.hb.sw img{filter:grayscale(1) contrast(1.04)}
+@keyframes hvb-lauf{from{transform:translateX(-50%)}to{transform:none}}
+/* Bildzeilen */
+.hvb--zeilen .hb{height:calc(100% - 46px)}
+.hvb--zeilen .hvb__s b{margin-top:12px;font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,1.3vw,1.3rem);line-height:1.1}
+/* wechselnde Höhen, unten bündig */
+.hvb--hoehen .hvb__s{justify-content:flex-end}
+.hvb--hoehen .hvb__s:nth-child(even) .hb{height:72%;aspect-ratio:4/5}
+.hvb--hoehen .hvb__s:nth-child(even){width:auto}
+/* wechselnde Formate */
+.hvb--formate .hvb__s:nth-child(4n+2) .hb{aspect-ratio:1}
+.hvb--formate .hvb__s:nth-child(4n) .hb{aspect-ratio:4/3}
+/* Band in Berry */
+.hvb--berry{background:var(--berry);padding:10px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.3),0 40px 60px -40px rgba(0,0,0,.6)}
+.hvb--berry .hvb__h{gap:10px;padding-right:10px}.hvb--berry .hb{box-shadow:none;border-radius:calc(var(--r) - 6px)}
+/* hohes Band */
+.hb10{gap:clamp(18px,2.6vh,32px)}
+/* zwischen zwei Linien */
+.hvb--linien{padding:clamp(12px,1.6vh,18px) 0;border-block:1px solid color-mix(in srgb,var(--berry) 45%,transparent)}
+.hvb--linien .hb{box-shadow:none}
+/* Fakten unter dem Band */
+.hv13__bel{margin:0 var(--rand);border-block:1px solid var(--linie-h)}
+.hv13__bel>div{padding:clamp(10px,1.4vh,18px) 10px}.hv13__bel>div+div{border-left:1px solid var(--linie-h)}
+.hv13__bel b{color:var(--tinte);font-size:clamp(1.05rem,1.35vw,1.35rem)}.hv13__bel small{color:var(--berry)}.hv13__bel small .kw{font-size:.54rem;letter-spacing:.2em}
+/* kleine Fotos, viel Luft */
+.hb15{grid-template-rows:minmax(0,1fr) clamp(200px,28vh,270px)}
+.hvb--klein .hvb__h{gap:12px;padding-right:12px}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .hv .hvb{transform:translateY(80px);transition:transform 1.9s var(--e1) .1s}
+  .js .hv.auf .hvb{transform:none}
+  .js .hv .hb img{transform:scale(1.12);transition:transform 2.8s var(--e1) .25s}
+  .js .hv.auf .hb img{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.hvb__z{animation:none}}
+@media (max-width:900px){
+  .hv{height:auto;min-height:100svh;grid-template-rows:auto 62vw!important}
+  .hv--oben{grid-template-rows:62vw auto!important}
+  .hv--mitte,.hv--drei{grid-template-rows:auto 62vw auto!important}
+  .hv .ak__t{font-size:clamp(2.2rem,13.6cqi,4.2rem)}
+  .hv13__bel{grid-template-columns:1fr}.hv13__bel>div+div{border-left:0;border-top:1px solid var(--linie-h)}
+}

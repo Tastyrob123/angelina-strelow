@@ -1,0 +1,127 @@
+/* Angelina Strelow · Stimmen · «Ein Abend · Dezember 2025» · Fassungen 01–15 (05.11.2026) */
+.vx .bi img{width:100%;height:100%;object-fit:cover}
+.vx .an__t .t2 em,.vx07__t .t2 em,.vx15__t .t2 em,.vx13__t .t2 em,.vx05__o .t2 em,.vx09__o .t2 em,.vx03__k .t2 em,.vx10__m .t2 em,.vx11__k .t2 em{display:block}
+.vx-k{border-radius:var(--r);background:var(--creme) url(../../../marke/zeichen/tapete-hell-a.svg) 50% 0/224px auto;box-shadow:var(--schatten);padding:clamp(30px,3.4vw,58px);color:var(--tinte)}
+.dunkel .vx-k .t2{color:var(--tinte)}.dunkel .vx-k .t2 em{color:var(--berry)}.dunkel .vx-k .kap{color:var(--berry)}
+.vx__sg{width:clamp(48px,4vw,62px);height:auto;color:var(--sand);margin-bottom:22px;display:block}
+.vx--voll{padding:0}
+
+/* 01 Bildwand */
+.vxs01{padding-bottom:0}
+.vx01__w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;height:clamp(440px,62vh,640px);overflow:hidden}
+.vx01__w>div{overflow:hidden}.vx01__w img{width:100%;height:100%;object-fit:cover}
+.vx01__w>div:nth-child(4) img{filter:grayscale(1) contrast(1.04)}
+
+/* 02 Karte über dem Foto */
+.vx02{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--rand);min-height:clamp(640px,86vh,860px);display:flex;align-items:center}
+.vx02__b{position:absolute;right:var(--rand);top:0;bottom:0;width:58%;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+.vx02__k{position:relative;z-index:2;width:min(780px,54%)}
+
+/* 03 Platte in Berry, dunkle Mitte */
+.vx03__p{display:grid;grid-template-columns:1fr 2.3fr 1fr;grid-template-rows:repeat(2,clamp(300px,25vw,380px));gap:10px;padding:10px;border-radius:calc(var(--r) + 10px);background:var(--berry)}
+.vx03__p .bi{box-shadow:none}
+.vx03__1{grid-column:1;grid-row:1}.vx03__2{grid-column:1;grid-row:2}.vx03__3{grid-column:3;grid-row:1}.vx03__4{grid-column:3;grid-row:2}
+.vx03__k{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(30px,3.4vw,56px);border-radius:var(--r);background:var(--night) url(../../../marke/zeichen/tapete-dunkel-a.svg) 50% 0/224px auto}
+.vx03__k .lt2{max-width:52ch}
+
+/* 04 Text und Bildgruppe: nutzt .an und .cl--an der Seite */
+
+/* 05 Stationen */
+.vx05__o{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.vx05__o .lt2{margin-top:0;padding-bottom:10px}
+.vx05__z{margin-top:clamp(60px,6vw,96px);border-bottom:1px solid var(--linie-d)}
+.vx05__r{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:clamp(24px,3vw,56px);align-items:center;padding:clamp(24px,2.4vw,36px) 0;border-top:1px solid var(--linie-d)}
+.vx05__r h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,2.8vw,2.9rem);line-height:1.05;color:var(--weiss)}
+.vx05__r p{margin-top:12px;max-width:44ch;font-size:1rem;line-height:1.6;color:var(--sand)}
+.vx05__b{aspect-ratio:16/10}
+
+/* 06 Fenster */
+.vxs06{padding-top:0}
+.vx06__f{position:relative;height:clamp(520px,78vh,760px);clip-path:inset(0)}
+.vx06__fb{position:fixed;inset:0;z-index:0}.vx06__fb img{width:100%;height:100%;object-fit:cover}
+.vx06__fb::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(12,10,11,.4),rgba(12,10,11,.55))}
+.vx06__ft{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--rand)}
+.vx06__t{margin-top:18px;font-family:var(--serif);font-size:clamp(2.8rem,6vw,6.4rem);line-height:1.02;color:var(--weiss)}
+.vx06__t span,.vx06__t em{display:block}.vx06__t em{color:var(--sand)}
+.vx06__s{max-width:60ch;margin:clamp(60px,6vw,96px) auto 0;text-align:center}
+.vx06__r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px);margin-top:clamp(50px,5vw,80px)}
+.vx06__b{aspect-ratio:4/4.6}
+
+/* 07 Text links, zwei Bilder rechts */
+.vx07{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,90px);align-items:center}
+.vx07__b{display:grid;grid-template-rows:1.25fr 1fr;gap:14px;height:clamp(640px,88vh,860px)}
+
+/* 08 Kacheln */
+.vx08__ka .ka__k h3{color:var(--weiss)}.vx08__ka .ka__k p{color:var(--sand)}
+.vx08__ka .ka__b{box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+
+/* 09 Band */
+.vx09__o{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.vx09__o .lt2{margin-top:0}
+.vx__kn{display:flex;gap:12px;margin-top:26px}
+.vx__p{width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:linear-gradient(180deg,#FFFFFF,var(--sand));color:var(--berry);box-shadow:inset 0 1px 0 #fff,0 10px 22px -10px rgba(0,0,0,.7)}
+.vx__p svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+.vx09__band{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(280px,28vw,420px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--rand);padding:clamp(50px,5vw,80px) var(--rand) 70px;margin-bottom:-70px;scrollbar-width:none}
+.vx09__band::-webkit-scrollbar{display:none}
+.vx09__b{height:clamp(420px,60vh,600px);scroll-snap-align:start;box-shadow:0 40px 60px -36px rgba(0,0,0,.8)}
+
+/* 10 Zwischen zwei Bildern */
+.vx10{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:clamp(24px,3vw,50px);height:clamp(700px,92vh,900px)}
+.vx10__l{align-self:end;height:74%}.vx10__r{align-self:start;height:74%}
+.vx10__m{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* 11 Raster */
+.vx11{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(clamp(360px,30vw,460px),auto) clamp(260px,21vw,320px);gap:clamp(12px,1.2vw,18px)}
+.vx11__k{grid-column:1/3;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,1vw,20px) clamp(10px,2vw,40px) 0 0}
+.vx11__k .lt2{max-width:56ch}
+.vx11__a{grid-column:3/5;grid-row:1}.vx11__b{grid-column:1;grid-row:2}.vx11__c{grid-column:2;grid-row:2}.vx11__d{grid-column:3;grid-row:2}.vx11__e{grid-column:4;grid-row:2}
+
+/* 12 Querbild mit Karte */
+.vx12__b{height:clamp(480px,72vh,700px)}
+.vx12__k{position:relative;z-index:2;max-width:960px;margin:calc(clamp(140px,16vh,200px) * -1) auto 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.vx12__k .lt2{max-width:62ch}
+
+/* 13 Titel bleibt stehen */
+.vx13{display:grid;grid-template-columns:52% minmax(0,1fr)}
+.vx13__t{position:sticky;top:0;height:100svh;min-height:700px;display:flex;flex-direction:column;justify-content:center;padding:100px clamp(30px,3.4vw,56px) 60px var(--rand)}
+.vx13__r{display:grid;gap:clamp(30px,3vw,48px);padding:clamp(96px,9vw,150px) var(--rand) clamp(96px,9vw,150px) 0}
+.vx13__b{aspect-ratio:4/3.4;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+
+/* 14 Bildgruppe um die Mitte */
+.vx14{position:relative;height:clamp(780px,66vw,960px)}
+.vx14 .bi{position:absolute}
+.vx14__m{left:26%;top:6%;width:48%;height:88%;z-index:1}
+.vx14__1{left:0;top:0;width:28%;height:44%;z-index:2}
+.vx14__2{right:0;top:10%;width:27%;height:40%;z-index:2}
+.vx14__3{left:5%;bottom:0;width:25%;height:40%;z-index:2}
+.vx14__4{right:4%;bottom:4%;width:26%;height:38%;z-index:2}
+
+/* 15 Drei Hochformate */
+.vx15{display:flex;min-height:clamp(720px,100vh,980px)}
+.vx15__t{flex:0 0 50%;display:flex;flex-direction:column;justify-content:center;padding:clamp(96px,9vw,150px) clamp(30px,3.4vw,56px) clamp(96px,9vw,150px) var(--rand)}
+.vx15__w{flex:1 1 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:clamp(70px,7vw,110px) 0;overflow:hidden;border-radius:var(--r) 0 0 var(--r)}
+.vx15__w>div{overflow:hidden}.vx15__w img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Bewegung nach der Uhr ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .v-st img{transform:translateY(100%);transition:transform 1.6s var(--e1);transition-delay:calc(var(--k,0) * 120ms + .15s)}.js .v-st.da img{transform:none}
+  .js .v-z img{transform:scale(1.12);transition:transform 2.6s var(--e1) .1s}.js .v-z.da img{transform:none}
+  .js .v-s{transform:translateY(80px);transition:transform 1.8s var(--e1);transition-delay:calc(var(--k,0) * 110ms + .1s)}.js .v-s.da{transform:none}
+  .js .vx10__r{transform:translateY(-120px)}.js .vx10__r.da{transform:none}
+}
+
+/* ---------- Handy ---------- */
+@media (max-width:900px){
+  .vx01__w{grid-template-columns:repeat(3,1fr);height:70vw}.vx01__w>div:nth-child(n+4){display:none}
+  .vx02{display:block;min-height:0}.vx02__b{position:relative;right:auto;width:100%;height:100vw}.vx02__k{width:auto;margin:-60px 14px 0}
+  .vx03__p{grid-template-columns:1fr 1fr;grid-template-rows:auto}.vx03__k{grid-column:1/3;grid-row:1}.vx03__1,.vx03__2,.vx03__3,.vx03__4{grid-column:auto;grid-row:auto;height:50vw}
+  .vx05__o,.vx05__r,.vx07,.vx09__o,.vx13,.vx11{grid-template-columns:1fr}
+  .vx07__b{height:150vw}
+  .vx06__r{grid-template-columns:1fr 1fr}
+  .vx10{grid-template-columns:1fr 1fr;height:auto}.vx10__m{grid-column:1/3;grid-row:1}.vx10__l,.vx10__r{height:60vw}
+  .vx11{grid-template-rows:auto}.vx11>*{grid-column:auto!important;grid-row:auto!important;min-height:60vw}.vx11__k{min-height:0}
+  .vx13__t{position:relative;height:auto;min-height:0;padding:96px var(--rand) 30px}.vx13__r{padding:0 var(--rand) 96px}
+  .vx14{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.vx14 .bi{position:relative;inset:auto!important;width:auto!important;height:50vw!important}.vx14__m{grid-column:1/3;height:90vw!important}
+  .vx15{flex-direction:column}.vx15__t{padding:96px var(--rand) 30px}.vx15__w{height:80vw;margin:0 0 70px;border-radius:0}
+  .vx12__k{margin:-60px 14px 0}
+}

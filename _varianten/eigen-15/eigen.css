@@ -1,0 +1,102 @@
+/* Angelina Strelow · Über mich · «Was mich ausmacht» · 15 Fassungen (05.11.2026): nur Bausteine der Seite, hier nur das Mass, das sie an dieser Stelle brauchen. */
+.ev .be__k{grid-column:auto;grid-row:auto;justify-content:flex-start}
+.ev .be__k .kap,.ev .mw__k .kap,.ev05__k .kap{color:var(--berry)}
+.ev__k .kap{font-family:var(--sans);margin-bottom:14px}
+.ev__k .ev__d{margin-top:14px;font-size:clamp(1.25rem,1.6vw,1.6rem)}
+.ev .ko .t2 em{display:inline}
+
+/* 01 Kacheln */
+.ev01__ka .ka__k p{margin-top:10px;max-width:34ch;font-family:var(--serif);font-size:clamp(1.05rem,1.25vw,1.25rem);line-height:1.5;color:color-mix(in srgb,var(--weiss) 82%,transparent)}
+.ev01__ka .ka__k .ev__d{color:var(--sand)}
+
+/* 02 Drei Bilder, Karten darunter */
+.ev02__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,18px)}
+.ev02__b{height:clamp(300px,30vw,460px)}
+
+/* 03 Bild und Satz im Wechsel */
+.ev03 .sm__z{margin-top:14px;font-size:clamp(1.4rem,2vw,2.1rem);line-height:1.3;color:var(--weiss)}
+.ev03 .sm__z.ev__d{color:var(--sand)}
+
+/* 04 Karte in der Bildwand */
+.ev04 .mw__t em{display:block;color:var(--berry)}
+.ev04 .mw{grid-template-columns:1fr 1.6fr 1fr}
+.ev04 .mw__l span{font-family:var(--serif);font-size:clamp(1.05rem,1.25vw,1.25rem);line-height:1.5}
+.ev04 .mw__l span+span{margin-top:6px}
+
+/* 05 Karte über dem Foto */
+.ev05 .kb{min-height:0}
+.ev05__k{width:min(600px,48%);margin:clamp(50px,6vw,90px) 0;color:var(--tinte)}
+.ev05__p p{margin-top:8px;font-family:var(--serif);font-size:clamp(1.15rem,1.45vw,1.45rem);line-height:1.45}
+.ev05__p+.ev05__p{margin-top:22px;padding-top:22px;border-top:1px solid var(--linie-h)}
+.ev05__p .ev__d{font-size:clamp(1.3rem,1.7vw,1.7rem)}
+
+/* 06 Bildgruppe und Text */
+.ev06__p{margin-top:26px}
+.ev06__p .lt2{margin-top:6px;font-family:var(--serif);font-size:clamp(1.1rem,1.3vw,1.3rem);line-height:1.5}
+.ev06__p .ev__d{color:var(--sand)}
+
+/* 07 Grosses Foto, drei Spalten */
+.ev07__b{height:min(68vh,640px)}
+.ev07__bel p{margin-top:12px;max-width:34ch;font-size:.98rem;line-height:1.7;color:color-mix(in srgb,var(--weiss) 80%,transparent)}
+.ev07__bel .ev__d{color:var(--sand)}
+
+/* 08 Fenster, dann drei Karten */
+.ev08__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,18px)}
+
+/* 09 Grosse Karte links */
+.ev09__g{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:clamp(280px,24vw,360px) auto;gap:clamp(12px,1.2vw,18px)}
+.ev09 .ev09__o{grid-column:1;grid-row:1/3;justify-content:center}
+.ev09 .ev09__o p{font-size:clamp(1.35rem,1.9vw,1.9rem)}
+.ev09 .ev09__o .ev__d{font-size:clamp(1.6rem,2.3vw,2.3rem)}
+.ev09__b1{grid-column:2;grid-row:1}.ev09__b2{grid-column:3;grid-row:1}
+
+/* 10 Karten auf den Fotos */
+.ev10__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);align-items:start}
+.ev10__s{display:flex;flex-direction:column;align-items:center}
+.ev10__b{width:100%;aspect-ratio:4/5}
+.ev10 .be__k{position:relative;z-index:2;width:88%;margin-top:-120px}
+
+/* 11 Zwei Fotos, Karten mit Siegel */
+.ev11__p{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.2vw,18px)}
+.ev11__b{height:clamp(360px,38vw,580px)}
+.ev11__k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,18px);margin-top:clamp(12px,1.2vw,18px)}
+.ev11__sg{width:34px;height:auto;color:var(--berry);margin-bottom:14px}
+
+/* 12 Band */
+.ev12 .v9t>div{width:clamp(240px,25vw,360px)}
+.ev12 .v9t b{color:var(--sand);text-transform:uppercase;letter-spacing:.08em}
+.ev12 .v9t span{margin-top:6px;font-family:var(--serif);font-size:clamp(.98rem,1.1vw,1.1rem);line-height:1.45;color:color-mix(in srgb,var(--weiss) 82%,transparent)}
+.ev12 .v9b{margin-top:0}
+
+/* 13 Foto mit drei Karten */
+.ev13__b{height:min(74vh,700px)}
+.ev13__k{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,18px);width:calc(100% - 2 * clamp(20px,3vw,56px));margin:-170px auto 0}
+
+/* 14 Porträt und Liste */
+.ev14__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,90px);align-items:center}
+.ev14__b{aspect-ratio:4/5.2}
+.ev14__l{margin-top:clamp(28px,3vw,44px)}
+.ev14__l li{padding:18px 0;border-top:1px solid var(--linie-d)}
+.ev14__l li:last-child{border-bottom:1px solid var(--linie-d)}
+.ev14__l b{font-family:var(--serif);font-weight:400;font-size:clamp(1.1rem,1.3vw,1.3rem);letter-spacing:.06em;text-transform:uppercase;color:var(--sand)}
+.ev14__l p{margin-top:6px;font-size:clamp(1rem,1.1vw,1.08rem);line-height:1.7;color:color-mix(in srgb,var(--weiss) 84%,transparent)}
+
+/* 15 Wechsel in der Berry-Fuge */
+.ev15__mw{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto}
+.ev15__mw .be__k{box-shadow:none;justify-content:center}
+
+@media (max-width:900px){
+  .ev02__g,.ev08__g,.ev10__g,.ev11__k,.ev13__k,.ev11__p,.ev14__in,.ev15__mw{grid-template-columns:minmax(0,1fr)}
+  .ev02__g>:nth-child(1){order:1}.ev02__g>:nth-child(4){order:2}.ev02__g>:nth-child(2){order:3}.ev02__g>:nth-child(5){order:4}.ev02__g>:nth-child(3){order:5}.ev02__g>:nth-child(6){order:6}
+  .ev02__b{height:90vw}
+  .ev05__k{width:100%;margin:-60px 0 0}
+  .ev07__b{height:70vw}
+  .ev09__g{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .ev09 .ev09__g .be__k{grid-column:1/3;grid-row:auto}.ev09__b1,.ev09__b2{grid-column:auto;grid-row:auto;height:62vw}
+  .ev10 .be__k{margin-top:-70px}
+  .ev11__b{height:100vw}
+  .ev13__b{height:90vw}.ev13__k{width:100%;margin-top:-60px}
+  .ev15__mw .bi{min-height:90vw}
+  .ev01__ka{grid-template-columns:minmax(0,1fr)}
+  .ev04 .mw{grid-template-columns:1fr 1fr}
+}

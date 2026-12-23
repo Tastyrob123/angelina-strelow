@@ -1,0 +1,66 @@
+/* Angelina Strelow · Leistungen · eingebauter Kopf, Bildideen (05.11.2026). Aufbau wie gebaut (.sk1), dazu je eine Bildidee. */
+.sk1{position:relative}
+.sk1 .ak{position:relative;z-index:2}
+.kx{position:absolute;margin:0;overflow:hidden;aspect-ratio:16/10;box-shadow:var(--schatten);background:var(--nacht2)}
+.kx img{width:100%;height:100%;object-fit:cover}
+.kx.sw img{filter:grayscale(1) contrast(1.04)}
+/* vom Rand wie die Zeilen darunter */
+.kx--r{right:0;border-radius:var(--r) 0 0 var(--r)}
+.kx--l{left:0;border-radius:0 var(--r) var(--r) 0}
+.kx--oben{top:clamp(150px,19vh,190px);width:21vw}
+.kx--hoch{top:clamp(300px,36vh,340px);width:19vw}
+.kx--tief{top:clamp(560px,64vh,600px);width:19vw}
+.kx--e1{top:clamp(140px,17vh,170px);width:14vw}.kx--e2{top:clamp(140px,17vh,170px);width:14vw}
+.kx--e3{bottom:clamp(40px,6vh,70px);width:14vw}.kx--e4{bottom:clamp(40px,6vh,70px);width:14vw}
+.kx--an{aspect-ratio:4/5;width:20vw;border-radius:var(--r)}
+.kx--an-l{left:-10vw;top:clamp(260px,32vh,300px)}.kx--an-r{right:-10vw;top:clamp(420px,50vh,470px)}
+/* kleine Fotos im Fluss des Kopfs */
+.kx--kopf,.kx--klein,.kx--quer{position:relative;border-radius:calc(var(--r) - 4px)}
+.kx--kopf{width:clamp(180px,15vw,230px);margin-bottom:clamp(14px,2vh,22px)}
+.kk11{display:flex;gap:12px;margin-bottom:clamp(14px,2vh,22px)}.kx--klein{width:clamp(110px,9vw,140px)}
+.kx--quer{width:min(760px,60vw);aspect-ratio:auto;height:clamp(170px,24vh,240px);margin-top:clamp(30px,4vh,50px);border-radius:var(--r)}
+/* Vorschau */
+.vs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.4vw,22px);width:min(1180px,100%);margin-top:clamp(36px,5vh,60px);text-align:left}
+.vk{display:flex;flex-direction:column;color:inherit}
+.vk__b{margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:calc(var(--r) - 4px);box-shadow:var(--schatten);background:var(--nacht2)}
+.vk__b img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e1)}
+.vk__b.sw img{filter:grayscale(1) contrast(1.04)}
+.vk:hover .vk__b img{transform:scale(1.04)}
+.vk b{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.15}
+.dunkel .vk b{color:var(--weiss)}
+.kk--kante{padding-bottom:clamp(120px,15vh,160px)}
+.kk--kante .vs--kante{position:absolute;left:var(--rand);right:var(--rand);bottom:0;width:auto;margin:0;transform:translateY(50%);z-index:3}
+.kk--kante+.ab{padding-top:clamp(150px,13vw,200px)!important}
+/* Leiste */
+.kk04__iz{position:absolute;left:0;right:0;bottom:0}
+.hk04{padding-bottom:clamp(90px,12vh,120px)}
+.kk04__iz .iz__h{justify-content:center;flex-wrap:wrap;padding:0 var(--rand);gap:22px}
+.kk04__iz a{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;font-weight:500;color:var(--sand)}
+.hk04+.ab{padding-top:clamp(60px,7vh,90px)}
+/* Flächen */
+.sk1.dunkel.tapete{background:var(--night) url(../../../marke/zeichen/tapete-dunkel-a.svg) 50% 0/224px auto}
+.kk--berry{background:linear-gradient(180deg,#56283A,var(--berry) 80%)}
+.sk1.dunkel .ak__t{color:var(--weiss)}.sk1.dunkel .ak__t em,.sk1.dunkel .ak__sg,.sk1.dunkel .kap{color:var(--sand)}.sk1.dunkel .ak__s{color:color-mix(in srgb,var(--weiss) 82%,transparent)}
+.hk05+.ab,.hk06+.ab{padding-top:clamp(70px,8vh,110px)}
+body.hvd .lt:not(.voll){color:var(--salt)}body.hvd .lt:not(.voll) .lt__w{color:var(--salt)}body.hvd .lt:not(.voll) .lt__m{color:var(--sand)}body.hvd .lt:not(.voll) a[aria-current]{color:var(--sand)}
+/* Rahmen */
+.ak--rahmen{padding:clamp(34px,5vh,56px) clamp(40px,5vw,90px);border:1px solid color-mix(in srgb,var(--berry) 45%,transparent);border-radius:calc(var(--r) + 8px);box-shadow:inset 0 0 0 8px var(--papier),inset 0 0 0 9px color-mix(in srgb,var(--berry) 22%,transparent)}
+.hk07{padding-top:clamp(110px,13vh,140px)}
+/* eine Zeile */
+@media (min-width:901px){.ak--eins .ak__t{display:flex;gap:.24em;font-size:clamp(2.6rem,6.6vw,7rem)}.ak--eins .ak__t .z{flex:none}.ak--eins .ak__t .z>span{white-space:nowrap}.ak--eins .ak__t em{display:inline}}
+/* Wasserzeichen */
+.kk14__w{position:absolute;left:50%;top:52%;width:auto;height:min(78%,640px);transform:translate(-50%,-50%);color:var(--berry);opacity:.1;z-index:1;pointer-events:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .sk1 .kx,.js .sk1 .vk{translate:0 clamp(50px,7vw,110px);transition:translate 1.9s var(--e1);transition-delay:calc(var(--k,0) * 110ms + .1s)}
+  .js .sk1.auf .kx,.js .sk1.auf .vk{translate:none}
+  .js .sk1 .kx img,.js .sk1 .vk__b img{transform:scale(1.14);transition:transform 2.8s var(--e1);transition-delay:calc(var(--k,0) * 110ms + .2s)}
+  .js .sk1.auf .kx img,.js .sk1.auf .vk__b img{transform:none}
+}
+@media (max-width:900px){
+  .kx--r,.kx--l,.kx--an{display:none}
+  .vs{grid-template-columns:1fr 1fr}.kk--kante .vs--kante{position:static;transform:none;margin-top:30px}.kk--kante+.ab{padding-top:60px!important}
+  .kk04__iz{position:static;margin-top:30px}.hk04{padding-bottom:0}
+  .kx--quer{width:100%}
+}
+.kk--kante .vk b{color:var(--tinte)}

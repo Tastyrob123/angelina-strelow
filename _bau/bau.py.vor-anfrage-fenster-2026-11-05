@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Angelina Strelow · Website · Startseite · 05.11.2026, Neubau.
+Robert 05.11.2026 zur Fassung mit Rahmen und Filmen: «total fürchterlich … oben im Hero so ein Video … dieser fette Schriftzug …
+Die Bilder alle zu klein, diese Rahmen … vorher war die Version wirklich besser. Bitte nochmal komplett überarbeiten … Montemoro,
+Schäfli und das Rivage. So eine Mischung … luxuriös, edel … Keine dumm gerahmten Bilder … Keine dummen Scroll-Animationen, wo die
+Bilder mitgehen oder sich hochschieben.»
+Grundlage: die Fassung im Stil von Schäfli und Monte-Moro (website.vor-eigener-stil-2026-11-04), Auftakt Fassung 1 (Bildwand).
+Dazu vom Rivage: zentrierte Kapitelköpfe mit Zeichen, feine Infozeile unter dem Auftakt, Bildgruppe um eine helle Textkarte,
+runde Bildecken mit weichem Schatten, Fenster. Bewegung nach der Uhr beim Hereinkommen (nie ans Scrollen gekoppelt), kein Film.
+Jedes Foto steht nur einmal auf der Seite.   python3 bau.py   → ../index.html"""
+import html, os, sys
+from PIL import Image
+
+H = os.path.dirname(os.path.abspath(__file__))
+W = os.path.dirname(H)
+sys.path.insert(0, os.path.join(W, '..', 'marke', '_bau'))
+import bau as MB  # noqa: E402
+
+e = html.escape
+SYM = MB.SYMBOLE
+def sv(n, kl='', label=''): return MB.sv(n, kl, label)
+def kw(t): return '<span class="kw">%s</span>' % e(t)
+PF = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>'
+
+
+def img(b, alt, lage='50% 50%', erst=False):
+    w, h = Image.open(os.path.join(W, 'bilder', b)).size
+    a = ' loading="eager" decoding="sync" fetchpriority="high"' if erst else ' loading="lazy" decoding="async"'
+    return '<img src="bilder/%s" alt="%s" width="%d" height="%d"%s style="object-position:%s">' % (b, e(alt), w, h, a, lage)
+
+
+def bild(b, alt, kl, lage='50% 50%', zeile=''):
+    z = '<figcaption>%s</figcaption>' % kw(zeile) if zeile else ''
+    return '<figure class="bi %s">%s%s</figure>' % (kl, img(b, alt, lage), z)
+
+
+def kn(t, href, kl=''): return '<a class="kn %s" href="%s"><span>%s</span><i>%s</i></a>' % (kl, href, kw(t), PF)
+def kap(t): return '<p class="kap">%s</p>' % kw(t)
+def titel(a, b, tag='h2', kl='t2'): return '<%s class="%s"><span class="z"><span>%s</span></span><span class="z"><span><em>%s</em></span></span></%s>' % (tag, kl, e(a), e(b), tag)
+def kopf(k, a, b, satz=''):
+    return '<header class="ko">%s%s%s%s</header>' % (sv('siegel', 'ko__sg'), kap(k), titel(a, b), ('<p class="lt2" data-t>%s</p>' % satz) if satz else '')
+
+
+AUFTAKT = f'''<section class="at" aria-label="Auftakt">
+  <div class="ak">{sv('siegel', 'ak__sg', 'Siegel Angelina Strelow')}{kap('Exklusive Gastgeberin · Köln')}
+    {titel('Du lädst ein.', 'Ich begleite den Abend.', 'h1', 'ak__t')}
+    <p class="ak__s">Private Gastgeberunterstützung für kleine Abende in deinen eigenen vier Wänden. Du bleibst Gastgeber, ich halte dir den Rücken frei.</p></div>
+  <div class="aw">{img('empfang.jpg', 'Sekt ins Glas, weisser Handschuh', '50% 45%', True)}{img('raum.jpg', 'Angelina zwischen gedeckter Tafel und Fenster', '50% 30%', True)}{img('kerzen.jpg', 'Kerzen auf der Tafel', '50% 55%', True)}{img('tisch.jpg', 'Nachschenken am Tisch', '50% 40%', True)}</div>
+  <form class="al" action="#anfrage" data-al>
+    <label><small>{kw('Anlass')}</small><select name="anlass"><option>Privates Dinner</option><option>Geburtstag</option><option>Jubiläum</option><option>Feier zu Hause</option></select></label>
+    <label><small>{kw('Datum')}</small><input type="date" name="datum"></label>
+    <label><small>{kw('Gäste')}</small><select name="gaeste"><option>bis 6 Gäste</option><option selected>bis 10 Gäste</option><option>bis 16 Gäste</option><option>mehr</option></select></label>
+    <button class="kn" type="submit"><span>{kw('Abend anfragen')}</span><i>{PF}</i></button>
+  </form>
+</section>'''
+
+INFO = ['Private Abende in Köln und Umgebung', 'Erstgespräch bei einem virtuellen Kaffee', 'Gastronomiebetriebswirtin (IST)',
+        'Wein-Events · Deutsches Weininstitut', 'Seit 2009 in der gehobenen Gastronomie', 'Strelowangelina@gmx.de']
+ABLAUF = [('Das Erstgespräch', 'Wir schauen gemeinsam, wie ich dich bei deinem Abend unterstützen kann.'),
+          ('Stilvoller Empfang', 'Deine Gäste kommen an, ich empfange sie mit dir.'),
+          ('Du geniesst den Moment', 'Du sitzt mit deinen Gästen am Tisch und führst deine Gespräche.'),
+          ('Begleitung', 'Im Hintergrund halte ich die Abläufe zusammen, vorausschauend und diskret.'),
+          ('Was bleibt', 'Ein Abend voller Genuss und echter Verbundenheit.')]
+
+
+def LEISTE(hier=''):
+    def a(h, t): return '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == hier else '', kw(t))
+    return f'''<header class="lt" data-lt>
+  <a class="lt__m" href="index.html" aria-label="Angelina Strelow, Startseite">{sv('siegel', 'lt__sg')}{sv('wortmarke', 'lt__w')}</a>
+  <nav class="lt__k" aria-label="Seite">{a('leistungen.html', 'Leistungen')}{a('index.html#abend', 'Der Abend')}{a('ueber-mich.html', 'Über mich')}{a('stimmen.html', 'Stimmen')}</nav>
+  {kn('Abend anfragen', 'index.html#anfrage', 'kn--klein')}
+</header>'''
+
+
+def FUSS():
+    # Oben drei helle Karten, die in den Abschnitt darüber ragen (Robert 05.11.2026, Fassung 5 aus _varianten/fuss-oben-15).
+    return f'''<footer class="fu tap-h"><div class="fu__o"><div class="fu__k" data-gruppe>
+  <a class="fu__kk" href="mailto:Strelowangelina@gmx.de">{kap('Schreiben')}<b>Strelowangelina@gmx.de</b></a>
+  <a class="fu__kk" href="https://calendly.com/angelinastrelow/kennenlernen-bei-einem-virtuellen-kaffee">{kap('Kennenlernen')}<b>Bei einem virtuellen Kaffee</b></a>
+  <a class="fu__kk" href="https://www.instagram.com/by.angelina.strelow/">{kap('Folgen')}<b>Instagram</b></a>
+</div></div><div class="in fu__in">
+  {sv('siegel', 'fu__sg')}{sv('wortmarke', 'fu__w', 'Angelina Strelow')}{sv('zeile', 'fu__z', 'Exklusive Gastgeberin')}
+  <p class="fu__s">Private Gastgeberin für kleine Abende in Köln und Umgebung.</p>
+  <p class="fu__l"><a href="mailto:Strelowangelina@gmx.de">Strelowangelina@gmx.de</a><span>·</span><a href="https://www.instagram.com/by.angelina.strelow/">Instagram</a><span>·</span><a href="https://calendly.com/angelinastrelow/kennenlernen-bei-einem-virtuellen-kaffee">Kennenlernen</a></p>
+</div><div class="fu__band"><div class="in fu__bi">
+  <p class="fu__r"><a href="leistungen.html">Leistungen</a><span>·</span><a href="ueber-mich.html">Über mich</a><span>·</span><a href="stimmen.html">Stimmen</a><span>·</span><a href="impressum.html">Impressum</a><span>·</span><a href="datenschutz.html">Datenschutz</a></p>
+  <span>© 2026 Angelina Strelow · Exklusive Gastgeberin</span>
+</div></div></footer>'''
+
+
+def seite():
+    leiste = LEISTE()
+    zug = ''.join('<span>%s</span><i aria-hidden="true"></i>' % e(t) for t in INFO)
+    info = f'<div class="iz" data-laufband aria-label="{e(" · ".join(INFO))}"><div class="iz__z"><div class="iz__h">{zug}</div><div class="iz__h" aria-hidden="true">{zug}</div></div></div>'
+
+    willkommen = f'''<section class="ab dunkel tapete" id="willkommen"><div class="in">
+  {kopf('Kennst du das?', 'Kaum sitzt du,', 'stehst du wieder auf.')}
+  <div class="bento" data-gruppe>
+    {bild('p152.jpg', 'Angelina mit Flasche und Serviette', 'be__1', '50% 35%')}
+    <div class="be__k"><p>Du holst Gläser. Du bringst Teller. Du regelst Dinge nebenbei. Und versuchst trotzdem, irgendwie Gespräche zu führen.</p><p class="be__d">Aber diesmal nicht. <em>Du bleibst sitzen.</em></p><span class="be__u">{kw('Angelina Strelow · Exklusive Gastgeberin')}</span></div>
+    {bild('glas.jpg', 'Ein Weinglas im Kerzenlicht', 'be__2', '50% 50%')}
+    {bild('einschenken.jpg', 'Einschenken mit weissem Handschuh', 'be__3 sw', '50% 40%')}
+    {bild('handschuh.jpg', 'Weisse Handschuhe, eine Flasche', 'be__4', '50% 45%')}
+  </div>
+  <div class="knr knr--mitte">{kn('Der Abend', '#abend', 'kn--hell')}{kn('Abend anfragen', '#anfrage', 'kn--hell')}</div>
+</div></section>'''
+
+    # Der Abend, Fassung 9 «Der Abend zieht vorbei» (Robert 05.11.2026, aus _varianten/abend-15): Karte oben, dann ein Band mit den
+    # Momenten des Abends, das langsam ohne Ende wandert (steht still, sobald es aus dem Bild ist), zum Schluss der Satz.
+    momente = [('hintergrund.jpg', 'Angelina öffnet eine Flasche beim Empfang', 'Der Empfang', 'Sektempfang. Deine Gäste kommen an.', '45% 40%', ''),
+               ('p150.jpg', 'Die gedeckte Tafel', 'Die Tafel', 'Flying Buffet, dann die Sitzordnung als Memory-Spiel.', '50% 50%', 'sw'),
+               ('p140.jpg', 'Angelina bringt den Gang an den Tisch', 'Der Gang', 'Drei Gänge, vom Gastgeber selbst gekocht.', '50% 30%', ''),
+               ('p156.jpg', 'Einschenken', 'Der Wein', 'Begleitet von abgestimmten Weinen.', '50% 40%', 'sw'),
+               ('p136.jpg', 'Angelina schenkt am Tisch nach', 'Nachschenken', 'Begleitet von abgestimmten Weinen. Du bleibst sitzen.', '50% 40%', ''),
+               ('kerze.jpg', 'Die letzte Kerze', 'Die letzte Kerze', 'Ein Abend in den eigenen vier Wänden, ganz ohne Stress.', '50% 40%', ''),
+               ('p155.jpg', 'Angelina im Hintergrund', 'Im Hintergrund', 'Vorausschauend und diskret.', '50% 40%', 'sw')]
+    band = ''.join('<div><figure class="bi %s">%s</figure><b>%s</b><span>%s</span></div>' % (sw, img(b, alt, lage), e(n), e(sz)) for b, alt, n, sz, lage, sw in momente)
+    abend = f'''<section class="ab hell tap-h av av09" id="abend">
+  <div class="in v9k"><div>{kap('Ein Abend in Bensberg · Dezember 2025')}{titel('Dein Abend.', 'Mein Service.')}</div><div><p class="lt2" data-t>Vom Sektempfang über ein Flying Buffet bis zum Drei-Gänge-Menü, liebevoll vom Gastgeber selbst zubereitet und begleitet von abgestimmten Weinen. Ein Abend in den eigenen vier Wänden, ganz ohne Stress.</p></div></div>
+  <div class="v9b" data-laufband><div class="v9t">{band}{band}</div></div>
+  <div class="in v9e"><p data-t>Du bleibst sitzen. <em>Der Abend läuft an dir vorbei, ohne dass du aufstehst.</em></p><div class="knr">{kn('Deinen Abend anfragen', '#anfrage')}</div></div>
+</section>'''
+
+    fenster = f'''<section class="fe" id="fenster" aria-label="Die Festtafel"><div class="fe__b">{img('festtafel.jpg', 'Festtafel mit Kerzen', '50% 50%').replace('loading="lazy"', 'loading="eager"')}</div>
+  <div class="fe__t" data-titel><p class="fe__s"><span class="z"><span>Du bleibst sitzen.</span></span><span class="z"><span><em>Der Abend läuft.</em></span></span></p></div></section>'''
+
+    ablauf = f'''<section class="ab hell tap-h" id="ablauf"><div class="in">
+  <div class="mw" data-gruppe>
+    {bild('kirche.jpg', 'Angelina mit Flasche im Kirchenraum', 'mw__1', '50% 30%')}
+    {bild('gang.jpg', 'Angelina geht durch den Raum', 'mw__2 sw', '50% 40%')}
+    <div class="mw__k">
+      {sv('siegel', 'mw__sg')}
+      <p class="mw__kap">{kw('Fünf Schritte · dein Abend')}</p>
+      <h2 class="mw__t">Bis zu deinem Abend.</h2>
+      <ol class="mw__l">{''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in ABLAUF)}</ol>
+      <div class="knr knr--mitte">{kn('Erstgespräch vereinbaren', '#anfrage')}</div>
+      <a class="mw__x" href="https://calendly.com/angelinastrelow/kennenlernen-bei-einem-virtuellen-kaffee">{kw('oder erst bei einem Kaffee kennenlernen')} →</a>
+    </div>
+    {bild('p151.jpg', 'Flaschen auf der Tafel', 'mw__3 sw', '50% 50%')}
+    {bild('p158.jpg', 'Angelina im Raum', 'mw__4 sw', '50% 35%')}
+  </div>
+</div></section>'''
+
+    angelina = f'''<section class="ab dunkel tapete" id="angelina"><div class="in an">
+  <div class="an__t">{kap('Seit 2009 in der gehobenen Gastronomie')}{titel('Kulinarik, Wein,', 'exklusiver Service.')}
+    <p class="lt2" data-t>Ich bin Angelina, deine persönliche Gastgeberin. Seit 2009 durfte ich in der gehobenen Gastronomie viele besondere Begegnungen erleben.</p>
+    <p class="lt2" data-t>«Ich liebe, was ich tue, und freue mich darauf, besondere Momente mit Professionalität, Herzlichkeit und Liebe zum Detail mitzugestalten.»</p></div>
+  <div class="cl cl--an" data-gruppe>{bild('studio.jpg', 'Angelina im weissen Hemd mit Fliege', 'cl__a', '50% 25%', 'Angelina Strelow')}{bild('dunkel.jpg', 'Angelina, Porträt', 'cl__b', '50% 30%')}{bild('studio-fenster.jpg', 'Angelina am Fenster', 'cl__c', '50% 30%')}</div>
+</div>
+<div class="in"><div class="bel" data-gruppe>
+  <div><b>Gastronomie&shy;betriebswirtin</b><small>{kw('IST-Studieninstitut · DEHOGA · 2025')}</small></div>
+  <div><b>Wein-Events</b><small>{kw('Deutsches Weininstitut · 2025')}</small></div>
+  <div><b>Seit 2009</b><small>{kw('in der gehobenen Gastronomie')}</small></div>
+</div></div></section>'''
+
+    # Stimme, Fassung 1 «Drei Bilder, Karte darunter» (Robert 05.11.2026, aus _varianten/stimme Runde 3): drei Bilder in einer
+    # Reihe, darunter die helle Karte mit dem Satz über die ganze Breite.
+    stimme = f'''<section class="ab hell tap-h st" id="stimme"><div class="in"><div class="st__g" data-gruppe>
+  {bild('p69.jpg', 'Angelina am Fenster', 'st__f', '50% 30%')}{bild('p136.jpg', 'Angelina schenkt nach', 'st__f', '50% 30%')}{bild('p132.jpg', 'Ein Glas im Kerzenlicht', 'st__f', '50% 50%')}
+  <div class="be__k"><p>«Fachlich kompetent, unterstützt unaufdringlich,</p><p class="be__d"><em>natürliche Freundlichkeit.»</em></p><span class="be__u">{kw('Gastgeber nach ihrem Abend · Mai 2026')}</span></div>
+</div></div></section>'''
+
+    # Zweites Fenster zwischen Stimme und Anfrage (Robert 05.11.2026: «zwischen die beiden Abschnitte noch ein Fenster»), Bild 3 aus _varianten/fenster-tafel-bild.
+    fenster2 = f'''<section class="fe" id="fenster-tafel" aria-label="Die gedeckte Tafel"><div class="fe__b">{img('tafel-kerzen.jpg', 'Gedeckte Tafel mit Kerzen und Gläsern', '50% 50%').replace('loading="lazy"', 'loading="eager"')}</div>
+  <div class="fe__t" data-titel><p class="fe__s"><span class="z"><span>Der Tisch ist gedeckt.</span></span><span class="z"><span><em>Fehlt nur dein Abend.</em></span></span></p></div></section>'''
+
+    anfrage = f'''<section class="ab dunkel tapete af" id="anfrage"><div class="in af__in">
+  <div class="af__t">{kap('Anfrage')}{titel('Du darfst', 'selbst Gast sein.')}
+    <p class="lt2" data-t>Erzähl mir von deinem Abend. Oder lass uns erst bei einem virtuellen Kaffee kennenlernen.</p>
+    <div class="knr">{kn('Kennenlernen bei einem Kaffee', 'https://calendly.com/angelinastrelow/kennenlernen-bei-einem-virtuellen-kaffee', 'kn--hell')}</div></div>
+  <form class="af__f" action="mailto:Strelowangelina@gmx.de" method="post" enctype="text/plain" data-karte>
+    <label><span>{kw('Anlass')}</span><input name="Anlass" placeholder="Geburtstag, Dinner, Jubiläum"></label>
+    <div class="af__2"><label><span>{kw('Datum')}</span><input name="Datum" type="date"></label><label><span>{kw('Gäste')}</span><input name="Gaeste" type="number" min="2" placeholder="10"></label></div>
+    <label><span>{kw('Ort')}</span><input name="Ort" placeholder="Köln"></label>
+    <div class="af__2"><label><span>{kw('Name')}</span><input name="Name" autocomplete="name"></label><label><span>{kw('E-Mail')}</span><input name="Mail" type="email" autocomplete="email"></label></div>
+    <label><span>{kw('Was möchtest du abgeben?')}</span><textarea name="Wunsch" rows="3" placeholder="Empfang, Wein, Service, den ganzen Ablauf"></textarea></label>
+    <button class="kn" type="submit"><span>{kw('Anfrage senden')}</span><i>{PF}</i></button>
+  </form>
+</div></section>'''
+
+    fuss = FUSS()
+
+    return f'''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angelina Strelow · Exklusive Gastgeberin · Köln</title>
+<meta name="description" content="Private Gastgeberunterstützung für kleine Abende in deinen eigenen vier Wänden, in Köln und Umgebung. Du lädst ein. Ich begleite den Abend.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EEEB">
+<link rel="icon" href="../marke/zeichen/icon.svg" type="image/svg+xml">
+<link rel="preload" href="schriften/DellaRespira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v={int(os.path.getmtime(os.path.join(W, 'stil.css')))}">
+<link rel="stylesheet" href="auswahl.css?v={int(os.path.getmtime(os.path.join(W, 'auswahl.css')))}">
+<script>document.documentElement.classList.add('js','wartet');setTimeout(function(){{document.documentElement.classList.remove('wartet')}},2600)</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{SYM}</defs></svg>
+{leiste}
+<main id="oben">
+{AUFTAKT}
+{info}
+{willkommen}
+{abend}
+{fenster}
+{ablauf}
+{angelina}
+{stimme}
+{fenster2}
+{anfrage}
+</main>
+{fuss}
+<script src="bewegung.js?v={int(os.path.getmtime(os.path.join(W, 'bewegung.js')))}"></script>
+<script src="auswahl.js?v={int(os.path.getmtime(os.path.join(W, 'auswahl.js')))}"></script>
+</body>
+</html>
+'''
+
+
+if __name__ == '__main__':
+    open(os.path.join(W, 'index.html'), 'w').write(seite())
+    import unterseiten
+    unterseiten.alle(sys.modules[__name__])
+    print('fertig')

@@ -1,0 +1,119 @@
+/* Angelina Strelow · Stimmen · Abschnitt mit fünf Stimmen, Fassungen (05.11.2026). Titel wörtlich aus dem Satz, Satz lesbar, Fotos gross. */
+.sv01,.sv02,.sv07,.sv13{--aus:calc(max(0px,(100vw - var(--max)) / 2) + var(--rand))}
+.sv01 .t2,.sv02 .t2,.sv04 .t2,.sv08 .t2,.sv09 .t2,.sv11 .t2,.sv12 .t2,.sv13 .t2,.sv14 .t2{font-size:clamp(2.3rem,3.6vw,3.9rem)}
+.stl__q{margin-top:clamp(18px,2vw,26px)}
+.stl__k .stl__q{margin-top:0}
+/* 01 Zickzack, ein breites Foto */
+.zz{display:grid;gap:clamp(70px,8vw,130px)}
+.zz__z{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(40px,5vw,90px);align-items:center}
+.zz__b{aspect-ratio:16/10;margin-left:calc(-1 * var(--aus));border-radius:0 var(--r) var(--r) 0}
+.zz__z:nth-child(even),.zz__z--r{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.zz__z:nth-child(even) .zz__b,.zz__z--r .zz__b{order:2;margin-left:0;margin-right:calc(-1 * var(--aus));border-radius:var(--r) 0 0 var(--r)}
+.sv15 .zz__z--r{--aus:calc(max(0px,(100vw - var(--max)) / 2) + var(--rand))}
+/* 02 Zickzack mit Bildgruppe */
+.zg{display:grid;gap:clamp(90px,9vw,150px)}
+.zg__z{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,5vw,90px);align-items:center}
+.zg__z:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.zg__z:nth-child(even) .zg__g{order:2}
+.zg__g{height:clamp(480px,44vw,640px)}
+.zg__1{left:0;top:0;width:58%;height:74%;z-index:2}.zg__2{right:0;top:12%;width:38%;height:46%;z-index:1}.zg__3{right:8%;bottom:0;width:40%;height:44%;z-index:3}
+/* 03 Raster */
+.r4{display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,6vw,100px) clamp(30px,3vw,50px)}
+.r4__b{aspect-ratio:16/10;margin-bottom:clamp(22px,2.4vw,32px)}
+.r4 .t2{font-size:clamp(2.1rem,3.2vw,3.4rem)}
+/* 04 Bühne */
+.bn{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1.58fr);gap:clamp(40px,5vw,90px);align-items:start}
+.bn__n{display:flex;flex-direction:column;border-top:1px solid var(--linie-h);position:sticky;top:110px}
+.bn__t{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:18px 0 18px 18px;border-bottom:1px solid var(--linie-h);box-shadow:inset 2px 0 0 transparent;transition:box-shadow .4s,background-color .4s}
+.bn__t b{font-family:var(--serif);font-weight:400;font-size:clamp(1.1rem,1.35vw,1.4rem);line-height:1.2;color:var(--tinte);opacity:.6;transition:opacity .4s}
+.bn__t.an{box-shadow:inset 2px 0 0 var(--berry)}.bn__t.an b,.bn__t:hover b{opacity:1}
+.bn__p{display:none}.bn__p.an{display:block;animation:bnauf 1s var(--e1)}
+@keyframes bnauf{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.bn__k{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,4vw,60px);align-items:end;padding-bottom:clamp(22px,2.4vw,34px);border-bottom:1px solid var(--linie-h)}
+.bn__k .stl__q{margin:0}
+.bn__k>.kap,.bn__k>.t2{grid-column:1}.bn__k>.stl__q{grid-column:2;grid-row:1/3}
+.bn__g{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;height:clamp(380px,34vw,520px);margin-top:clamp(26px,3vw,40px)}
+/* 05 Band zum Blättern */
+.bd__o{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(26px,3vw,40px)}
+.bd__p{display:flex;gap:12px}
+.bd__f{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--berry-h),var(--berry) 60%,#3A1823);color:var(--weiss);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 24px -14px rgba(73,32,45,.8)}
+.bd__f i{display:grid;place-items:center}.bd__f svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4}
+.bd__f[data-bd="-1"] svg{transform:rotate(-135deg)}.bd__f[data-bd="1"] svg{transform:rotate(45deg)}
+.bd{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--rand) 30px calc(max(0px,(100vw - var(--max)) / 2) + var(--rand))}
+.bd::-webkit-scrollbar{display:none}
+.bd__t{display:flex;gap:24px;width:max-content}
+.bd__k{scroll-snap-align:start;width:min(560px,42vw);display:flex;flex-direction:column}
+.bd__b{aspect-ratio:4/3.4}
+.bd__x{padding-top:clamp(20px,2.2vw,30px)}
+.bd__x .t2{font-size:clamp(2rem,2.8vw,3rem)}
+/* 06 Wechsel hell und Night */
+.sv06 .stls{gap:0}
+.dunkel .stl__k{border-bottom-color:var(--linie-d)}.dunkel .stl__q{color:color-mix(in srgb,var(--weiss) 82%,transparent)}
+.sv06.ab{padding:clamp(80px,7vw,120px) 0}
+/* 07 Titel über die Breite */
+.tb{display:grid;gap:clamp(90px,9vw,150px)}
+.tb__k .t2{font-size:clamp(3rem,5.6vw,6rem)}.tb__k .t2 em{display:block}
+.tb__u{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,5vw,90px);align-items:end;margin-top:clamp(30px,3vw,46px);padding-top:clamp(26px,2.6vw,40px);border-top:1px solid var(--linie-h)}
+.tb__u .stl__q{margin:0;align-self:start}
+.tb__b{aspect-ratio:16/10;margin-right:calc(-1 * var(--aus));border-radius:var(--r) 0 0 var(--r)}
+.tb__z:nth-child(even) .tb__u{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.tb__z:nth-child(even) .tb__b{order:-1;margin-right:0;margin-left:calc(-1 * var(--aus));border-radius:0 var(--r) var(--r) 0}
+.tb__z:nth-child(even) .tb__k{text-align:right}
+.sv15 .tb__b{--aus:calc(max(0px,(100vw - var(--max)) / 2) + var(--rand))}
+/* 08 Zwei Spalten versetzt */
+.zs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,70px)}
+.zs__s{display:grid;gap:clamp(80px,8vw,130px);align-content:start}.zs__s--r{padding-top:clamp(180px,18vw,300px)}
+.zs__b{aspect-ratio:4/4.4;margin-bottom:clamp(22px,2.4vw,32px)}
+/* 09 Titel bleibt stehen */
+.sk9{display:grid;gap:clamp(90px,9vw,150px)}
+.sk9__z{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,5vw,90px);align-items:start}
+.sk9__k{position:sticky;top:clamp(110px,14vh,150px)}
+.sk9__g{display:grid;gap:16px}.sk9__g .bi{aspect-ratio:16/10}
+.sk9__g .bi:nth-child(2){width:56%;aspect-ratio:4/5;justify-self:end}
+/* 10 Mittig, Fotos vom Rand */
+.mr{display:grid;gap:clamp(60px,6vw,100px)}
+.mr__z{position:relative;min-height:clamp(520px,46vw,640px);display:flex;align-items:center;justify-content:center}
+.mr__k{position:relative;z-index:2;width:min(640px,46vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.mr__k .t2{font-size:clamp(2.4rem,3.8vw,4.2rem)}.mr__k .t2 em{display:block}
+.mr__l,.mr__r{position:absolute;width:23vw;aspect-ratio:4/5}
+.mr__l{left:0;top:0;border-radius:0 var(--r) var(--r) 0}.mr__r{right:0;bottom:0;border-radius:var(--r) 0 0 var(--r)}
+.mr__z:nth-child(even) .mr__l{top:auto;bottom:0}.mr__z:nth-child(even) .mr__r{bottom:auto;top:0}
+/* 11 Raster, erste breit */
+.ra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(60px,6vw,100px) clamp(24px,2.4vw,40px)}
+.ra__z--g{grid-column:span 2}
+.ra__b{aspect-ratio:4/3.6;margin-bottom:clamp(20px,2.2vw,30px)}.ra__z--g .ra__b{aspect-ratio:16/10.9}
+.ra .t2{font-size:clamp(1.9rem,2.6vw,2.8rem)}.ra__z--g .t2{font-size:clamp(2.4rem,3.6vw,3.9rem)}
+.ra .stl__q{font-size:clamp(1.05rem,1.25vw,1.3rem)}
+/* 12 Paare */
+.pa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,70px)}
+.pa__z:nth-child(2){margin-top:clamp(80px,8vw,140px)}
+.pa__b{aspect-ratio:4/3.6;margin-bottom:clamp(22px,2.4vw,32px)}
+/* 13 Berry-Platte zuerst */
+.sv13__mw{grid-template-columns:1fr 1.25fr 1fr}
+.sv13__3{grid-column:3;grid-row:1/3}
+.sv13__q{margin-top:18px;font-family:var(--serif);font-size:clamp(1.05rem,1.25vw,1.25rem);line-height:1.45;color:color-mix(in srgb,var(--tinte) 80%,transparent)}
+.sv13 .mw__t{font-size:clamp(2.2rem,3vw,3.2rem)}
+.sv13__zz{margin-top:clamp(110px,11vw,180px)}
+/* 14 Hoch- und Querformat */
+.hq{display:grid;gap:clamp(90px,9vw,150px)}
+.hq__z{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto;gap:clamp(24px,2.6vw,40px) clamp(40px,5vw,80px)}
+.hq__h{grid-column:1;grid-row:1/3;aspect-ratio:auto;min-height:100%}
+.hq__k{grid-column:2;grid-row:1;align-self:end}
+.hq__q{grid-column:2;grid-row:2;aspect-ratio:16/9}
+.hq__z:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.hq__z:nth-child(even) .hq__h{grid-column:2}.hq__z:nth-child(even) .hq__k,.hq__z:nth-child(even) .hq__q{grid-column:1}
+.sv15 .hq__z{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.sv15 .hq__h{grid-column:2}.sv15 .hq__k,.sv15 .hq__q{grid-column:1}
+.sv15 .mr__z{min-height:clamp(520px,46vw,640px)}
+.sv15 .mr,.sv15 .zz,.sv15 .hq,.sv15 .tb{display:block}
+.sv15 .mr{margin:0 calc(-1 * var(--rand))}
+@media (max-width:900px){
+  .zz__z,.zz__z:nth-child(even),.zz__z--r,.zg__z,.zg__z:nth-child(even),.bn,.bn__k,.tb__u,.tb__z:nth-child(even) .tb__u,.sk9__z,.hq__z,.hq__z:nth-child(even),.sv15 .hq__z{grid-template-columns:1fr}
+  .zz__b,.zz__z:nth-child(even) .zz__b,.zz__z--r .zz__b,.tb__b,.tb__z:nth-child(even) .tb__b{order:0;margin:0;border-radius:var(--r)}
+  .zg__z:nth-child(even) .zg__g{order:0}.zg__g{height:110vw}
+  .r4,.zs,.pa,.ra{grid-template-columns:1fr}.zs__s--r{padding-top:0}.pa__z:nth-child(2){margin-top:0}.ra__z--g{grid-column:auto}
+  .bn__n{position:static}.bn__k>.stl__q{grid-column:1;grid-row:auto}
+  .bd__k{width:82vw}
+  .sk9__k{position:static}
+  .mr__z{flex-direction:column;min-height:0}.mr__l,.mr__r{position:relative;width:70%;inset:auto;border-radius:var(--r)}.mr__k{width:100%}.mr__r{align-self:flex-end}
+  .hq__h,.hq__k,.hq__q,.hq__z:nth-child(even) .hq__h,.hq__z:nth-child(even) .hq__k,.hq__z:nth-child(even) .hq__q{grid-column:1;grid-row:auto}.hq__h{aspect-ratio:4/5}
+  .tb__z:nth-child(even) .tb__k{text-align:left}
+}

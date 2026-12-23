@@ -1,0 +1,106 @@
+/* Über mich · Seitenkopf · 15 Fassungen (05.11.2026). Nur Bausteine der Seite, neu gesetzt. */
+.uk .ak__t em{display:block}
+.uk__f{position:relative;overflow:hidden;margin:0;border-radius:var(--r);box-shadow:var(--schatten);background:var(--nacht2)}
+.uk__f img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){
+  .js .uk .aw img,.js .uk .uk__f img,.js .uk .uk11__b img{transform:scale(1.1);transition:transform 2.8s var(--e1) .2s}
+  .js .uk.auf .aw img,.js .uk.auf .uk__f img,.js .uk.auf .uk11__b img{transform:none}
+}
+
+/* Leiste über dunklem Kopf */
+.ukd .lt:not(.voll){color:var(--weiss)}
+.ukd .lt:not(.voll) .lt__w{color:var(--weiss)}
+.ukd .lt:not(.voll) .lt__sg,.ukd .lt:not(.voll) .lt__k a[aria-current]{color:var(--sand)}
+
+/* 01 Gespiegelt */
+.uk01 .sk__b{margin-top:clamp(84px,10vh,100px);border-radius:0 var(--r) 0 0}
+.uk01 .sk__t{padding:110px var(--rand) 60px clamp(30px,4.4vw,80px)}
+
+/* 02 Wie der Auftakt */
+.uk02 .ak__s{max-width:58ch}
+
+/* 03 Auf Night */
+.uk03{background:var(--night) url(../../../marke/zeichen/tapete-dunkel-a.svg) 50% 0/224px auto;color:var(--weiss)}
+.uk03 .ak__sg,.uk03 .kap,.uk03 .ak__t em{color:var(--sand)}
+.uk03 .ak__t{color:var(--weiss)}
+.uk03 .ak__s{color:color-mix(in srgb,var(--sand) 92%,transparent)}
+
+/* 04 Zwei Fotos */
+.uk04 .sk__b{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.uk04 .sk__t{flex-basis:52%}
+
+/* 05 Karte über dem Foto */
+.uk05{flex-direction:row;align-items:center;padding:0 var(--rand)}
+.uk05__b{position:absolute;right:0;top:0;bottom:0;width:62%;border-radius:var(--r) 0 0 var(--r)}
+.uk05__k{position:relative;z-index:2;width:min(720px,52%);margin-top:70px;padding:clamp(36px,3.6vw,60px);border-radius:var(--r);background:var(--creme) url(../../../marke/zeichen/tapete-hell-a.svg) 50% 0/224px auto;box-shadow:var(--schatten)}
+.uk05__k .ak__t{font-size:clamp(2.8rem,5vw,5.6rem)}
+
+/* 06 Bildgruppe */
+.uk06 .sk__t{flex-basis:52%}
+.uk06__g{position:relative;flex:1 1 auto;margin:clamp(110px,13vh,140px) var(--rand) clamp(40px,6vh,70px) 0}
+.uk06__g .uk__f{position:absolute}
+.uk06__a{left:0;top:0;width:58%;height:84%;z-index:2}
+.uk06__b{right:0;top:6%;width:36%;height:44%;z-index:1}
+.uk06__c{right:6%;bottom:0;width:38%;height:44%;z-index:3}
+
+/* 07 Platte in Berry */
+.uk07{padding:clamp(104px,12vh,130px) var(--rand) clamp(28px,4vh,44px)}
+.uk07__p{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;padding:10px;border-radius:calc(var(--r) + 10px);background:var(--berry);box-shadow:0 50px 80px -50px rgba(0,0,0,.7)}
+.uk07__b{box-shadow:none}
+.uk07__k{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(30px,3vw,50px);border-radius:var(--r);background:var(--creme) url(../../../marke/zeichen/tapete-hell-a.svg) 50% 0/224px auto;color:var(--tinte)}
+.uk07__k .ak__t{font-size:clamp(2.8rem,5vw,5.6rem)}
+.uk07__k .ak__s{max-width:46ch}
+
+/* 08 Mit Infozeile */
+.uk08 .sk__t{padding-bottom:110px}
+.uk08__iz{position:absolute;left:0;right:0;bottom:0;z-index:3}
+
+/* 10 Schwarzweiss */
+.uk10 .sw img{filter:grayscale(1) contrast(1.04)}
+
+/* 11 Fenster */
+.uk11{justify-content:center;background:var(--night);color:var(--weiss)}
+.uk11__b{position:absolute;inset:0;overflow:hidden}
+.uk11__b img{width:100%;height:100%;object-fit:cover}
+.uk11__b::after{content:'';position:absolute;inset:0;background:rgba(12,10,11,.52)}
+.uk11 .ak{position:relative;z-index:2}
+.uk11 .ak__sg,.uk11 .kap,.uk11 .ak__t em{color:var(--sand)}
+.uk11 .ak__t{color:var(--weiss)}
+.uk11 .ak__s{color:color-mix(in srgb,var(--weiss) 90%,transparent);max-width:56ch}
+
+/* 12 Kopf und breites Bild */
+.uk12 .ak__s{max-width:58ch}
+.uk12__b{flex:1 1 auto;min-height:260px;margin:clamp(26px,3.6vh,44px) var(--rand) 0;border-radius:var(--r) var(--r) 0 0;box-shadow:none}
+
+/* 13 Mit einer Stimme */
+.uk13__k{position:absolute;left:clamp(24px,2.6vw,40px);bottom:clamp(24px,2.6vw,40px);z-index:2;width:min(400px,70%);padding:clamp(22px,2.2vw,32px);border-radius:var(--r);background:var(--creme);color:var(--tinte);box-shadow:var(--schatten)}
+.uk13__k p{font-family:var(--serif);font-size:clamp(1.15rem,1.4vw,1.4rem);line-height:1.45}
+.uk13__k .be__u{display:block}
+
+/* 14 Zwischen zwei Fotos */
+.uk14{flex-direction:row;align-items:center;padding-top:0}
+.uk14__b{flex:0 0 26%;align-self:stretch;margin:clamp(84px,10vh,100px) 0 0;display:block}
+.uk14__b img{height:100%}
+.uk14__l{border-radius:0 var(--r) 0 0}.uk14__r{border-radius:var(--r) 0 0 0}
+.uk14 .ak{flex:1 1 auto;padding:90px clamp(20px,2.6vw,44px) 0}
+.uk14 .ak .ak__t{font-size:clamp(2.8rem,5vw,5.6rem)}
+.uk14 .ak__t{font-size:clamp(2.8rem,5.2vw,5.8rem)}
+
+/* 15 Grosse Zahlen */
+.uk15__z{display:flex;gap:clamp(30px,4vw,64px);margin:clamp(26px,3.4vh,40px) 0 0;padding-top:clamp(18px,2.4vh,26px);border-top:1px solid var(--linie-h)}
+.uk15__z div{display:flex;flex-direction:column;gap:6px}
+.uk15__z dt{font-family:var(--serif);font-size:clamp(2.6rem,3.6vw,3.8rem);line-height:1;color:var(--berry)}
+.uk15__z dd{margin:0;color:color-mix(in srgb,var(--tinte) 70%,transparent)}
+
+@media (max-width:900px){
+  .uk01 .sk__b{margin-top:0;border-radius:0}.uk01 .sk__t{padding:34px var(--rand) 40px}
+  .uk05,.uk14{flex-direction:column;padding:0;height:auto}
+  .uk05__b{position:relative;width:100%;height:110vw;border-radius:0;order:-1}
+  .uk05__k{width:auto;margin:-60px var(--rand) 40px}
+  .uk06__g{flex:none;height:120vw;margin:0 var(--rand) 40px}
+  .uk07__p{grid-template-columns:1fr 1fr}.uk07__k{grid-column:1/3;grid-row:1}.uk07__b{height:60vw}
+  .uk08 .sk__t{padding-bottom:30px}.uk08__iz{position:relative}
+  .uk14 .ak{padding:110px var(--rand) 30px;order:-1}.uk14__b{flex:none;width:100%;height:100vw;margin:0;border-radius:0}.uk14__r{display:none}
+  .uk12__b{flex:none;height:80vw}
+  .uk15__z{flex-direction:column;gap:18px}
+}

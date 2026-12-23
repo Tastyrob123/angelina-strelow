@@ -1,0 +1,7 @@
+/* Schild für Variantenrunden: zeigt nur an, keine Knöpfe, feste Breite. Wechsel mit ← → (varianten-nav.js). */
+.vschild{position:fixed;z-index:200;left:16px;bottom:16px;width:300px;margin:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:11px 16px;border-radius:12px;
+ background:#0C0A0B;color:#F5F5F5;font:500 10.5px/1.2 'Montserrat',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 18px 40px -16px rgba(0,0,0,.7),0 0 0 1px rgba(225,207,197,.3);pointer-events:none}
+.vschild b{font-weight:500;color:#E1CFC5}
+.vschild span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vschild i{font-style:normal;opacity:.6;letter-spacing:0}
+@media (max-width:600px){.vschild{width:auto;right:16px}}

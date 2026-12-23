@@ -1,0 +1,67 @@
+[
+ {
+  "n": 0,
+  "name": "Heutiger Stand",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 1,
+  "name": "Vorschau der fünf Leistungen",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 2,
+  "name": "Inhalt mit kleinen Fotos",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 3,
+  "name": "Zickzack beginnt im Kopf",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 4,
+  "name": "Ein Kopf, Zickzack ragt ins Bild",
+  "ohne_zweiten_kopf": true
+ },
+ {
+  "n": 5,
+  "name": "Vorschau als Welle",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 6,
+  "name": "Vorschau auf der Kante",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 7,
+  "name": "Night, Fotos auf der Kante",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 8,
+  "name": "Berry, Fotos auf der Kante",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 9,
+  "name": "Ein Kopf mit Vorschau",
+  "ohne_zweiten_kopf": true
+ },
+ {
+  "n": 10,
+  "name": "Vorschau im Rahmen",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 11,
+  "name": "Zickzack beginnt, Night",
+  "ohne_zweiten_kopf": false
+ },
+ {
+  "n": 12,
+  "name": "Eine gross, vier klein",
+  "ohne_zweiten_kopf": false
+ }
+]

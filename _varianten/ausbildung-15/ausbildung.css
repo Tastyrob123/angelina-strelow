@@ -1,0 +1,95 @@
+/* Angelina Strelow · Über mich · Abschnitt «Ausbildung» · 15 Fassungen (05.11.2026): nur Bausteine der Seite, hier nur das Mass, das sie an dieser Stelle brauchen.
+   Diplom ist ein Foto (Smoking, Handschuhe) und füllt jedes Hochformat bis 4:5; das Zertifikat ist ein Blatt: in 4:5 voll, sonst ganz auf Weiss (.blatt). */
+.au .blatt{background:var(--weiss)}
+.au .blatt img{object-fit:contain;padding:clamp(8px,1vw,14px)}
+.au .au__u{aspect-ratio:4/5}
+.au .t2 em{display:block}
+/* Zoom ins Bild endet auch, wenn das Bild nicht direkt in der Gruppe steht (Urkunde mit Bildzeile oder Karte) */
+.js .au [data-gruppe].da .bi img{transform:none}
+.au .mw__l{margin-top:clamp(26px,2.8vw,40px);max-width:560px}
+.au .mw__l b{letter-spacing:.02em;text-transform:none;font-size:clamp(1.2rem,1.5vw,1.5rem)}
+.dunkel.au .mw__l li{border-color:var(--linie-d)}.dunkel.au .mw__l span{color:var(--sand)}
+
+/* 01 */
+.au01__cl{height:min(62vw,760px)}
+.au01__cl .cl__a{left:0;top:0;width:54%;height:84%;z-index:1}
+.au01__cl .cl__b{right:0;bottom:0;width:50%;aspect-ratio:4/5;z-index:2}
+/* 02 */
+.au02 .an{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.au02__cl{height:min(62vw,760px)}
+.au02__cl .cl__a{right:0;top:0;width:54%;height:84%;z-index:2}
+.au02__cl .cl__b{left:0;bottom:0;width:50%;aspect-ratio:4/5;z-index:1}
+/* 03 */
+.au03 .bento{grid-template-rows:clamp(270px,22vw,340px) clamp(220px,16vw,250px)}
+.au03 .be__k .t2{font-size:clamp(2.2rem,3.4vw,3.6rem);margin-top:10px}
+.au03 .be__k--2 p,.au03 .be__k--3 p{font-size:clamp(1.15rem,1.4vw,1.4rem)}
+/* 04 */
+.au04 .mw__1{grid-row:1/3}.au04 .mw__3{grid-row:1/3}
+.au04 .mw__t em{color:var(--berry)}
+.au04 .mw__l{max-width:none}
+.au04 .mw__l b{font-size:clamp(1.05rem,1.25vw,1.25rem)}
+/* 05 */
+.au05 .ko{margin-bottom:clamp(60px,6vw,100px)}
+.au05 .sm__b{aspect-ratio:4/5;width:min(100%,520px);justify-self:center}
+.au05 .sm__b.blatt,.au05 .sm--1 .sm__b{background:var(--weiss)}
+.au05 .sm--1 .sm__b img{object-fit:contain;padding:12px}
+.au05 .sm__q .lt2{margin-top:18px}
+/* 06 */
+.au06 .ka__b{aspect-ratio:4/5}
+.au06 .ka__k:nth-child(2) .ka__b{background:var(--weiss)}
+/* 07 */
+.au07__g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(12px,1.2vw,18px)}
+.au07__f{height:clamp(440px,40vw,620px)}
+.au07__k{grid-column:1/4;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);align-items:center;text-align:left;padding:clamp(34px,3.6vw,56px)}
+.au07__k .t2{font-size:clamp(2.4rem,3.8vw,4rem)}
+.au07__l{margin:0!important}
+/* 08, 11 */
+.au08 .ko{margin-bottom:clamp(36px,4vw,56px)}
+.au08__iz{margin-bottom:clamp(60px,6vw,100px)}
+.au08__u{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);max-width:1180px;margin:0 auto}
+.au11__bel{max-width:1180px;margin-inline:auto;border-color:var(--linie-h)}
+.au11__bel>div+div{border-color:var(--linie-h)}
+.au11__bel b{color:var(--tinte)}.au11__bel small{color:var(--berry)}
+/* 09 */
+.au09 .kb__k{width:min(600px,48%)}
+.au09__l{margin-top:clamp(24px,2.6vw,36px)}
+.au09__l li{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--linie-h)}
+.au09__l li:last-child{border-bottom:1px solid var(--linie-h)}
+.au09__m{width:76px;aspect-ratio:4/5;border-radius:10px;box-shadow:0 14px 22px -14px rgba(18,10,14,.6)}
+.au09__l b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.1rem,1.35vw,1.35rem);line-height:1.2}
+.au09__l span{display:block;margin-top:4px;font-size:.88rem;line-height:1.45;color:color-mix(in srgb,var(--tinte) 72%,transparent)}
+.au09__s{margin-top:18px;color:var(--berry)}
+/* 10 */
+.au10__u{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);max-width:1240px;margin:0 auto}
+/* 12 */
+.au12__p{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,4vw,70px);align-items:center;padding:clamp(34px,4.4vw,80px);border-radius:calc(var(--r) + 10px);background:var(--berry);color:var(--weiss);box-shadow:0 50px 80px -50px rgba(0,0,0,.7)}
+.au12__p .kap{color:var(--sand)} .au12__p .t2{color:var(--weiss)} .au12__p .t2 em{color:var(--sand)}
+.au12__p .mw__l li{border-color:color-mix(in srgb,var(--sand) 30%,transparent)} .au12__p .mw__l span{color:var(--sand)}
+.au12__u{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px)}
+.au12__u .bi{box-shadow:0 30px 50px -30px rgba(0,0,0,.7)}
+/* 13 */
+.au13 .ur{max-width:1180px}
+.au13 .ur__b img{object-fit:cover;padding:0}
+/* 14 */
+.au14__g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,4vw,70px);align-items:center;max-width:var(--max);margin:0 auto;padding:0 var(--rand)}
+.au14__g .t2{font-size:clamp(2.8rem,4.6vw,4.9rem)}
+.au14__u{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,26px)}
+/* 15 */
+.au15__g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,70px);max-width:1180px;margin:0 auto}
+.au15__k{display:flex;flex-direction:column;align-items:center}
+.au15__k .bi{width:100%}
+.au15__c{position:relative;z-index:2;width:86%;margin-top:-70px;padding:clamp(22px,2.4vw,34px);border-radius:var(--r);background:var(--creme);box-shadow:var(--schatten);text-align:center}
+.au15__c p:not(.kap){margin-top:10px;font-family:var(--serif);font-size:clamp(1.3rem,1.8vw,1.8rem);line-height:1.15}
+.au15__c span{display:block;margin-top:8px;font-size:.92rem;color:color-mix(in srgb,var(--tinte) 70%,transparent)}
+
+@media (max-width:900px){
+  .au02 .an{grid-template-columns:minmax(0,1fr)}
+  .au06 .ka{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.au06 .ka__k:nth-child(3){grid-column:1/3}.au06 .ka__k:nth-child(3) .ka__b{aspect-ratio:16/11}.au06 .ka__k h3{font-size:1.2rem;hyphens:auto;overflow-wrap:break-word}.au06 .ka__k p{font-size:.85rem}
+  .au01__cl,.au02__cl{height:118vw}
+  .au03 .bento{grid-template-rows:none}
+  .au04 .mw__1,.au04 .mw__3{grid-row:auto}.au04 .mw .bi{min-height:80vw}
+  .au07__g{grid-template-columns:1fr 1fr}.au07__g>.au07__f:nth-child(2){display:none}.au07__f{height:72vw}.au07__k{grid-column:1/3;grid-template-columns:1fr}
+  .au08__u,.au10__u,.au15__g,.au12__p,.au14__g{grid-template-columns:1fr}
+  .au09 .kb__k{width:100%}
+  .au11__bel{grid-template-columns:1fr}.au11__bel>div+div{border-left:0;border-top:1px solid var(--linie-h)}
+}

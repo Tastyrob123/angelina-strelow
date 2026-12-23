@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Angelina Strelow · Unterseiten · 05.11.2026. Wird von bau.py aufgerufen (Helfer, Leiste, Fuss kommen von dort).
+Gleiche Machart wie die Startseite (Schäfli, Monte-Moro, Rivage): Seitenkopf über den ersten Bildschirm, Abschnitte im Wechsel hell
+und dunkel, Bewegung nach der Uhr. Alle Sätze aus Angelinas Beiträgen, Highlights «Über mich» und «Feedback» (Wortlaut, ohne Emojis,
+gekürzt nur mit «…»); was nicht belegt ist, steht nicht da oder ist als offen markiert (Impressum, Datenschutz)."""
+import html, os
+
+e = html.escape
+
+
+def kopf_html(B, titel, beschreibung, hier, inhalt, koerper=''):
+    W = B.W
+    return f'''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(titel)} · Angelina Strelow · Exklusive Gastgeberin · Köln</title>
+<meta name="description" content="{e(beschreibung)}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4EFEC">
+<link rel="icon" href="../marke/zeichen/icon.svg" type="image/svg+xml">
+<link rel="preload" href="schriften/DellaRespira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v={int(os.path.getmtime(os.path.join(W, 'stil.css')))}">
+<link rel="stylesheet" href="auswahl.css?v={int(os.path.getmtime(os.path.join(W, 'auswahl.css')))}">
+<script>document.documentElement.classList.add('js','wartet');setTimeout(function(){{document.documentElement.classList.remove('wartet')}},2600)</script>
+</head>
+<body{' class="%s"' % koerper if koerper else ''}>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{B.SYM}</defs></svg>
+{B.LEISTE(hier)}
+<main id="oben">
+{inhalt}
+</main>
+{B.FUSS()}
+<script src="bewegung.js?v={int(os.path.getmtime(os.path.join(W, 'bewegung.js')))}"></script>
+<script src="auswahl.js?v={int(os.path.getmtime(os.path.join(W, 'auswahl.js')))}"></script>
+</body>
+</html>
+'''
+
+
+def seitenkopf(B, kap, a, b, satz, bild, alt, lage='50% 35%', knoepfe=''):
+    """Erster Bildschirm: Titel gross links auf Papier, das Foto in voller Farbe läuft rechts zum Rand aus."""
+    return f'''<section class="at sk" aria-label="Seitenkopf">
+  <div class="sk__t">{B.sv('siegel', 'ak__sg')}{B.kap(kap)}{B.titel(a, b, 'h1', 'ak__t')}<p class="ak__s">{satz}</p>{knoepfe}</div>
+  <div class="sk__b aw">{B.img(bild, alt, lage, True)}</div>
+</section>'''
+
+
+def seitenkopf_eins(B, kap, a, b, satz, knoepfe, vorschau=()):
+    """Erster Bildschirm «Leistungen» (Robert 05.11.2026, Übergang-Fassung 4): Siegel, Titel, Satz und Knöpfe mittig wie die Köpfe darunter.
+    Der zweite Kopf «Was ich übernehme» entfällt. Mit vorschau (Robert wählte Kopf-Fassung 13): Kopf auf Night, die fünf Leistungen als
+    kleine Fotos im Format der Zeilen sitzen auf der Kante zum hellen Abschnitt, jedes springt zu seiner Zeile (#l1 … #l5)."""
+    vs = ''
+    if vorschau:
+        vs = '\n  <div class="vs">%s</div>' % ''.join('<a class="vk" href="#l%d" style="--k:%d"><figure class="vk__b%s">%s</figure><b>%s</b></a>' % (
+            i + 1, i, ' sw' if sw else '', B.img(bi, t, lage, True), e(t)) for i, (bi, t, lage, sw) in enumerate(vorschau))
+    kl = 'at sk1 dunkel tapete sk1--kante' if vorschau else 'at sk1'
+    return f'''<section class="{kl}" aria-label="Seitenkopf">
+  <div class="ak">{B.sv('siegel', 'ak__sg')}{B.kap(kap)}{B.titel(a, b, 'h1', 'ak__t')}<p class="ak__s">{satz}</p>{knoepfe}</div>{vs}
+</section>'''
+
+
+def seitenkopf_mitte(B, kap, a, b, satz, bilder):
+    """Erster Bildschirm «Über mich» (Fassung 2, Robert 05.11.2026): Siegel, Titel und Satz mittig, darunter der Bildstreifen aus vier Fotos
+    bis zum Rand. Zwei Fotos ohne Angelina, nicht die Bilder des Auftakts der Startseite; ihre zwei Porträts stehen nie nebeneinander."""
+    return f'''<section class="at sk2" aria-label="Seitenkopf">
+  <div class="ak">{B.sv('siegel', 'ak__sg')}{B.kap(kap)}{B.titel(a, b, 'h1', 'ak__t')}<p class="ak__s">{satz}</p></div>
+  <div class="aw">{''.join(B.img(bi, alt, lage, True) for bi, alt, lage in bilder)}</div>
+</section>'''
+
+
+def seitenkopf_platte(B, kap, a, b, satz, bilder):
+    """Erster Bildschirm als Platte in Berry (Robert 05.11.2026, Fassung 4): vier Bilder um die helle Mitte, die Bilder steigen in ihren Feldern herauf."""
+    f = lambda i, k: '<figure class="bi skp__%d" style="--k:%d">%s</figure>' % (i + 1, k, B.img(bilder[i][0], bilder[i][1], bilder[i][2], True))
+    return f'''<section class="at skp" aria-label="Seitenkopf">
+  <div class="skp__p">{f(0, 0)}{f(1, 2)}<div class="skp__k">{B.sv('siegel', 'ak__sg')}{B.kap(kap)}{B.titel(a, b, 'h1', 'ak__t')}<p class="ak__s">{satz}</p></div>{f(2, 1)}{f(3, 3)}</div>
+</section>'''
+
+
+def ausklang(B, a, b, satz, bilder=()):
+    """bilder: optional drei Fotos als Reihe unter den Knöpfen (Leistungen, Robert wählte Fassung 8 am 05.11.2026, ohne Bildzeilen)."""
+    reihe = f'\n  <div class="ak3" data-gruppe>{"".join(B.bild(f, alt, kl, lage) for f, alt, kl, lage in bilder)}</div>' if bilder else ''
+    return f'''<section class="ab dunkel tapete" id="anfrage-kurz"><div class="in">
+  {B.kopf('Dein Abend', a, b, satz)}
+  <div class="knr knr--mitte">{B.kn('Abend anfragen', 'index.html#anfrage', 'kn--hell')}{B.kn('Kennenlernen bei einem Kaffee', 'https://calendly.com/angelinastrelow/kennenlernen-bei-einem-virtuellen-kaffee', 'kn--hell')}</div>{reihe}
+</div></section>'''
+
+
+def fenster(B, kennung, bild, alt, lage, a, b):
+    """Fenster wie auf der Startseite: das Foto steht, die Seite zieht darüber, ihr Satz rollt im Fenster hoch."""
+    return f'''<section class="fe" id="{kennung}" aria-label="{e(alt)}"><div class="fe__b">{B.img(bild, alt, lage).replace('loading="lazy"', 'loading="eager"')}</div>
+  <div class="fe__t" data-titel><p class="fe__s"><span class="z"><span>{e(a)}</span></span><span class="z"><span><em>{e(b)}</em></span></span></p></div></section>'''
+
+
+# Fenster (Robert 05.11.2026): nur Fotos und Sätze, die sonst nirgends auf der Website stehen, Fotos so scharf wie das Material hergibt
+# (Originale 1440 bzw. 1350 px breit aus ihren Beiträgen); Sätze wörtlich aus ihren Beiträgen.
+# ---------------------------------------------------------------- Leistungen
+def leistungen(B):
+    karten = [('empfang.jpg', 'Empfang deiner Gäste', 'Vom Sektempfang an.', '50% 45%'),
+              ('p152.jpg', 'Gästebetreuung', 'Deine Gäste sind bestens versorgt.', '50% 35%'),
+              ('hintergrund.jpg', 'Koordination des Ablaufs', 'Im Hintergrund halte ich die Abläufe zusammen.', '45% 40%'),
+              ('tisch.jpg', 'Wein und Service am Tisch', 'Der Wein wird nachgeschenkt. Der nächste Gang kommt.', '50% 40%'),
+              ('kerze.jpg', 'Die Details im Hintergrund', 'Mit Liebe zum Detail.', '50% 40%')]
+    # Kopf mittig auf Night, zweiter Kopf entfällt, die fünf Leistungen als Vorschau auf der Kante (Robert 05.11.2026: Übergang-Fassung 4, dann Kopf-Fassung 13)
+    inhalt = seitenkopf_eins(B, 'Leistungen', 'Ich halte dir', 'den Rücken frei.',
+                             'Als exklusive Gastgeberin begleite ich dich auf deinem privaten Event und übernehme genau die Bereiche der Gastgeberrolle, bei denen du Unterstützung möchtest.',
+                             '<div class="knr" data-auf style="--k:5">%s%s</div>' % (B.kn('Abend anfragen', 'index.html#anfrage', 'kn--hell'), B.kn('Der Abend', 'index.html#abend', 'kn--hell')),
+                             [(b, t, l, i == 1) for i, (b, t, s, l) in enumerate(karten)])
+    inhalt += f'''
+<section class="ab hell tap-h"><div class="in">
+  <div class="lw">{''.join(f'<div class="lw__z" id="l{i + 1}" data-gruppe>{B.bild(b, t, "sw" if i == 1 else "", l)}<div>{B.kap("Was ich übernehme")}<h3>{e(t)}</h3><p>{e(s)}</p></div></div>' for i, (b, t, s, l) in enumerate(karten))}</div>
+</div></section>
+{fenster(B, 'fenster-service', 'service-handschuh.jpg', 'Mit weissem Handschuh wird der Teller serviert', '50% 62%', 'Ich sorge komplett dafür,', 'dass der ganze Abend läuft.')}
+<section class="ab dunkel tapete"><div class="in an">
+  <div class="cl cl--an" data-gruppe>{B.bild('p136.jpg', 'Angelina schenkt am Tisch ein', 'cl__a', '50% 40%', 'Am Tisch')}{B.bild('glas.jpg', 'Ein Weinglas im Kerzenlicht', 'cl__b', '50% 50%')}{B.bild('p150.jpg', 'Die gedeckte Tafel', 'cl__c sw', '50% 50%')}</div>
+  <div class="an__t">{B.kap('Für welche Abende')}{B.titel('Für kleine', 'Privatveranstaltungen.')}
+    <p class="lt2" data-t>Ob Dinner in deinen eigenen vier Wänden, kleine private Feiern oder besondere kleine Anlässe. Begleitet habe ich schon ein Gänseessen im Dezember in den eigenen vier Wänden, eine Hochzeit und eine Ladeneröffnung.</p>
+    <ul class="anl" data-t><li>Dinner zu Hause</li><li>Private Feiern</li><li>Hochzeit</li><li>Eröffnung</li></ul></div>
+</div></section>
+
+<section class="ab hell tap-h">
+  <div class="in gc"><div class="gc__c" data-gruppe>{B.bild('raum.jpg', 'Angelina zwischen Tafel und Fenster', 'gc__a', '50% 30%')}{B.bild('p151.jpg', 'Angelina reicht einen Teller', 'gc__b sw', '50% 40%')}</div>
+    <div class="gc__k" data-gruppe><div>{B.kap('Du bestimmst')}{B.titel('Du bleibst', 'Gastgeber.')}
+      <p class="lt2">Du bleibst Gastgeber und bestimmst, wie dein Abend gestaltet wird. Ich ergänze dich individuell nach deinen Wünschen und Bedürfnissen.</p>
+      <div class="knr">{B.kn('Erstgespräch vereinbaren', 'index.html#anfrage')}</div></div></div></div>
+</section>
+{fenster(B, 'fenster-besteck', 'besteck.jpg', 'Besteck und Serviette auf der Tafel', '50% 50%', 'Gastgeber sein', 'fühlt sich leicht an.')}
+{ausklang(B, 'Genieße dein Event.', 'Ich unterstütze dich beim Gastgeben.', 'Erzähl mir von deinem Abend. Im Erstgespräch schauen wir gemeinsam, was du abgeben möchtest.', [('einschenken.jpg', 'Einschenken', '', '40% 30%'), ('teller.jpg', 'Der Gang kommt', '', '50% 50%'), ('gang.jpg', 'Angelina bringt die Teller', 'sw', '50% 30%')])}'''
+    return kopf_html(B, 'Leistungen', 'Empfang, Gästebetreuung, Ablauf, Wein und Service: Angelina Strelow übernimmt die Teile der Gastgeberrolle, die du abgeben möchtest.', 'leistungen.html', inhalt, 'kopf-dunkel')
+
+
+# ---------------------------------------------------------------- Über mich
+def ueber_mich(B):
+    eigen = ['Ich mag keine Unordnung und schätze es, wenn alles seinen Platz hat. Das hilft mir, den Kopf frei zu behalten.',
+             'Ich liebe Struktur in meinem Alltag, weil sie mir Klarheit und Balance gibt.',
+             'Neugier treibt mich an, ich liebe es, Neues zu lernen und neue Erfahrungen zu sammeln. Herausforderungen sehe ich als Chance, an denen ich wachsen kann.',
+             'Ich liebe kleine Momente im Leben: ein Spaziergang in der Natur, ein Lachen mit Lieblingsmenschen oder einfach ein Glas Wein in toller Atmosphäre.']
+    inhalt = seitenkopf_mitte(B, 'Über mich', 'Ich bin Angelina,', 'deine Gastgeberin.',
+                              'Seit 2009 durfte ich in der gehobenen Gastronomie viele besondere Begegnungen erleben und wertvolle Erfahrungen sammeln. Kulinarik, Weinvielfalt, exklusiver Service.',
+                              [('studio.jpg', 'Angelina im weissen Hemd mit Fliege', '50% 20%'), ('p132.jpg', 'Ein Glas im Kerzenlicht', '50% 50%'),
+                               ('p158.jpg', 'Angelina im Raum, Schwarzweiss', '50% 25%'), ('festtafel.jpg', 'Die festlich gedeckte Tafel', '50% 55%')])
+    inhalt += f'''
+<section class="ab hell tap-h"><div class="in an">
+  <div class="an__t">{B.kap('So hat alles angefangen')}{B.titel('Mein Traum', 'ist echte Gastfreundschaft.')}
+    <p class="lt2" data-t>Mein Traum ist es, meine Leidenschaft für echte Gastfreundschaft und mein Herz für echte Gastgeberkunst zu leben, Momente zu schaffen, in denen Menschen wirklich zusammenkommen.</p>
+    <p class="lt2" data-t>Jeder Schritt, den ich gehe, bringt mich näher daran, diesen Moment auch für dich möglich zu machen: stressfrei, entspannt und voller Verbundenheit.</p></div>
+  <div class="cl cl--an" data-gruppe>{B.bild('studio-fenster.jpg', 'Angelina am Fenster', 'cl__a', '50% 30%')}{B.bild('p89.jpg', 'Angelina im Sessel, Schwarzweiss', 'cl__b sw', '50% 40%')}{B.bild('dunkel.jpg', 'Angelina, Porträt', 'cl__c', '50% 30%')}</div>
+</div></section>
+
+<section class="ab dunkel tapete" id="eigen"><div class="in">
+  {B.kopf('Was mich ausmacht', 'Ordnung, Neugier', 'und kleine Momente.')}
+  <div class="eg" data-gruppe>
+    {B.bild('tafel.jpg', 'Die gedeckte Tafel', 'eg__b', '50% 50%')}{B.bild('hintergrund.jpg', 'Angelina öffnet eine Flasche und lacht', 'eg__b', '50% 35%')}{B.bild('glas.jpg', 'Ein Glas Wein im Kerzenlicht', 'eg__b', '50% 50%')}
+    <div class="be__k">{B.kap('Ordnung')}<p>«{e(eigen[0])}»</p><p class="eg__d">«{e(eigen[1])}»</p></div>
+    <div class="be__k">{B.kap('Neugier')}<p>«{e(eigen[2])}»</p></div>
+    <div class="be__k">{B.kap('Kleine Momente')}<p>«{e(eigen[3])}»</p></div>
+  </div>
+</div></section>
+
+<section class="ab hell tap-h" id="ausbildung"><div class="in">
+  {B.kopf('Ausbildung', 'Gelernt, geprüft,', 'weitergebildet.', 'Seit 2009 in der gehobenen Gastronomie.')}
+  <div class="mp" data-t>
+    <div class="mp__s">{B.kap('Diplom')}{B.bild('diplom.jpg', 'Diplom Gastronomiebetriebswirtin (IST)', 'mp__b', '50% 45%')}<b>Gastronomiebetriebswirtin (IST)</b><span>IST-Studieninstitut mit DEHOGA · Januar 2025</span></div>
+    <div class="mp__s">{B.kap('Zertifikat')}{B.bild('zertifikat.jpg', 'Zertifikat Professionelles Eventmanagement, Wein-Events', 'mp__b', '50% 50%')}<b>Eventmanagement · Wein-Events</b><span>Deutsches Weininstitut mit AdCoach · Dezember 2025</span></div>
+  </div>
+</div></section>
+<section class="fe" id="fenster-ausbildung" aria-label="Sekt wird eingeschenkt"><div class="fe__b">{B.img('sekt.jpg', 'Sekt wird eingeschenkt, weisser Handschuh', '50% 50%').replace('loading="lazy"', 'loading="eager"')}</div>
+  <div class="fe__t" data-titel><p class="fe__s"><span class="z"><span>Das Handwerk sitzt.</span></span><span class="z"><span><em>Der Abend gehört dir.</em></span></span></p></div></section>
+{ausklang(B, 'Sei selbst Gast.', 'Ich begleite den Abend.', 'Erlebe, wie dein Abend oder Anlass wirklich stressfrei sein kann. Du darfst einfach selbst Gast sein.')}'''
+    return kopf_html(B, 'Über mich', 'Angelina Strelow, seit 2009 in der gehobenen Gastronomie, Gastronomiebetriebswirtin (IST), exklusive Gastgeberin in Köln.', 'ueber-mich.html', inhalt)
+
+
+# ---------------------------------------------------------------- Stimmen
+def stimmen(B):
+    # Fassung 1 aus Runde 3 (Robert 05.11.2026): je Stimme Titel aus ihrem stärksten Satz (wörtlich) links, ganzer Satz rechts,
+    # Haarlinie, darunter drei Bilder (das erste breiter, Seite wechselt). Fotos (Datei, Beschreibung, Ausschnitt, schwarzweiss).
+    st = [('Hochzeit', ('Ohne dass wir überhaupt', 'darum bitten mussten.'), 'Angelina hat an unserem Hochzeitstag einen unglaublichen Job gemacht … Sie war stets aufmerksam, aber nie aufdringlich, immer zur richtigen Zeit am richtigen Ort und hat sich um alles gekümmert, ohne dass wir überhaupt darum bitten mussten.',
+           [('p156.jpg', 'Sekt ins Glas, weisser Handschuh', '50% 40%', 1), ('festtafel.jpg', 'Festtafel mit Kerzen', '50% 50%', 0), ('flasche.jpg', 'Angelina mit Flasche', '50% 30%', 0)]),
+          ('Eröffnung', ('Mit Liebe zum Detail', 'denkt sie einfach an alles.'), 'Bei meiner damaligen Laden-Neueröffnung hat sie sich reibungslos um meine Gäste gekümmert … Mit Liebe zum Detail denkt sie einfach an alles.',
+           [('empfang.jpg', 'Sektempfang', '50% 40%', 0), ('hintergrund.jpg', 'Angelina öffnet eine Flasche', '45% 40%', 0), ('kirche.jpg', 'Angelina mit Flasche im Kirchenraum', '50% 30%', 0)]),
+          ('Privater Abend', ('Alles lief', 'von alleine.'), 'Fachlich kompetent, unterstützt unaufdringlich, natürliche Freundlichkeit, alles lief von alleine.',
+           [('handschuh.jpg', 'Flasche im weissen Handschuh', '50% 40%', 1), ('p136.jpg', 'Angelina schenkt nach', '50% 30%', 0), ('dunkel.jpg', 'Angelina im Sessel', '50% 30%', 0)]),
+          ('Event', ('Ich war selten so entspannt', 'vor dem Event!'), 'Super organisiert gestern. Danke nochmal. Ich glaube, ich war selten so entspannt vor dem Event!',
+           [('glas.jpg', 'Ein Glas im Kerzenlicht', '50% 40%', 0), ('gang.jpg', 'Angelina geht durch den Raum', '50% 40%', 1), ('p150.jpg', 'Die gedeckte Tafel', '50% 50%', 0)]),
+          ('Gast', ('Unfassbarer', 'Profi.'), 'Diese Frau hat mich beeindruckt, weil ich sehen und spüren konnte, wie sie ihre Vision, ihre Berufung echt verkörpert. Unfassbarer Profi.',
+           [('p152.jpg', 'Angelina mit Flasche am Tisch', '50% 40%', 1), ('studio.jpg', 'Angelina im weissen Hemd mit Fliege', '50% 25%', 0), ('raum.jpg', 'Angelina zwischen Tafel und Fenster', '50% 30%', 0)])]
+    inhalt = seitenkopf_platte(B, 'Stimmen', 'Was Gastgeber', 'über ihren Abend sagen.',
+                               'Wörtlich aus Nachrichten, die Angelina nach ihren Einsätzen bekommen hat.',
+                               [('p158.jpg', 'Angelina im Raum, Schwarzweiss', '50% 22%'), ('kerze.jpg', 'Angelina zündet die Kerzen an', '50% 40%'),
+                                ('einschenken.jpg', 'Sekt ins Glas, weisser Handschuh', '50% 30%'), ('p140.jpg', 'Angelina bei den Gästen am Tisch', '50% 35%')])
+    # Band zum Blättern (Robert 05.11.2026, Fassung 5 aus _varianten/stimmen-seite): die fünf Stimmen nebeneinander als hohe Blätter
+    # (Foto, Titel aus dem Satz, ganzer Satz), mit zwei Knöpfen weiter, das Band läuft bis an den rechten Rand.
+    blaetter = ''.join(f'''<article class="bd__k" data-gruppe>{B.bild(f[0][0], f[0][1], 'bd__b' + (' sw' if f[0][3] else ''), f[0][2])}<div class="bd__x">{B.kap(a)}{B.titel(t[0], t[1])}<p class="stl__q" data-t>«{e(z)}»</p></div></article>''' for a, t, z, f in st)
+    pf = B.PF
+    # Der Abend im Verlauf (Robert 05.11.2026, Fassung 2): Linie wächst mit dem Scrollen, jede Station wird hell (Klasse licht), wenn die Linie sie
+    # erreicht, am Ende landet sie im Siegel von «Dein Abend. Mein Service.», das dann hell wird. Stationen nur als Wörter aus dem Text oben.
+    stationen = [('Sektempfang', '', 'p151.jpg', 'Flaschen und Gläser für den Empfang', '50% 50%', 1), ('Flying Buffet', '', 'p150.jpg', 'Die gedeckte Tafel im Abendlicht', '50% 50%', 0),
+                 ('Sitzordnung mit Memory-Spiel', '', 'tafel.jpg', 'Die lange Tafel', '50% 55%', 0),
+                 ('Dreigängemenü', 'Liebevoll von Klaus selbst zubereitet, das Gänseessen als zentrales Thema.', 'teller.jpg', 'Der Gang kommt', '50% 50%', 0),
+                 ('Abgestimmte Weine', '', 'tisch.jpg', 'Nachschenken am Tisch', '50% 40%', 0)]
+    verlauf = ''.join(f'''<article class="vl__e vl__e--{i % 2}">{B.bild(d, alt, 'vl__b' + (' sw' if sw else ''), lage)}<i class="vl__p" aria-hidden="true"></i><div class="vl__x"><h3>{e(t)}</h3>{('<p>' + e(u) + '</p>') if u else ''}</div></article>''' for i, (t, u, d, alt, lage, sw) in enumerate(stationen))
+    inhalt += f'''
+<section class="ab hell tap-h" id="stimmen"><div class="in bd__o">{B.kap('Fünf Stimmen · zum Blättern')}<div class="bd__p"><button class="bd__f" type="button" data-bd="-1" aria-label="Zurück"><i>{pf}</i></button><button class="bd__f" type="button" data-bd="1" aria-label="Weiter"><i>{pf}</i></button></div></div><div class="bd" data-band><div class="bd__t">{blaetter}</div></div></section>
+
+<section class="ab dunkel tapete verlauf" id="abend"><div class="in">
+  {B.kopf('Ein Abend · Dezember 2025', 'Stell dir vor,', 'du darfst einfach Gast sein.', 'Klaus und Tanja haben mir ihr Vertrauen geschenkt, und ich durfte ihren Abend in ihren eigenen vier Wänden begleiten. Vom Sektempfang über ein Flying Buffet bis zur Sitzordnung mit Memory-Spiel. Das Dreigängemenü, liebevoll von Klaus selbst zubereitet, hatte das Gänseessen als zentrales Thema und wurde begleitet von abgestimmten Weinen.')}
+  <div class="vl" data-verlauf><span class="vl__l" aria-hidden="true"><span class="vl__f"></span></span>
+    {verlauf}
+  </div>
+</div></section>
+{ausklang(B, 'Dein Abend.', 'Mein Service.', 'Lass mich auch deinen Abend begleiten, damit du präsent sein und jeden Moment genießen kannst.')}'''
+    return kopf_html(B, 'Stimmen', 'Was Gastgeber nach ihrem Abend mit Angelina Strelow schreiben: Hochzeit, Eröffnung, private Abende.', 'stimmen.html', inhalt)
+
+
+# ---------------------------------------------------------------- Rechtliches
+def recht(B, titel, satz, punkte, datei):
+    inhalt = f'''<section class="ab hell tap-h rt"><div class="in rt__in">
+  {B.kap('Rechtliches')}<h1 class="t2">{e(titel)}</h1>
+  <p class="lt2">{e(satz)}</p>
+  <div class="rt__o"><b>Offen</b><ul>{''.join('<li>%s</li>' % e(p) for p in punkte)}</ul></div>
+  <dl class="rt__d"><div><dt>{B.kw('Name')}</dt><dd>Angelina Strelow</dd></div><div><dt>{B.kw('Tätigkeit')}</dt><dd>Exklusive Gastgeberin, private Gastgeberunterstützung</dd></div><div><dt>{B.kw('E-Mail')}</dt><dd><a href="mailto:Strelowangelina@gmx.de">Strelowangelina@gmx.de</a></dd></div><div><dt>{B.kw('Ort')}</dt><dd>Köln</dd></div></dl>
+</div></section>'''
+    return kopf_html(B, titel, titel + ' · Angelina Strelow', datei, inhalt)
+
+
+def alle(B):
+    W = B.W
+    seiten = {
+        'leistungen.html': leistungen(B),
+        'ueber-mich.html': ueber_mich(B),
+        'stimmen.html': stimmen(B),
+        'impressum.html': recht(B, 'Impressum', 'Angaben nach § 5 Digitale-Dienste-Gesetz. Die vollständigen Angaben liefert Angelina vor dem Online-Gehen.',
+                                ['Ladungsfähige Anschrift', 'Telefonnummer', 'Umsatzsteuer-Identifikationsnummer, falls vorhanden', 'Verantwortlich für den Inhalt'], 'impressum.html'),
+        'datenschutz.html': recht(B, 'Datenschutz', 'Die Datenschutzerklärung wird vor dem Online-Gehen mit Angelinas Angaben und dem Anbieter der Seite erstellt.',
+                                  ['Verantwortliche Stelle mit Anschrift', 'Anbieter der Website (Hosting)', 'Umgang mit Anfragen per Formular und E-Mail', 'Eingebundene Dienste (Calendly, Instagram-Links)'], 'datenschutz.html'),
+    }
+    for n, h in seiten.items():
+        open(os.path.join(W, n), 'w').write(h)

@@ -1,0 +1,184 @@
+/* Angelina Strelow · «Ein Abend · Dezember 2025» · Runde 2 (05.11.2026): Stoffe der Seite, neue Formen. */
+.vy img{display:block;width:100%;height:100%;object-fit:cover}
+.vy__sg{display:block;width:clamp(48px,4vw,62px);height:auto;color:var(--sand);margin-bottom:22px}
+.vy .t2 em{display:block}
+.vy--voll{padding:0}
+.vy--unten{padding-bottom:0}
+.vy--kino{background:#050405;padding-left:0;padding-right:0}
+.vy--berry{background:var(--berry) url(../../../marke/zeichen/tapete-dunkel-a.svg) 50% 0/224px auto;color:var(--weiss);padding:0}
+.vy--berry .t2{color:var(--weiss)}.vy--berry .t2 em,.vy--berry .kap,.vy--berry .vy__sg{color:var(--sand)}
+
+/* 01 Bilder in der Titelzeile */
+.vy01{text-align:center;display:flex;flex-direction:column;align-items:center}
+.vy01__t{max-width:1240px;margin-top:22px;font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,6.6vw,7.2rem);line-height:1.12;color:var(--weiss)}
+.vy01__t em{color:var(--sand)}
+.vy01__c{display:inline-block;width:2.1em;height:.82em;margin:0 .08em;vertical-align:-.06em;border-radius:999px;overflow:hidden;box-shadow:0 18px 30px -16px rgba(0,0,0,.9)}
+.vy01__c>span{display:block;width:100%;height:100%}
+.vy01__s{max-width:980px;margin-top:clamp(40px,4vw,64px);columns:2;column-gap:clamp(30px,4vw,64px);text-align:left;font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.75;color:color-mix(in srgb,var(--weiss) 82%,transparent)}
+
+/* 02 Bild im Schriftzug */
+.vy02__o{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.vy02__o .lt2{margin-top:0}
+.vy02__a{margin-top:16px;font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,4.6rem);line-height:1.04;color:var(--weiss)}
+.vy02__a em{display:block;color:var(--sand)}
+.vy02__w{margin-top:clamp(10px,2vw,30px);font-family:var(--serif);font-weight:400;font-size:clamp(5rem,18.5vw,20rem);line-height:.92;text-align:center;letter-spacing:-.01em;overflow:hidden;padding-bottom:.06em}
+.vy02__w span{display:inline-block;background-size:cover;background-position:50% 60%;filter:brightness(1.25) saturate(1.1);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 03 Raute als Fenster */
+.vy03__r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,50px)}
+.vy03__l,.vy03__rt{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.4vw,4.8rem);line-height:1.04;color:var(--weiss)}
+.vy03__l{text-align:right}.vy03__rt em{color:var(--sand)}
+.vy03__d{position:relative;width:clamp(320px,36vw,540px);aspect-ratio:1}
+.vy03__m{position:absolute;inset:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);overflow:hidden}
+.vy03__lin{position:absolute;inset:-22px;clip-path:polygon(evenodd,50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 1.6px,1.6px 50%,50% calc(100% - 1.6px),calc(100% - 1.6px) 50%,50% 1.6px);background:color-mix(in srgb,var(--sand) 55%,transparent)}
+.vy03__s{max-width:64ch;margin:clamp(40px,4vw,64px) auto 0;text-align:center}
+
+/* 04 Rautengitter aus Fotos */
+.vy04{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,5vw,90px);align-items:center}
+.vy04__g{--d:clamp(170px,15.5vw,250px);position:relative;width:calc(var(--d) * 3);height:calc(var(--d) * 2)}
+.vy04__r{position:absolute;left:calc(var(--x) * var(--d) / 2);top:calc(var(--y) * var(--d) / 2);width:var(--d);height:var(--d);clip-path:polygon(50% 3%,97% 50%,50% 97%,3% 50%)}
+
+/* 05 Kino */
+.vy05__v{text-align:center;padding:0 var(--rand)}
+.vy05__t{margin-top:16px;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.6vw,4.8rem);line-height:1.04;color:var(--weiss)}
+.vy05__t em{display:block;color:var(--sand)}
+.vy05__k{position:relative;margin-top:clamp(50px,5vw,80px);aspect-ratio:2.39/1;max-height:82vh;width:100%;overflow:hidden;background:#000}
+.vy05__b img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.vy05__b img.an{opacity:1}
+.vy05__k::after{content:'';position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(5,4,5,.78));pointer-events:none}
+.vy05__bal{position:absolute;left:0;right:0;height:50.5%;background:#050405;z-index:3}
+.vy05__bal--o{top:0;transform-origin:50% 0}.vy05__bal--u{bottom:0;transform-origin:50% 100%}
+.vy05__s{position:absolute;left:0;right:0;bottom:clamp(26px,5%,56px);z-index:2;display:grid;justify-items:center;padding:0 12%;text-align:center}
+.vy05__s span{grid-area:1/1;max-width:46ch;text-align:center;font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,2rem);line-height:1.3;color:var(--weiss);opacity:0;transition:opacity 1.2s ease}
+.vy05__s span.an{opacity:1}
+
+/* 06 Stationen, Bild an der Maus */
+.vy06__o{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.vy06__o .lt2{margin-top:0}
+.vy06__l{list-style:none;margin:clamp(60px,6vw,96px) 0 0;padding:0;border-bottom:1px solid var(--linie-d)}
+.vy06__l li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,1.8vw,28px) 0;border-top:1px solid var(--linie-d);cursor:default}
+.vy06__l span{font-family:var(--serif);font-size:clamp(2rem,4.6vw,4.8rem);line-height:1;color:var(--weiss);transition:color .5s,opacity .5s}
+.vy06__l.wahl li:not(.an) span{opacity:.35}.vy06__l li.an span{color:var(--sand)}
+.vy06__l i{display:none}
+.vy06__f{position:fixed;left:0;top:0;z-index:40;width:clamp(240px,22vw,340px);aspect-ratio:4/4.8;border-radius:var(--r);overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s;box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
+.vy06__f.an{opacity:1}
+.vy06__f img{position:absolute;inset:0;opacity:0}.vy06__f img.an{opacity:1}
+
+/* 07 Erzählt beim Lesen */
+.vy07{display:grid;grid-template-columns:50% minmax(0,1fr)}
+.vy07__l{position:relative}
+.vy07__b{position:sticky;top:0;height:100svh;overflow:hidden}
+.vy07__b img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}.vy07__b img.an{opacity:1}
+.vy07__r{padding:0 var(--rand) 0 clamp(40px,5vw,90px)}
+.vy07__s{min-height:85svh;display:flex;flex-direction:column;justify-content:center;font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.7rem);line-height:1.22;color:var(--weiss);opacity:.28;transition:opacity .8s}
+.vy07__s.an{opacity:1}
+.vy07__s:first-child{min-height:100svh;font-family:inherit;font-size:inherit}
+
+/* 08 Der Faden */
+.vy08{position:relative;height:clamp(1100px,92vw,1320px)}
+.vy08__p{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.vy08__p path{fill:none;stroke:color-mix(in srgb,var(--sand) 70%,transparent);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:4200;stroke-dashoffset:0}
+.vy08>*:not(svg){position:absolute;z-index:1}
+.vy08__t{left:0;top:0;width:48%}
+.vy08__a{right:4%;top:4%;width:30%;height:28%}
+.vy08__b{left:10%;top:40%;width:27%;height:30%}
+.vy08__s{left:48%;top:42%;width:40%;margin:0}
+.vy08__c{left:46%;top:74%;width:22%;height:24%}
+.vy08__d{right:0;top:66%;width:26%;height:32%}
+
+/* 09 Jalousie */
+.vy09{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,5vw,90px);align-items:center}
+.vy09__j{display:grid;grid-template-columns:repeat(7,1fr);height:clamp(560px,80vh,780px);border-radius:var(--r);overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+.vy09__s{position:relative;overflow:hidden}
+.vy09__s img{position:absolute;top:0;height:100%;width:700%;max-width:none;left:calc(var(--i) * -100%)}
+
+/* 10 Berry, dann Farbe */
+.vy10{display:flex;min-height:clamp(700px,100vh,980px)}
+.vy10__t{flex:0 0 50%;display:flex;flex-direction:column;justify-content:center;padding:clamp(96px,9vw,150px) clamp(30px,3.4vw,56px) clamp(96px,9vw,150px) var(--rand)}
+.vy10__b{position:relative;flex:1 1 auto;background:var(--berry)}
+.vy10__b img{position:absolute;inset:0}
+.vy10__d{filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;opacity:.95}
+.vy10__f{opacity:0;transition:opacity 3.2s ease .6s}
+.vy10__b.da .vy10__f{opacity:1}
+
+/* 11 Kontaktbogen */
+.vy11__o{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.vy11__o .lt2{margin-top:0}
+.vy11__k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:clamp(50px,5vw,80px)}
+.vy11__f{position:relative;aspect-ratio:3/2;overflow:hidden}
+.vy11__f img{position:absolute;inset:0}
+.vy11__sw{filter:grayscale(1) contrast(1.05) brightness(.85)}
+.vy11__fa{opacity:0;transition:opacity 1.1s ease}
+.vy11__f.an .vy11__fa{opacity:1}
+
+/* 12 Titel über der Bildkante */
+.vy12__o{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.vy12__o .lt2{margin-top:0}
+.vy12__t{position:relative;z-index:2;margin:clamp(40px,4vw,60px) 0 calc(-.5 * clamp(3rem,6.5vw,7rem));padding:0 var(--rand);font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6.5vw,7rem);line-height:1;color:var(--weiss)}
+.vy12__t em{color:var(--sand)}
+.vy12__t .z{padding-bottom:.1em}
+.vy12__b{position:relative;height:clamp(420px,62vh,620px);overflow:hidden}
+.vy12__b::before{content:'';position:absolute;inset:0 0 auto;height:38%;z-index:1;background:linear-gradient(rgba(12,10,11,.82),rgba(12,10,11,0));pointer-events:none}
+
+/* 13 Gesetzt wie ein Magazin */
+.vy13__k{text-align:center;padding:clamp(26px,2.6vw,40px) 0;border-block:1px solid color-mix(in srgb,var(--sand) 40%,transparent)}
+.vy13__t{margin-top:12px;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.9vw,5.2rem);line-height:1.02;color:var(--weiss)}
+.vy13__t em{color:var(--sand)}
+.vy13__c{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(30px,4vw,64px);margin-top:clamp(40px,4vw,64px)}
+.vy13__x{columns:2;column-gap:clamp(30px,3vw,50px);column-rule:1px solid var(--linie-d);font-family:var(--serif);font-size:clamp(1.25rem,1.6vw,1.6rem);line-height:1.5;color:color-mix(in srgb,var(--weiss) 90%,transparent)}
+.vy13__x::first-letter{float:left;margin:.04em .12em 0 0;font-size:5.4em;line-height:.78;color:var(--sand)}
+.vy13__f{margin:0}.vy13__b{aspect-ratio:3/4}
+.vy13__f figcaption{margin-top:14px;color:var(--sand)}
+
+/* 14 Bild durch die Tapete */
+.vy14__o{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,90px);align-items:end}
+.vy14__o .lt2{margin-top:0}
+.vy14__b{position:relative;height:clamp(460px,70vh,680px);margin-top:clamp(50px,5vw,80px);border-radius:var(--r);overflow:hidden}
+.vy14__b>img{position:absolute;inset:0}
+.vy14__z{position:absolute;inset:-50%;transform:rotate(45deg);pointer-events:none}
+.vy14__z>div{display:grid;grid-template-columns:repeat(16,1fr);width:100%;height:100%}
+.vy14__z i{background:var(--night);box-shadow:0 0 0 .6px color-mix(in srgb,var(--sand) 30%,transparent) inset}
+
+/* 15 Panorama */
+.vy15__o{text-align:center;display:flex;flex-direction:column;align-items:center}
+.vy15__o .vy__sg{margin-inline:auto}
+.vy15__o .t2 em{display:inline}
+.vy15__p{margin-top:clamp(50px,5vw,80px);height:clamp(260px,34vh,360px);overflow:hidden}
+.vy15__z{display:flex;height:100%;width:max-content;animation:vy15 90s linear infinite}
+.vy15__z img{width:auto;height:100%;aspect-ratio:2.6/1;object-fit:cover;flex:none}
+@keyframes vy15{to{transform:translateX(-50%)}}
+.vy15__s{max-width:64ch;margin:clamp(40px,4vw,60px) auto 0;text-align:center}
+
+/* ---------- Bewegung nach der Uhr ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .vy01__c>span{transform:scaleX(0);transition:transform 1.4s var(--e1);transition-delay:calc(var(--k) * 180ms + .4s)}
+  .js .vy01__t.da .vy01__c>span{transform:none}
+  .js .vy02__w span{transform:translateY(105%);transition:transform 1.6s var(--e1) .1s}.js .vy02__w.da span{transform:none}
+  .js .vy03__d{transform:scale(.72) rotate(-8deg);transition:transform 2s var(--e1)}.js .vy03__d.da{transform:none}
+  .js .vy03__m img{transform:scale(1.3);transition:transform 2.6s var(--e1)}.js .vy03__d.da .vy03__m img{transform:none}
+  .js .vy04__r{transform:scale(0);transition:transform 1.3s var(--e1);transition-delay:calc(var(--k) * 110ms)}.js .vy04__g.da .vy04__r{transform:none}
+  .js .vy05__bal{transition:transform 1.8s var(--e1) .2s}.js .vy05__k.da .vy05__bal{transform:scaleY(0)}
+  .js .vy08__p path{stroke-dashoffset:4200;transition:stroke-dashoffset 4.5s ease-in-out .2s}.js .vy08.da .vy08__p path{stroke-dashoffset:0}
+  .js .vy09__s{transform:translateY(-102%);transition:transform 1.4s var(--e1);transition-delay:calc(var(--i) * 90ms)}
+  .js .vy09__s:nth-child(even){transform:translateY(102%)}.js .vy09__j.da .vy09__s{transform:none}
+  .js .vy12__b img{transform:translateY(16%) scale(1.06);transition:transform 2.2s var(--e1)}.js .vy12__b.da img{transform:none}
+  .js .vy12__t .z>span{transform:translateY(108%);transition:transform 1.35s var(--e1)}.js .vy12__t .z+.z>span{transition-delay:.12s}.js .vy12__t.da .z>span{transform:none}
+  .js .vy14__z i{transition:opacity .9s ease;transition-delay:var(--d)}.js .vy14__b.da .vy14__z i{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.vy14__z{display:none}.vy05__bal{display:none}.vy15__z{animation:none}}
+.no-js .vy14__z,html:not(.js) .vy14__z,html:not(.js) .vy05__bal{display:none}
+
+/* ---------- Handy ---------- */
+@media (max-width:900px){
+  .vy01__s{columns:1}
+  .vy02__o,.vy04,.vy06__o,.vy09,.vy11__o,.vy12__o,.vy13__c,.vy14__o{grid-template-columns:1fr}
+  .vy03__r{grid-template-columns:1fr}.vy03__l,.vy03__rt{text-align:center}.vy03__d{margin:0 auto;width:80vw}
+  .vy04__g{--d:30vw;margin:0 auto}
+  .vy05__k{aspect-ratio:4/5}
+  .vy07{grid-template-columns:1fr}.vy07__b{position:relative;height:110vw}.vy07__s,.vy07__s:first-child{min-height:0;padding:40px 0;opacity:1}.vy07__r{padding:0 var(--rand)}
+  .vy06__l i{display:block;width:84px;height:84px;border-radius:12px;overflow:hidden;flex:none}
+  .vy08{height:auto;display:grid;gap:18px}.vy08>*:not(svg){position:relative;inset:auto!important;width:auto!important;height:auto!important}.vy08 .bi{aspect-ratio:4/3}.vy08__p{display:none}
+  .vy09__j{height:110vw}
+  .vy10{flex-direction:column}.vy10__t{padding:96px var(--rand) 40px}.vy10__b{height:110vw}
+  .vy11__k{grid-template-columns:1fr 1fr}
+  .vy13__x{columns:1}
+}

@@ -1,0 +1,156 @@
+/* Angelina Strelow · Abschnitt «Stimme» · Runde 2, 15 Fassungen (05.11.2026). Nur transform und opacity, Bewegung nach der Uhr beim Hereinkommen. */
+.sv .svz{font-size:clamp(2.2rem,3.7vw,3.9rem);line-height:1.08}
+.sv .svf{margin-top:28px}
+.sv .kap+.st__z{margin-top:18px}
+.sv__sg{width:clamp(44px,3.6vw,56px);height:auto;color:var(--berry);display:block}
+.dunkel .sv__sg{color:var(--sand)}
+.dunkel .svz,.dunkel .st__z{color:var(--weiss)}.dunkel .svz em,.dunkel .st__z em{color:var(--sand)}
+.sv .bi--eck{border-radius:0;box-shadow:none}
+
+/* 01 Auf der Wand */
+.sv01{position:relative;height:max(100svh,780px);overflow:hidden;background:var(--papier)}
+.sv01__g{position:absolute;inset:0}
+.sv01__b{position:absolute;inset:0;border-radius:0;box-shadow:none}
+.js .sv01__g[data-gruppe]>.sv01__b{transform:none}
+.sv01__t{position:absolute;left:var(--rand);top:clamp(100px,15vh,170px);width:min(46%,640px);display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.sv .sv01__z{font-size:clamp(2.4rem,4.4vw,4.8rem)}
+
+/* 02 Halb und halb */
+.sv02{display:grid;grid-template-columns:1fr 1fr;min-height:max(100svh,760px)}
+.sv02__g{position:relative;min-height:60vw}
+.sv02__b{position:absolute;inset:0;border-radius:0;box-shadow:none}
+.js .sv02__g[data-gruppe]>.sv02__b{transform:none}
+.sv02__t{display:flex;align-items:center;padding:clamp(60px,8vw,120px) clamp(40px,6vw,100px)}
+
+/* 03 Triptychon */
+.sv03__k{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sv .sv03__z{text-wrap:balance;max-width:30ch}
+.sv03__r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(6px,.6vw,10px);height:min(86vh,820px);margin-top:clamp(50px,5vw,80px)}
+.sv03__b{border-radius:0;box-shadow:none}
+
+/* 04 Vorhang */
+.sv04{overflow:hidden}
+.sv04__w{position:relative}
+.sv04__pl,.sv04__pr{position:absolute;top:-10%;bottom:-10%;width:52%;background:var(--night);z-index:3;display:block}
+.sv04__pl{left:0}.sv04__pr{right:0}
+.js .sv04__w[data-gruppe]>i{transform:none;transition:transform 2.2s var(--e1) .2s}
+.js .sv04__w[data-gruppe].da>.sv04__pl{transform:translateX(-102%)}
+.js .sv04__w[data-gruppe].da>.sv04__pr{transform:translateX(102%)}
+.js .sv04__w[data-gruppe]>.sv04__in{transform:none}
+.sv04__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center}
+.sv04__b{aspect-ratio:4/5}
+.js .sv04__w .bi img{transform:none}
+
+/* 05 Das grosse Zeichen */
+.sv05__in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,2vw,40px);align-items:start}
+.sv05__a{font-family:var(--serif);font-size:clamp(12rem,24vw,26rem);line-height:.72;color:var(--berry);margin-top:-.06em}
+.sv05__q{padding-top:clamp(20px,3vw,50px)}
+.sv .sv05__z{font-size:clamp(2.6rem,5vw,5.4rem)}
+
+/* 06 Die Zeile */
+.sv06__k{text-align:center;margin-bottom:clamp(30px,3vw,46px)}
+.sv06__z{overflow:hidden;padding:.1em 0}
+.sv06__h{display:flex;align-items:center;width:max-content;animation:sv06lauf 48s linear infinite}
+.sv06__z.still .sv06__h{animation-play-state:paused}
+.sv06__s{font-family:var(--serif);font-size:clamp(4rem,9vw,10rem);line-height:1;white-space:nowrap;color:var(--tinte);padding:0 .3em}
+.sv06__s em{color:var(--berry)}
+.sv06__h i{width:.5vw;height:.5vw;min-width:7px;min-height:7px;background:var(--berry);transform:rotate(45deg);flex:none}
+@keyframes sv06lauf{to{transform:translateX(-33.3333%)}}
+@media (prefers-reduced-motion:reduce){.sv06__h{animation:none}}
+
+/* 07 Schachbrett */
+.sv07__g{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min(50vw,760px)}
+.sv07__b{border-radius:0;box-shadow:none}
+.sv07__f{display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,6vw,96px)}
+.sv07__f--p{background:var(--papier) url(../../../marke/zeichen/tapete-hell-a.svg) 50% 0/224px auto;color:var(--tinte)}
+.sv07__f--b{background:linear-gradient(180deg,#5A2838,var(--berry) 70%,#3A1823);color:var(--weiss)}
+.sv07__f--b .kap{color:var(--sand)}
+.sv .sv07__z{font-size:clamp(2rem,3.2vw,3.4rem)}
+.sv07__s{margin-top:18px;font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.8rem);line-height:1.16}
+
+/* 08 Das Licht geht an */
+.sv08__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,90px);align-items:center}
+.sv08__b{position:relative}
+.sv08__f{aspect-ratio:4/5}
+.js .sv08__b .bi img{transform:none}
+.sv08__v{position:absolute;inset:0;background:var(--night);border-radius:var(--r);display:block;transition:opacity 3s var(--e1) .4s}
+.js .sv08__in[data-gruppe]>.sv08__b{transform:none}
+.js .sv08__in[data-gruppe].da .sv08__v{opacity:0}
+
+/* 09 Verschränkt */
+.sv09__c{position:relative;height:clamp(820px,66vw,980px)}
+.sv09__c>*{position:absolute}
+.sv09__1{left:0;top:0;width:46%;height:64%;z-index:1}
+.sv09__2{right:0;bottom:0;width:38%;height:54%;z-index:2}
+.sv09__q1{right:0;top:6%;width:48%}
+.sv09__q2{left:0;bottom:4%;width:40%}
+.sv .sv09__z{font-size:clamp(2rem,3.4vw,3.6rem)}
+.sv09__s{margin-top:14px;font-family:var(--serif);font-size:clamp(1.3rem,1.8vw,1.9rem);line-height:1.2;color:var(--tinte)}
+.js .sv09__c[data-gruppe]>.sv09__q{transform:none}
+
+/* 10 Verstreut */
+.sv10__in{position:relative;min-height:max(80vh,680px);display:flex;align-items:center;justify-content:center;text-align:center}
+.sv10__f>*{position:absolute}
+.sv10__a{left:0;top:0;width:18%;aspect-ratio:4/5}
+.sv10__b2{right:2%;bottom:0;width:16%;aspect-ratio:4/5}
+.sv10__c{right:6%;top:4%;width:14%;aspect-ratio:4/5}
+.sv10__q{max-width:62%;display:flex;flex-direction:column;align-items:center}
+.sv .sv10__z{font-size:clamp(2.6rem,4.8vw,5.2rem);text-wrap:balance}
+
+/* 11 Die Säule */
+.sv11__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center}
+.sv11__b{height:min(100vh,860px)}
+.sv11__l{text-align:right}
+.sv11__l .kap{margin-bottom:18px}
+.sv11__s{margin-top:clamp(26px,3vw,44px);font-family:var(--serif);font-size:clamp(1.15rem,1.5vw,1.5rem);line-height:1.3;color:color-mix(in srgb,var(--tinte) 78%,transparent)}
+.sv11__r .kap{margin-top:12px}
+.js .sv11__in[data-gruppe]>blockquote{transform:none}
+
+/* 12 Streifen */
+.sv12__g{display:flex;flex-direction:column}
+.sv12__s1,.sv12__s2{height:min(42vh,420px);border-radius:0;box-shadow:none}
+.sv12__m{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(60px,7vw,110px) var(--rand);background:linear-gradient(180deg,#5A2838,var(--berry) 70%,#3A1823);color:var(--weiss)}
+.sv12__m .kap{color:var(--sand)}
+.sv .sv12__z{text-wrap:balance;max-width:30ch;color:var(--weiss)}.sv .sv12__z em{color:var(--sand)}
+.js .sv12__g[data-gruppe]>.sv12__s1{transform:translateX(-70px)}.js .sv12__g[data-gruppe]>.sv12__s2{transform:translateX(70px)}
+.js .sv12__g[data-gruppe]>.sv12__m{transform:none}
+.js .sv12__g[data-gruppe].da>.sv12__s1,.js .sv12__g[data-gruppe].da>.sv12__s2{transform:none}
+
+/* 13 Das Blatt */
+.sv13__bl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,3.4vw,56px);align-items:center;padding:clamp(22px,2.4vw,36px);border-radius:var(--r);background:var(--creme) url(../../../marke/zeichen/tapete-hell-a.svg) 50% 0/224px auto;color:var(--tinte);box-shadow:var(--schatten)}
+.sv13__b{aspect-ratio:4/5}
+.sv13__q{padding:clamp(10px,2vw,30px) clamp(10px,2vw,30px) clamp(10px,2vw,30px) 0}
+.sv13__q .kap{margin-top:22px}
+.sv13 .svz,.sv13 .st__z{color:var(--tinte)}.sv13 .svz em{color:var(--berry)}
+.sv13 .sv__sg{color:var(--berry)}
+
+/* 14 Treppe */
+.sv14__in{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,40px)}
+.sv14__r1,.sv14__r3{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.sv14__r2{text-align:center}
+.sv14__r3{justify-content:flex-end}.sv14__r3>div{text-align:right}
+.sv14__r3 .sv14__b{margin-right:auto}
+.sv14__b{width:clamp(150px,16vw,230px);aspect-ratio:4/5;flex:none}
+.sv .sv14__z{font-size:clamp(3rem,6.2vw,6.6rem);line-height:1}
+.js .sv14__in[data-gruppe]>*{transform:none}
+
+/* 15 Das Bild zuerst */
+.sv15__in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sv15__in>[data-gruppe]{width:100%}
+.sv15__b{height:min(92vh,900px)}
+.sv15__q{margin-top:clamp(36px,4vw,60px);display:flex;flex-direction:column;align-items:center}
+.sv .sv15__z{text-wrap:balance;max-width:30ch}
+
+/* Handy */
+@media (max-width:900px){
+  .sv02{grid-template-columns:1fr}.sv02__g{min-height:110vw}
+  .sv03__r{grid-template-columns:1fr;height:auto}.sv03__b{height:90vw}
+  .sv04__in,.sv08__in,.sv11__in,.sv13__bl{grid-template-columns:1fr}
+  .sv05__in{grid-template-columns:1fr}.sv05__a{font-size:8rem}
+  .sv07__g{grid-template-columns:1fr;grid-auto-rows:auto}.sv07__b{height:100vw}
+  .sv09__c{height:auto;display:grid;gap:20px}.sv09__c>*{position:relative;width:auto;height:auto;inset:auto}.sv09__1,.sv09__2{height:90vw}
+  .sv10__f{display:none}.sv10__q{max-width:100%}
+  .sv11__b{height:110vw}.sv11__l{text-align:left}
+  .sv14__r1,.sv14__r3{flex-direction:column;align-items:flex-start}.sv14__r3>div{text-align:left}
+  .sv15__b{height:110vw}
+}

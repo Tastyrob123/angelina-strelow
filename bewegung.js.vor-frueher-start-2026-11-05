@@ -1,0 +1,68 @@
+/* Angelina Strelow · Bewegung · nach der Uhr beim Hereinkommen, nie ans Scrollen gekoppelt; nativer Scroll, nur Klassen setzen. */
+(function () {
+  'use strict';
+  var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var d = document.documentElement;
+  var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Auftakt: zeigen, sobald seine Bilder geladen sind (nur load), dann gemeinsam aufgehen ---------- */
+  var at = document.querySelector('.at') || document.querySelector('main');
+  $$('.ak__sg, .kap, .ak__t, .ak__s, .al', document.querySelector('.at') ? at : document.createElement('i')).forEach(function (el, k) { el.setAttribute('data-auf', ''); el.style.setProperty('--k', k); });
+  $$('.aw img', at).forEach(function (el, k) { el.style.setProperty('--k', k); });
+  var erst = document.querySelector('.at') ? $$('img', at) : [], offen = erst.length;
+  function los() { d.classList.remove('wartet'); requestAnimationFrame(function () { requestAnimationFrame(function () { at.classList.add('auf'); }); }); }
+  if (!offen) los();
+  erst.forEach(function (im) {
+    if (im.complete) { if (--offen === 0) los(); }
+    else { im.addEventListener('load', function () { if (--offen === 0) los(); }); im.addEventListener('error', function () { if (--offen === 0) los(); }); }
+  });
+
+  /* ---------- Titel zeilenweise, Texte gestaffelt, Gruppen als Reihe von links ---------- */
+  $$('main .t2, .fe__t').forEach(function (t) { t.setAttribute('data-titel', ''); $$('.z', t).forEach(function (z, i) { z.style.setProperty('--k', i); }); });
+  $$('[data-t]').forEach(function (t, i) { t.style.setProperty('--k', i % 3); });
+  $$('[data-gruppe]').forEach(function (g) { [].slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--k', i); }); });
+  $$('.v9t>div').forEach(function (c, i) { c.style.setProperty('--k', i % 6); });
+
+  var ziele = $$('[data-titel], [data-t], [data-gruppe], .ko, .kb__b, .kb__k, .af__f, .mw, .v9b');
+  if (ruhig || !('IntersectionObserver' in window)) { ziele.forEach(function (el) { el.classList.add('da'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('da'); });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    ziele.forEach(function (el) { if (!el.classList.contains('fe__t')) io.observe(el); });
+    /* Bilder anderthalb Bildschirme vorher holen */
+    var vor = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; vor.unobserve(e.target); e.target.loading = 'eager'; });
+    }, { rootMargin: '0px 0px 150% 0px' });
+    $$('main img[loading="lazy"]').forEach(function (im) { vor.observe(im); });
+    /* Fenster: ausserhalb wird das Bild nicht gemalt; Infozeile läuft nur im Bild */
+    $$('.fe').forEach(function (f) { new IntersectionObserver(function (es) { f.classList.toggle('verdeckt', !es[0].isIntersecting); }).observe(f);
+      /* Satz steht fest im Fenster und rollt hoch, sobald die Oberkante des Fensters die Mitte erreicht (Robert 05.11.2026) */
+      var ft = f.querySelector('.fe__t'); if (ft) { var fio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { fio.disconnect(); ft.classList.add('da'); } }, { rootMargin: '0px 0px -45% 0px' }); fio.observe(f); } });
+    $$('[data-laufband]').forEach(function (l) { l.classList.add('still'); new IntersectionObserver(function (es) { l.classList.toggle('still', !es[0].isIntersecting); }).observe(l); });
+  }
+
+  /* ---------- Anfrage-Leiste im Auftakt: übernimmt Anlass, Datum, Gäste ins Formular ---------- */
+  $$('[data-al]').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var a = document.querySelector('#anfrage form');
+      if (a) { a.Anlass.value = f.anlass.value; if (f.datum.value) a.Datum.value = f.datum.value; a.Wunsch.value = f.gaeste.value; }
+      document.querySelector('#anfrage').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- Leiste: weg beim Runterscrollen, zurück beim Hochscrollen, wie auf den anderen Websites (Robert 05.11.2026).
+     Gezählt wird der Weg seit dem letzten Richtungswechsel (24 px), damit kleine Schritte und Nachlauf nichts verschlucken. ---------- */
+  var lt = document.querySelector('[data-lt]'), yAlt = scrollY, richt = 0, anker = yAlt, uhr = 0;
+  function leiste() {
+    uhr = 0; var y = scrollY;
+    if ((y - yAlt) * richt < 0 || (!richt && y !== yAlt)) { richt = y > yAlt ? 1 : -1; anker = yAlt; }
+    lt.classList.toggle('voll', y > 40);
+    if (y < 140 || lt.querySelector(':focus-visible')) lt.classList.remove('weg');
+    else if (richt > 0 && y - anker > 24) lt.classList.add('weg');
+    else if (richt < 0 && anker - y > 24) lt.classList.remove('weg');
+    yAlt = y;
+  }
+  if (lt) addEventListener('scroll', function () { if (!uhr) uhr = requestAnimationFrame(leiste); }, { passive: true });
+})();

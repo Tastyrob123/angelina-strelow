@@ -452,7 +452,7 @@ html.js .bt .ra[data-r]{transform:translate(clamp(12px,2vw,30px),clamp(12px,2vw,
   .afe__sg{height:54px;margin-bottom:0}
   .afe__titel{margin-top:22px}
   .afe__f{align-content:start;padding:30px 28px calc(36px + env(safe-area-inset-bottom))}
-  .af__f input,.af__f textarea,.afe__f input,.afe__f textarea{font-size:16px}
+  .af__f input,.af__f textarea,.af__f select,.afe__f input,.afe__f textarea,.afe__f select{font-size:16px}
   .afe__x{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px}
 }
 @media (min-width:1101px){.lt__k .lt__ka{display:none}}
@@ -474,3 +474,66 @@ html.js .bt .ra[data-r]{transform:translate(clamp(12px,2vw,30px),clamp(12px,2vw,
   .afe__karte{transform:none;opacity:0;transition:opacity .3s ease}
   .afe.auf .afe__karte{opacity:1}
 }
+
+/* Angelinas Korrekturen vom 19.12.2026 (eingebaut 23.12.2026) */
+.ze{font:400 clamp(1.05rem,1.35vw,1.35rem)/1.35 var(--serif);letter-spacing:.14em;text-transform:uppercase;margin-bottom:clamp(14px,1.4vw,20px)}
+.kd .kd__t .t2{font-size:clamp(1.7rem,2.5vw,2.7rem);text-wrap:balance}
+.kd__x p{font-size:1.02rem;line-height:1.75}
+.kd__x .kd__d{font:400 clamp(1.3rem,1.7vw,1.8rem)/1.35 var(--serif)}
+.zo--satz{position:relative;overflow:hidden;padding:clamp(70px,8vw,120px) 0}
+.zo--satz p{max-width:26ch;font:400 clamp(1.6rem,2.8vw,2.9rem)/1.35 var(--serif)}
+.zo__z{display:block;margin:clamp(16px,1.6vw,24px) auto 0;max-width:46ch;font:300 clamp(1rem,1.15vw,1.15rem)/1.7 var(--sans)}
+.zo__sg{display:block;width:clamp(44px,4vw,60px);height:auto;margin:clamp(26px,3vw,40px) auto 0;opacity:.7}
+.d3__g--5{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,36px)}
+.d3__g--5 b{font-size:clamp(1.05rem,1.2vw,1.3rem)}
+.anl--k{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.anl--k li{border:1px solid var(--linie-d);padding:13px 18px;text-align:center;font-size:1.02rem;letter-spacing:.02em}
+.hell .anl--k li,.blush .anl--k li{border-color:rgba(12,10,11,.34)}
+.fu__s{text-align:center;font:400 clamp(2rem,3vw,3rem)/1.1 var(--hand);margin:0 0 clamp(18px,2vw,28px)}
+.sc__k{border-color:rgba(249,249,249,.26)}
+.hell .sc__k,.blush .sc__k{border-color:rgba(12,10,11,.18)}
+.ur:has(.ur__s:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+@media (max-width:900px){
+  .d3__g--5{grid-template-columns:minmax(0,1fr)}
+  .ur:has(.ur__s:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .anl--k{grid-template-columns:minmax(0,1fr)}
+  .ur:has(.ur__s:nth-child(3)){grid-template-columns:minmax(0,1fr)}
+}
+.d3__g--5 b{hyphens:manual}
+.af__f select{width:100%;font:300 1.04rem/1.4 var(--sans);color:inherit;background:none;border:0;border-bottom:1px solid var(--linie-d);border-radius:0;padding:10px 0 12px;-webkit-appearance:none;appearance:none}
+.afe__f select{width:100%;font:300 1.02rem/1.4 var(--sans);color:var(--night);background:none;border:0;border-bottom:1px solid var(--linie-h);border-radius:0;padding:9px 0 11px;-webkit-appearance:none;appearance:none}
+.t2--eng{font-size:clamp(2.1rem,3.4vw,3.6rem)}
+.af__kt dd{min-width:0;overflow-wrap:anywhere}
+.dg__k .t2{hyphens:auto;overflow-wrap:break-word}
+@media (max-width:1100px){
+  .lt__k{max-height:calc(100dvh - 100%);overflow-y:auto}
+}
+@media (min-width:901px) and (max-width:1240px){
+  .d3__g--5{gap:14px}
+  .d3__g--5 span{letter-spacing:.06em;font-size:.8125rem;overflow-wrap:anywhere;hyphens:auto}
+}
+.olive .zo__z{color:var(--night)}
+
+/* Fenster mit Angelinas Sätzen (Robert 23.12.2026: Band neben dem Foto «hässlich», mit Rahmen arbeiten) */
+.fe2{padding:clamp(40px,4.4vw,70px) 0}
+.fe2__f{position:relative;margin:0;aspect-ratio:2/1;overflow:hidden;color:var(--weiss)}
+.fe2__f picture,.fe2__f img{display:block;width:100%;height:100%}
+.fe2__f img{object-fit:cover}
+.fe2__f::after{content:"";position:absolute;inset:0;background:rgba(12,10,11,.46);pointer-events:none}
+.fe2__f .ra{--ri:clamp(14px,2vw,30px);--rw:36%;z-index:2}
+.fe2__t{position:absolute;inset:0;z-index:3;display:grid;align-content:center;gap:clamp(14px,1.4vw,22px);padding:clamp(40px,5vw,90px) clamp(48px,7vw,120px)}
+.fe2--l .fe2__t{justify-items:start;text-align:left}
+.fe2--l .fe2__t>*{max-width:min(520px,46%)}
+.fe2--m .fe2__t{justify-items:center;text-align:center}
+.fe2__t p{margin:0;font:400 clamp(1.9rem,3.4vw,3.6rem)/1.14 var(--serif);text-wrap:balance}
+.fe2__z{font:300 clamp(1rem,1.2vw,1.2rem)/1.65 var(--sans);max-width:42ch}
+.fe2__sg{width:clamp(42px,3.6vw,56px);height:auto;margin-top:clamp(6px,1vw,14px)}
+@media (max-width:700px){
+  .fe2__f{aspect-ratio:4/5}
+  .fe2__f::after{background:rgba(12,10,11,.5)}
+  .fe2__t,.fe2--l .fe2__t{align-content:end;justify-items:center;text-align:center;padding:40px 34px 48px}
+  .fe2--l .fe2__t>*{max-width:none}
+}
+.fu a{overflow-wrap:anywhere}
